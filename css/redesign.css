@@ -1,0 +1,237 @@
+/* ============================================================
+   English4ME redesign 2026-12 — "premium editorial, calm".
+   Loaded AFTER style.css as an override layer, so it can be removed by
+   deleting one <link>. Same palette (Peers v4) and logo; changes type,
+   spacing, shapes and the desktop layouts.
+
+   Shape rule: cards 20px, inputs 14px, every button / chip is a pill.
+   Mascot rule (user, 13.12.2026): a mascot is ALWAYS shown whole, never
+   cropped and never inside a circle; shrink it instead.
+   Breakpoints: < 900px = phone layout (one column), >= 900px = desktop.
+   ============================================================ */
+
+/* ---------- 1. Tokens ---------- */
+:root {
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-body: "Plus Jakarta Sans", system-ui, sans-serif;
+  --r-sm: 12px; --r-md: 14px; --r-lg: 20px; --r-xl: 20px;
+  --shadow-sm: 0 1px 0 rgba(13, 38, 41, 0.04), 0 4px 14px -8px rgba(13, 38, 41, 0.12);
+  --shadow-md: 0 1px 0 rgba(13, 38, 41, 0.04), 0 10px 30px -12px rgba(13, 38, 41, 0.16);
+  --shadow-lg: 0 1px 0 rgba(13, 38, 41, 0.04), 0 24px 60px -24px rgba(13, 38, 41, 0.22);
+  --rd-accent: #C2551F;        /* burnt apricot: "you are here", streak, corrections */
+  --rd-accent-wash: #FBE7DA;
+  --rd-sea-wash: #E1E9E5;
+}
+:root[data-theme="dark"] {
+  --rd-accent: #F7934C;
+  --rd-accent-wash: #2A1A10;
+  --rd-sea-wash: #142124;
+  --shadow-sm: 0 1px 0 rgba(255, 255, 255, 0.03), 0 4px 14px -8px rgba(0, 0, 0, 0.6);
+  --shadow-md: 0 1px 0 rgba(255, 255, 255, 0.03), 0 10px 30px -12px rgba(0, 0, 0, 0.7);
+  --shadow-lg: 0 1px 0 rgba(255, 255, 255, 0.03), 0 24px 60px -24px rgba(0, 0, 0, 0.8);
+}
+
+/* ---------- 2. Type ---------- */
+body { font-family: var(--font-body); -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { letter-spacing: -0.025em; }
+#screen-profile-picker h1,
+.home-greeting h2,
+.login-headline { font-weight: 800; letter-spacing: -0.035em; line-height: 1.05; }
+.home-greeting h2 { font-size: 1.75rem; }
+.gamification-points, .gamification-streak, .progress-label,
+.parent-stat-num, .usage-card .usage-val b { font-variant-numeric: tabular-nums; }
+
+/* ---------- 3. Buttons: every button is a pill, flat, no 3D ---------- */
+.btn { border-radius: var(--r-pill); font-weight: 700; }
+.btn-primary {
+  background: var(--primary);
+  color: #fff;
+  box-shadow: none;
+}
+:root[data-theme="dark"] .btn-primary { background: #EEF3F1; color: #07090A; }
+.btn-primary:not(:disabled):active { transform: scale(0.98); box-shadow: none; }
+.btn-small {
+  background: var(--surface-raised);
+  color: var(--text);
+  box-shadow: none;
+  border: 1px solid var(--line);
+}
+
+/* ---------- 4. Cards: 20px, hairline + soft tinted shadow ---------- */
+.card, .adult-card, .kid-card, .teen-card, .continue-card, .daily-card,
+.stats-card, .streak-card, .rewards-card, .lesson-card, .lesson-row,
+.complete-result-card, .checkpoint-card, .reward-settings, .parent-stat,
+.cp-tile, .admin-entry-btn {
+  border-radius: var(--r-xl);
+}
+.adult-card, .kid-card, .teen-card, .lesson-row, .lesson-card {
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-sm);
+}
+.lesson-card { border-bottom-width: 1px; }
+.kid-card::after { display: none; }               /* decorative corner blob */
+.kid-card.is-remembered,
+.adult-card.is-remembered { box-shadow: 0 0 0 2px var(--rd-accent), var(--shadow-sm); }
+.lesson-row--current { border-color: var(--rd-accent); box-shadow: 0 0 0 2px var(--rd-accent-wash); }
+.lesson-row--current .lesson-row-icon { border-color: var(--rd-accent); }
+
+input, select, textarea { border-radius: var(--r-md); }
+
+/* ---------- 5. Mascots: always whole, never cropped, never circled ---------- */
+.mascot-avatar,
+.mascot-select-btn .mascot-avatar,
+.mascot-select-btn .mascot-avatar--body {
+  border-radius: 0;
+  object-fit: contain;
+  object-position: center bottom;
+  overflow: visible;
+}
+/* Picker: every avatar tile is a rounded square that CONTAINS the picture. */
+.adult-card .av {
+  width: 64px; height: 64px; border-radius: 16px;
+  background: var(--rd-sea-wash);
+  display: flex; align-items: flex-end; justify-content: center;
+  padding: 4px 4px 2px; overflow: hidden;
+}
+.adult-card .av img {
+  width: auto; height: auto; max-width: 100%; max-height: 100%;
+  object-fit: contain; object-position: center bottom;
+}
+/* Header identity avatar (all user types). */
+.identity-avatar,
+body[data-usertype="adult"] .identity-avatar {
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: none;
+  background: var(--rd-sea-wash);
+  color: var(--text);
+}
+.identity-avatar img,
+body[data-usertype="adult"] .identity-avatar img {
+  width: auto; height: auto; max-width: 100%; max-height: 100%;
+  object-fit: contain; object-position: center bottom;
+}
+.kid-card .stick img { object-fit: contain; }
+.avatar-choice img { object-fit: contain; border-radius: 0; }
+.mascot-avatar--emoji-fallback { border-radius: 16px; }
+
+/* ---------- 6. Teacher selector chips ---------- */
+.mascot-select-btn {
+  border-radius: var(--r-xl);
+  border: 1px solid var(--line);
+  box-shadow: none;
+}
+.mascot-select-btn--active {
+  border: 2px solid var(--rd-accent);
+  background: var(--rd-accent-wash);
+  color: var(--text);
+}
+
+/* ---------- 7. Progress + accents ---------- */
+.progress-track { background: var(--line); border-radius: 3px; height: 6px; }
+.progress-fill { background: var(--secondary); border-radius: 3px; }
+.gamification-streak { background: var(--rd-accent-wash); color: var(--rd-accent); }
+
+/* ---------- 8. Bottom nav ---------- */
+.app-nav { box-shadow: none; border-top: 1px solid var(--line); background: var(--surface); }
+.app-nav-btn--active .app-nav-icon { color: var(--rd-accent); }
+
+/* =============================================================
+   9. DESKTOP (>= 900px)
+   ============================================================= */
+@media (min-width: 900px) {
+  /* Wider canvas for the screens that have a desktop layout. */
+  #screen-profile-picker,
+  #screen-level-picker,
+  #screen-lesson,
+  #screen-reading,
+  #screen-parent-view,
+  #screen-control-panel {
+    max-width: 1120px;
+  }
+
+  /* Bottom nav becomes a floating left rail. */
+  .app-nav {
+    left: 24px; right: auto; top: 50%; bottom: auto;
+    transform: translateY(-50%);
+    margin: 0;
+    flex-direction: column;
+    width: 84px; max-width: none;
+    padding: 10px 8px;
+    border: 1px solid var(--line);
+    border-radius: var(--r-xl);
+    background: var(--surface-raised);
+    box-shadow: var(--shadow-md);
+  }
+  #lesson-menu-view, .reading-body, .parent-view-body { padding-bottom: 32px; }
+
+  /* ---- Login: two columns (brand + message | actions) ---- */
+  #screen-login { max-width: 1040px; }
+  #screen-login .login-card {
+    max-width: none; width: 100%;
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    grid-auto-flow: row dense;
+    column-gap: 64px;
+    align-items: center;
+    text-align: left;
+    padding: 56px;
+  }
+  #screen-login .login-card > * { grid-column: 2; }
+  #screen-login .login-card > .login-brand,
+  #screen-login .login-card > .login-eyebrow,
+  #screen-login .login-card > .login-headline,
+  #screen-login .login-card > .subtitle { grid-column: 1; justify-self: start; text-align: left; }
+  #screen-login .login-headline { font-size: 3.2rem; }
+
+  /* ---- Profile picker: wider, tiles in columns ---- */
+  #screen-profile-picker .card-wide,
+  #screen-level-picker .card-wide { max-width: 880px; width: 100%; }
+  #screen-profile-picker .kids-grid { grid-template-columns: repeat(4, 1fr); }
+
+  /* ---- Kids lesson menu: left column (greeting, teacher, continue,
+     progress) + right column (lesson list). Header and the teacher bar
+     stay full width above. ---- */
+  #lesson-menu-view:not([hidden]) {
+    display: grid;
+    grid-template-columns: 360px minmax(0, 1fr);
+    column-gap: 32px;
+    align-items: start;
+    padding-inline: 24px;
+  }
+  #lesson-menu-view > * { grid-column: 1; min-width: 0; }
+  #lesson-menu-view > #lesson-list-heading,
+  #lesson-menu-view > #lesson-menu-grid { grid-column: 2; }
+  #lesson-menu-view > #lesson-list-heading { grid-row: 1; margin-top: 0; }
+  #lesson-menu-view > #lesson-menu-grid { grid-row: 2 / span 40; padding-inline: 0; }
+  #lesson-mascot-select-bar { padding-inline: 24px; }
+
+  /* Exercises, stats, checkpoint, completion: a calm centred column. */
+  #lesson-exercise-view,
+  #lesson-checkpoint-view,
+  #lesson-complete-view,
+  #lesson-stats-view,
+  #lesson-didyouknow-view,
+  #screen-placement > * {
+    max-width: 760px;
+    margin-inline: auto;
+    width: 100%;
+  }
+  #lesson-exercise-view .lesson-options-grid { gap: 14px; }
+
+  /* ---- Parent view: settings on the left, child lookup + results right ---- */
+  .parent-view-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+    column-gap: 28px;
+    align-items: start;
+    padding-inline: 24px;
+  }
+  .parent-view-body > * { grid-column: 2; min-width: 0; }
+  .parent-view-body > .reward-settings { grid-column: 1; }
+  .parent-view-body > #reward-settings { grid-row: 1; }
+  .parent-view-body > #reset-lessons { grid-row: 2; }
+
+  /* ---- Reading: comfortable measure ---- */
+  .reading-body { max-width: 760px; margin-inline: auto; }
+}
