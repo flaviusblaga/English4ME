@@ -195,7 +195,10 @@
 // v97: Teen gets its own content: 30 exam-focused themes (js/grammar-teen.js,
 //      lazy-loaded) in 10 lessons, and 6 teen reading passages. Old Teen
 //      progress moves to legacyCompleted through the usual migration.
-const CACHE_VERSION = "english4me-v97";
+// v98: seven more Teen lessons (21 themes): past narrative, modals,
+//      verb patterns, exam writing, phrasal verbs and idioms, health/sport/
+//      travel, more Romanian traps. Teen is now 17 lessons like the others.
+const CACHE_VERSION = "english4me-v98";
 
 // Critical, visible assets pre-cached on install (before `activate` deletes the
 // previous cache). Without this, a CACHE_VERSION bump left a window with no

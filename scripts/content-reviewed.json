@@ -36,6 +36,7 @@
     "maybe-ambiguous | intermediate/weather/It rains a lot in April. | check only one fits: rains / shines / falls / melts",
     "maybe-ambiguous | intermediate/weather/Snow falls in winter. | check only one fits: falls / shines / rains / swims",
     "maybe-ambiguous | intermediate/weather/The sun shines in the summer. | check only one fits: shines / falls / snows / rains",
-    "maybe-ambiguous | intermediate/weather/The wind blows through the trees. | check only one fits: blows / falls / shines / melts"
+    "maybe-ambiguous | intermediate/weather/The wind blows through the trees. | check only one fits: blows / falls / shines / melts",
+    "unnatural-uncontracted | teen/t-causative/Our teacher let us ____ early. | Our teacher let us leave early."
   ]
 }

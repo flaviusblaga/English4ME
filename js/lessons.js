@@ -148,7 +148,7 @@ const TIER_CONFIG = {
     masteryField: "itemsEverCorrect",
     maxScore: () => EXERCISES_PER_LESSON,
   },
-  // Teen (14-18): its own exam-focused bank (js/grammar-teen.js), 10 lessons.
+  // Teen (14-18): its own exam-focused bank (js/grammar-teen.js), 17 lessons.
   teen: {
     getLessonFn: (id) => getStructuredLesson("teen", id),
     buildQueue: buildFiftyGrammarQueue,

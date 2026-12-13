@@ -261,7 +261,7 @@ export const TIER_CATEGORIES = {
 // ---------------------------------------------------------------------------
 // TEEN tier (14-18): its own bank (js/grammar-teen.js), written for teenagers
 // at B1-B2 with exam grammar, Use of English, teen topics and Romanian traps.
-// 30 themes, three per lesson (24 questions → 50 exercises). Lesson ids are new
+// 51 themes, three per lesson (24 questions → 50 exercises), 17 lessons. Lesson ids are new
 // (the old teen-l1…l17 bundled the Advanced+Expert banks), so saved teen
 // progress goes through the usual migration into legacyCompleted.
 // ---------------------------------------------------------------------------
@@ -271,6 +271,8 @@ TIER_CATEGORIES.teen = [
     lessons: [
       { id: "teen-tenses-1", label: "Present perfect", emoji: "⏱️", themes: ["t-perfect-past", "t-for-since-yet", "t-perfect-continuous"] },
       { id: "teen-tenses-2", label: "The future", emoji: "🔮", themes: ["t-future-forms", "t-time-clauses", "t-verb-patterns"] },
+      { id: "teen-tenses-3", label: "Telling stories in the past", emoji: "⏪", themes: ["t-past-continuous", "t-past-perfect", "t-used-to"] },
+      { id: "teen-tenses-4", label: "Modal verbs", emoji: "🕵️", themes: ["t-modals-obligation", "t-modals-deduction", "t-modals-past"] },
     ],
   },
   {
@@ -279,6 +281,7 @@ TIER_CATEGORIES.teen = [
       { id: "teen-struct-1", label: "Conditionals and wishes", emoji: "🔁", themes: ["t-conditionals-12", "t-conditionals-3", "t-wish"] },
       { id: "teen-struct-2", label: "Passive and reported speech", emoji: "📰", themes: ["t-passive", "t-reported-speech", "t-indirect-questions"] },
       { id: "teen-struct-3", label: "Relative clauses and linking", emoji: "🔗", themes: ["t-relatives", "t-contrast", "t-purpose-result"] },
+      { id: "teen-struct-4", label: "Verb patterns and comparisons", emoji: "📊", themes: ["t-gerund-infinitive", "t-causative", "t-comparatives"] },
     ],
   },
   {
@@ -286,6 +289,8 @@ TIER_CATEGORIES.teen = [
     lessons: [
       { id: "teen-uoe-1", label: "Word formation", emoji: "🧩", themes: ["t-wf-nouns", "t-wf-adjectives", "t-wf-verbs-adverbs"] },
       { id: "teen-uoe-2", label: "Collocations and phrasal verbs", emoji: "🧲", themes: ["t-collocations", "t-phrasal", "t-dependent-prep"] },
+      { id: "teen-uoe-3", label: "Writing for exams", emoji: "📝", themes: ["t-transformations", "t-linkers-essay", "t-emails"] },
+      { id: "teen-uoe-4", label: "Phrasal verbs and idioms", emoji: "💡", themes: ["t-phrasal-2", "t-idioms", "t-confusables"] },
     ],
   },
   {
@@ -293,12 +298,14 @@ TIER_CATEGORIES.teen = [
     lessons: [
       { id: "teen-topics-1", label: "Online life", emoji: "📱", themes: ["t-social-media", "t-tech-gaming", "t-opinions"] },
       { id: "teen-topics-2", label: "The world and the future", emoji: "🌍", themes: ["t-environment", "t-careers", "t-money"] },
+      { id: "teen-topics-3", label: "Health, sport and travel", emoji: "⚽", themes: ["t-health", "t-sport", "t-travel"] },
     ],
   },
   {
     id: "teen-traps", label: "Romanian traps", emoji: "🎭",
     lessons: [
       { id: "teen-traps-1", label: "Mistakes Romanians make", emoji: "🎭", themes: ["t-false-friends", "t-articles", "t-word-order"] },
+      { id: "teen-traps-2", label: "More Romanian traps", emoji: "🗯️", themes: ["t-ro-verbs", "t-ro-tenses", "t-quantifiers"] },
     ],
   },
 ];
