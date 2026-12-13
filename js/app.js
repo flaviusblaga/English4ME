@@ -23,6 +23,7 @@ import { FAMILIES } from "./families.data.js";
 import { initPwa } from "./pwa.js";
 import { initPlacement } from "./placement.js";
 import { iconSvg, hydrateIcons } from "./icons.js";
+import { createMascot } from "./mascot.js";
 import { t, moduleName, profileTagLabel, hydrateStrings } from "./i18n.js";
 
 let currentUser = null; // { email, name } — set after sign-in, used once a profile is picked
@@ -313,30 +314,68 @@ function renderSectionHub(list, groups) {
   list.appendChild(hub);
 }
 
-// The four kids' mascots as a playful die-cut row (Bobo, Fizz, Sushi, Maki) —
-// a decorative header for the kids' section, modelled on the old login hero.
-// Maki is a sticker only (unlike Bobo/Fizz/Sushi it isn't a teaching mascot
-// with a face + voice), so it appears here but never speaks a lesson.
-const KIDS_MASCOT_STICKERS = [
-  { name: "Bobo", img: "assets/socatei/bobo-sticker.png", emoji: "🦫" },
-  { name: "Fizz", img: "assets/socatei/fizz-sticker.png", emoji: "🐿️" },
-  { name: "Sushi", img: "assets/socatei/sushi-sticker.png", emoji: "🐱" },
-  { name: "Maki", img: "assets/socatei/maki-sticker.png", emoji: "🐱" },
+// The kids' section header: all seven Socatei on one little stage (back row +
+// front row), animated with js/mascot.js. A short scene loops while the stage
+// is on screen — a wave runs across the group, two of them get puzzled, then
+// everyone jumps and dances — and each one reacts when tapped. The loop and the
+// characters are torn down as soon as the picker re-renders the stage away.
+// left/size are % of the stage width (each mascot keeps its 547:713 frame).
+const KIDS_STAGE_CAST = [
+  { name: "Otto", row: "back", left: 1, size: 24 },
+  { name: "Maki", row: "back", left: 26, size: 24 },
+  { name: "Spike", row: "back", left: 51, size: 24 },
+  { name: "Rex", row: "back", left: 75, size: 24 },
+  { name: "Fizz", row: "front", left: 11, size: 29 },
+  { name: "Bobo", row: "front", left: 36, size: 29 },
+  { name: "Sushi", row: "front", left: 61, size: 29 },
 ];
 function kidsMascotRow() {
-  const row = document.createElement("div");
-  row.className = "kids-mascots";
-  for (const m of KIDS_MASCOT_STICKERS) {
-    const img = document.createElement("img");
-    img.className = "kids-mascot-sticker";
-    img.src = m.img;
-    img.alt = m.name;
-    img.onerror = function () {
-      this.replaceWith(Object.assign(document.createElement("span"), { className: "kids-mascot-emoji", textContent: m.emoji }));
-    };
-    row.appendChild(img);
+  const stage = document.createElement("div");
+  stage.className = "kids-stage";
+  const cast = KIDS_STAGE_CAST.map((c) => {
+    const slot = document.createElement("div");
+    slot.className = `kids-stage-slot kids-stage-slot--${c.row}`;
+    slot.style.left = `${c.left}%`;
+    slot.style.setProperty("--mascot-size", `calc(var(--stage-w) * ${c.size / 100})`);
+    stage.appendChild(slot);
+    return { ...c, m: createMascot(slot, { name: c.name.toLowerCase(), label: c.name }) };
+  });
+  const byName = Object.fromEntries(cast.map((c) => [c.name, c.m]));
+  const leftToRight = [...cast].sort((a, b) => a.left - b.left);
+
+  // --stage-w drives every mascot's size, so the group scales with the card.
+  const sizeObserver = new ResizeObserver(() => stage.style.setProperty("--stage-w", `${stage.clientWidth}px`));
+  sizeObserver.observe(stage);
+
+  let alive = true;
+  const stop = () => {
+    alive = false;
+    sizeObserver.disconnect();
+    cast.forEach((c) => c.m.destroy());
+  };
+  // Waits, then reports whether the stage is still on screen (stopping if not).
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms)).then(() => {
+    if (alive && !stage.isConnected) stop();
+    return alive;
+  });
+  async function scene() {
+    for (const c of leftToRight) { c.m.play("wave"); if (!(await wait(260))) return; }
+    if (!(await wait(1900))) return;
+    byName.Spike.play("think"); byName.Fizz.play("think");
+    if (!(await wait(1600))) return;
+    byName.Bobo.play("oops"); byName.Bobo.say("Hmm… try again!", 1500);
+    if (!(await wait(1900))) return;
+    byName.Bobo.say("Got it!", 1300);
+    cast.forEach((c) => c.m.play("happy"));
+    if (!(await wait(2000))) return;
+    for (const c of leftToRight) { c.m.play("party"); if (!(await wait(120))) return; }
+    await wait(3200);
   }
-  return row;
+  (async () => {
+    if (!(await wait(500))) return;
+    while (alive) await scene();
+  })();
+  return stage;
 }
 
 // "Back" from a drilled-in group to the four-card hub.

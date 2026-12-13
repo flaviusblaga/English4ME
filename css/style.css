@@ -2062,26 +2062,20 @@ body[data-usertype="adult"] .tool-tab--active {
   gap: 6px;
 }
 
-/* The kids' section mascot row: Bobo, Fizz, Sushi, Maki as die-cut stickers
-   standing on a soft cyan mound — modelled on the old login hero, now scoped to
-   the kids' surface. */
-.kids-mascots {
-  display: flex;
-  justify-content: center;
-  align-items: flex-end;
-  gap: 2px;
+/* The kids' section header: all seven Socatei on one animated stage (see
+   kidsMascotRow in js/app.js) — a back row of four, a front row of three sitting
+   in the gaps, on the same soft seagrass mound as the old sticker row. */
+.kids-stage {
+  position: relative;
   width: 100%;
+  aspect-ratio: 396 / 250;
   margin: 2px 0 14px;
-  padding: 14px 0 8px;
   border-radius: var(--r-lg);
-  background: radial-gradient(130% 84% at 50% 100%, rgba(157, 178, 169, 0.20) 0%, rgba(157, 178, 169, 0.08) 48%, transparent 74%);
+  background: radial-gradient(130% 84% at 50% 100%, rgba(157, 178, 169, 0.26) 0%, rgba(157, 178, 169, 0.10) 48%, transparent 74%);
 }
-.kids-mascot-sticker {
-  width: 23%;
-  height: auto;
-  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.18));
-}
-.kids-mascot-emoji { font-size: 44px; line-height: 1; }
+.kids-stage .kids-stage-slot { position: absolute; } /* beats .mascot{position:relative} */
+.kids-stage .kids-stage-slot--back { bottom: 30%; z-index: 1; }
+.kids-stage .kids-stage-slot--front { bottom: -2%; z-index: 2; }
 
 /* ===================== Redesigned profile switcher ===================== */
 .grp-label {

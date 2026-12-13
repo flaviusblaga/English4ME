@@ -178,7 +178,9 @@
 // v91: white text on every teal primary button (it was #111 left over from the
 //      orange palette — unreadable on #0D2629), and light text on the dark-mode
 //      teal chips (active teacher chip, badges, icon tiles).
-const CACHE_VERSION = "english4me-v91";
+// v92: the kids' section header is now an animated stage with all seven
+//      Socatei (js/app.js kidsMascotRow) instead of four static stickers.
+const CACHE_VERSION = "english4me-v92";
 
 // Critical, visible assets pre-cached on install (before `activate` deletes the
 // previous cache). Without this, a CACHE_VERSION bump left a window with no
