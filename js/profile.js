@@ -46,8 +46,8 @@ export const PROFILES = [
     level: "teen",
     contentTier: "teen",
     emoji: "🎓",
-    description: "English for ages 14-18: advanced grammar, idioms, and real conversation about school, the future, and the world around you.",
-    // Combines the Advanced+Expert lessons with a mature conversation partner —
+    description: "English for ages 14-18: exam grammar and Use of English for the Bac and Cambridge, plus real conversation about school, the future and the world around you.",
+    // Its own exam-focused lessons and reading, with a mature conversation partner —
     // no mascots. chatFirst is OFF so the lesson map is the landing view; chat
     // is one tab away.
     features: { scenarios: false, documents: false, gamification: true, parentVisible: true, lessons: true, mascots: false, lessonsTeen: true, reading: true },

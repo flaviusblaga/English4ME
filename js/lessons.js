@@ -148,7 +148,7 @@ const TIER_CONFIG = {
     masteryField: "itemsEverCorrect",
     maxScore: () => EXERCISES_PER_LESSON,
   },
-  // Teen (14-18): Advanced + Expert combined into one 17-lesson grammar tier.
+  // Teen (14-18): its own exam-focused bank (js/grammar-teen.js), 10 lessons.
   teen: {
     getLessonFn: (id) => getStructuredLesson("teen", id),
     buildQueue: buildFiftyGrammarQueue,

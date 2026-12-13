@@ -489,21 +489,136 @@ export const READING_PASSAGES = [
   },
 ];
 
+// Teen (14-18) reading: B1-B2 stories about things teenagers actually deal
+// with (screens, first jobs, volunteering, exchanges, competitions, debating).
+// Five questions each; the last one asks the reader to infer, as exams do.
+export const TEEN_READING = [
+  {
+    id: "teen-streak",
+    title: "The 300-Day Streak",
+    emoji: "📱",
+    text: "Ioana had used the same language app every day for 299 days. Her streak was the first thing she checked in the morning and the last thing she checked at night. On day 300, she was on a school trip in the mountains when her phone slipped out of her pocket and landed in a stream. By the time she got a new one, the streak was gone. For two days, she refused to open the app at all. Then her Spanish teacher asked the class to describe their weekend, and Ioana realised she could talk for five minutes without stopping. Nobody in the room cared about her streak. What they noticed was that she understood every joke the teacher made. That evening, she opened the app again and turned off the streak counter. “I'm not learning for a number,” she wrote in her diary. “I'm learning so that I can talk to people.”",
+    questions: [
+      { q: "How did Ioana lose her streak?",
+        options: ["She forgot to practise", "Her phone fell into a stream", "The app deleted her account", "Her teacher took her phone"], correct: 1 },
+      { q: "What did she do straight after losing it?",
+        options: ["She started again immediately", "She bought a different app", "She stopped using the app for two days", "She complained to the company"], correct: 2 },
+      { q: "What happened in her Spanish lesson?",
+        options: ["She spoke for five minutes without stopping", "She failed a test", "She told the class about her streak", "She made a joke the teacher didn't understand"], correct: 0 },
+      { q: "What did Ioana change in the app?",
+        options: ["The language", "The difficulty level", "The time of her reminders", "She turned off the streak counter"], correct: 3 },
+      { q: "What did Ioana learn from the experience?",
+        options: ["Apps are a waste of time", "Using English matters more than the score", "She should be more careful with her phone", "Teachers prefer books to apps"], correct: 1 },
+    ],
+  },
+  {
+    id: "teen-first-job",
+    title: "Saturday Shifts",
+    emoji: "☕",
+    text: "When Radu turned sixteen, he got a Saturday job at a small café near the old town. On his first morning, he mixed up three orders, spilt a cappuccino on a customer's newspaper and forgot to give a tourist his change. He went home convinced that he would be fired. Instead, the owner, Mrs Popa, handed him a notebook. “Write down every mistake,” she said, “and next to it, write what you'll do differently.” By the end of the month, the notebook had a long list of mistakes and an even longer list of solutions. Radu learnt to repeat every order back to the customer and to count change out loud. He also discovered that he enjoyed chatting to the tourists in English. By summer, he had saved enough for a week at a music festival, and Mrs Popa had asked him to train the next new waiter.",
+    questions: [
+      { q: "Where did Radu work?",
+        options: ["In a bookshop", "In a café", "In a hotel", "At a music festival"], correct: 1 },
+      { q: "How did Radu feel after his first day?",
+        options: ["Proud", "Bored", "Sure he would lose the job", "Ready to ask for more money"], correct: 2 },
+      { q: "What was the notebook for?",
+        options: ["Customers' orders", "His mistakes and how to fix them", "Tourists' phone numbers", "Recipes"], correct: 1 },
+      { q: "What did Radu start doing to avoid mistakes?",
+        options: ["Repeating orders back to customers", "Working only in the kitchen", "Asking customers to pay by card", "Writing orders in English"], correct: 0 },
+      { q: "What does the end of the story suggest about Radu?",
+        options: ["He was going to leave the café", "Mrs Popa still didn't trust him", "He had become a reliable worker", "He preferred festivals to work"], correct: 2 },
+    ],
+  },
+  {
+    id: "teen-river-cleanup",
+    title: "The River Clean-up",
+    emoji: "🌊",
+    text: "After a flood, the banks of the river near Elena's school were covered in plastic bottles, bags and old tyres. Elena and two friends decided to organise a clean-up and put up posters in every classroom. On the Saturday, only five people turned up, and two of them were teachers. They worked for four hours and filled twenty bags, but the river still looked terrible. Instead of giving up, Elena filmed a short video showing the rubbish before and after, and posted it on the school's social media page. She didn't add music or effects, just the sound of the river and the rustle of the bags. The following month, more than sixty students came, along with the mayor and a local recycling company that brought a lorry. Elena still thinks the first, smaller clean-up was the most important one. “Without the five of us,” she says, “there would have been no video.”",
+    questions: [
+      { q: "Why was the river full of rubbish?",
+        options: ["A factory had dumped it", "There had been a flood", "Tourists had left it", "The school had a party there"], correct: 1 },
+      { q: "How many people came to the first clean-up?",
+        options: ["Two", "Five", "Twenty", "Sixty"], correct: 1 },
+      { q: "What was special about Elena's video?",
+        options: ["It had famous music", "It was very long", "It was simple, with only natural sounds", "It was made by a TV channel"], correct: 2 },
+      { q: "Who helped at the second clean-up?",
+        options: ["Only teachers", "A TV crew", "Students from another town", "Students, the mayor and a recycling company"], correct: 3 },
+      { q: "Why does Elena think the first clean-up mattered most?",
+        options: ["It collected the most rubbish", "It made the second one possible", "The mayor praised it", "It was the most fun"], correct: 1 },
+    ],
+  },
+  {
+    id: "teen-exchange",
+    title: "A Term in Porto",
+    emoji: "✈️",
+    text: "Maria spent a term at a school in Porto on an exchange programme. For the first two weeks, she hardly spoke. Her Portuguese was basic, and she was too embarrassed to use her English in case she made mistakes. At lunch, she sat alone and scrolled through photos of her friends back home. Everything changed during a chemistry lesson, when her lab partner, Tiago, set fire to a paper towel by accident. Maria calmly put it out with a wet cloth, and the whole class burst into applause. After that, people kept asking her to join them. She discovered that most of her classmates also made mistakes in English and didn't care at all. By the end of the term, she was helping Tiago with his English homework, and he was teaching her how to order food like a local. When she left, the class gave her a T-shirt that said “Fire Chief”.",
+    questions: [
+      { q: "Why didn't Maria speak much at first?",
+        options: ["She was ill", "She was afraid of making mistakes", "Nobody spoke English", "She didn't like her classmates"], correct: 1 },
+      { q: "What did she do at lunch during the first weeks?",
+        options: ["She sat alone looking at her phone", "She ate with her teachers", "She studied Portuguese", "She went home"], correct: 0 },
+      { q: "What happened in the chemistry lesson?",
+        options: ["Maria broke some equipment", "Maria started a fire", "Tiago started a small fire and Maria put it out", "The class failed an experiment"], correct: 2 },
+      { q: "What did Maria discover about her classmates?",
+        options: ["They spoke perfect English", "They also made mistakes and didn't mind", "They didn't want to learn English", "They had all been to Romania"], correct: 1 },
+      { q: "Why did the class give her a “Fire Chief” T-shirt?",
+        options: ["She wanted to be a firefighter", "As a joke about the day she became popular", "She had won a chemistry prize", "It was the school's uniform"], correct: 1 },
+    ],
+  },
+  {
+    id: "teen-esports",
+    title: "The Final Round",
+    emoji: "🎮",
+    text: "Andrei was the captain of his school's esports team, and they had just reached the national final. The problem was the date: the final was three days before his Bacalaureat mock exams. His parents wanted him to withdraw. His teammates said they couldn't win without him. Andrei didn't want to choose, so he made a plan. He wrote a revision timetable and showed it to his parents, with two hours of practice a day and five hours of studying. He asked the team to practise more efficiently, watching recordings of their opponents instead of playing match after match. They lost the final 2–1, but it was the closest the school had ever come to winning. A week later, Andrei got the best mock results in his class. “Losing the final hurt,” he admitted, “but I learnt that the timetable was the real win. I can use it for everything.”",
+    questions: [
+      { q: "Why was the date of the final a problem?",
+        options: ["It was on his birthday", "It was just before his mock exams", "It was during a family holiday", "It clashed with a football match"], correct: 1 },
+      { q: "What did Andrei show his parents?",
+        options: ["A revision timetable", "A letter from the team", "His previous results", "A video of the team"], correct: 0 },
+      { q: "How did the team change the way they practised?",
+        options: ["They practised all night", "They hired a coach", "They studied recordings of their opponents", "They stopped practising"], correct: 2 },
+      { q: "What was the result of the final?",
+        options: ["They won 2–1", "They lost 2–1", "It was a draw", "It was cancelled"], correct: 1 },
+      { q: "What does Andrei mean by “the timetable was the real win”?",
+        options: ["He prefers studying to gaming", "Planning his time was the most useful thing he gained", "His parents gave him a prize", "The team will use it next year"], correct: 1 },
+    ],
+  },
+  {
+    id: "teen-debate",
+    title: "Changing Sides",
+    emoji: "🎤",
+    text: "In the school debate club, nobody chooses which side they argue. Before the regional competition, Bianca was told she would argue in favour of school uniforms, an idea she had always hated. For a week, she complained to anyone who would listen. Then she started researching. She read about schools where uniforms had made mornings quicker and about pupils who felt less pressure to wear expensive brands. She also found arguments against her side and prepared answers to them. In the debate, she spoke so convincingly that one of the judges asked if she had always supported uniforms. “No,” she replied. “I still don't. But now I understand why some people do.” Her team didn't win the competition, but Bianca was named best speaker. The thing she valued most, though, was something else: she had stopped thinking that people who disagreed with her simply hadn't thought about the issue.",
+    questions: [
+      { q: "How are sides chosen in the debate club?",
+        options: ["Students choose them", "The judges vote", "Students are told which side to argue", "The oldest students decide"], correct: 2 },
+      { q: "What was Bianca's own opinion of school uniforms?",
+        options: ["She liked them", "She had always hated them", "She had no opinion", "She wore one every day"], correct: 1 },
+      { q: "What did she do to prepare?",
+        options: ["She copied a speech online", "She researched both sides", "She asked to change sides", "She practised only her opening"], correct: 1 },
+      { q: "What prize did Bianca win?",
+        options: ["Best speaker", "Best team", "Best research", "Nothing"], correct: 0 },
+      { q: "What was the most important thing Bianca learnt?",
+        options: ["That uniforms are a good idea", "How to win any debate", "That people who disagree may have good reasons", "That judges prefer confident speakers"], correct: 2 },
+    ],
+  },
+];
+
 // Which passage set each content tier reads. Beginner and Intermediate get
 // their own gentle sets; Advanced falls back to the Intermediate stories;
-// Expert keeps the original hard passages.
+// Expert keeps the original hard passages; Teen has its own set.
 export const READING_SETS = {
   beginner: BEGINNER_READING,
   intermediate: INTERMEDIATE_READING,
   advanced: INTERMEDIATE_READING,
   expert: READING_PASSAGES,
+  teen: TEEN_READING,
 };
 
 export function getReadingSet(contentTier) {
   return READING_SETS[contentTier] || READING_PASSAGES;
 }
 
-const ALL_PASSAGES = [...BEGINNER_READING, ...INTERMEDIATE_READING, ...READING_PASSAGES];
+const ALL_PASSAGES = [...BEGINNER_READING, ...INTERMEDIATE_READING, ...READING_PASSAGES, ...TEEN_READING];
 
 export function getPassage(passageId) {
   return ALL_PASSAGES.find((p) => p.id === passageId) || null;

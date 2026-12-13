@@ -45,14 +45,14 @@ let ADVANCED_ALL = [...ADVANCED_LESSONS];
 let EXPERT_ALL = [...EXPERT_LESSONS];
 
 // Full banks per tier: the original themes plus the Advanced/Expert additions.
-// The TEEN tier (14-18) is Advanced + Expert combined — the full grammar bank.
+// The TEEN tier (14-18) has its own bank, js/grammar-teen.js.
 // advanced/expert/teen start base-only and are filled in by ensureGrammarExtras.
 const BANKS = {
   beginner: LESSONS,
   intermediate: SENTENCE_LESSONS,
   advanced: ADVANCED_ALL,
   expert: EXPERT_ALL,
-  teen: [...ADVANCED_ALL, ...EXPERT_ALL],
+  teen: [], // filled by ensureGrammarExtras from js/grammar-teen.js
 };
 
 // Which tiers depend on the lazy-loaded extras. A flow that enters one of these
@@ -259,74 +259,71 @@ export const TIER_CATEGORIES = {
 };
 
 // ---------------------------------------------------------------------------
-// TEEN tier (14-18): Advanced + Expert combined, generated rather than
-// hand-written. The 68 grammar themes are bundled 4-per-lesson into 17 lessons
-// (matching the other tiers' length), grouped into five named categories. Doing
-// it programmatically guarantees every theme appears exactly once.
+// TEEN tier (14-18): its own bank (js/grammar-teen.js), written for teenagers
+// at B1-B2 with exam grammar, Use of English, teen topics and Romanian traps.
+// 30 themes, three per lesson (24 questions → 50 exercises). Lesson ids are new
+// (the old teen-l1…l17 bundled the Advanced+Expert banks), so saved teen
+// progress goes through the usual migration into legacyCompleted.
 // ---------------------------------------------------------------------------
-function buildTeenCategories() {
-  const themeIds = BANKS.teen.map((t) => t.id);
-  const byId = new Map(BANKS.teen.map((t) => [t.id, t]));
-  const PER_LESSON = 4;
-
-  // 17 lessons of 4 themes each.
-  const lessons = [];
-  for (let i = 0; i < themeIds.length; i += PER_LESSON) {
-    const themes = themeIds.slice(i, i + PER_LESSON);
-    const lead = byId.get(themes[0]);
-    lessons.push({
-      id: `teen-l${lessons.length + 1}`,
-      label: lead.label,        // named after its lead theme
-      emoji: lead.emoji || "🎓",
-      themes,
-    });
-  }
-
-  // Group the lessons into five progression stages.
-  const STAGES = [
-    { id: "teen-tenses",  label: "Tenses and structures",  emoji: "⏳", take: 4 },
-    { id: "teen-precision", label: "Precision and nuance",  emoji: "🎯", take: 4 },
-    { id: "teen-vocab",   label: "Advanced vocabulary",     emoji: "📚", take: 3 },
-    { id: "teen-idioms",  label: "Expressions and idioms",  emoji: "💬", take: 3 },
-    { id: "teen-style",   label: "Style and pitfalls",       emoji: "✍️", take: 99 }, // the rest
-  ];
-
-  const categories = [];
-  let cursor = 0;
-  for (const stage of STAGES) {
-    const slice = lessons.slice(cursor, cursor + stage.take);
-    cursor += slice.length;
-    if (slice.length) categories.push({ id: stage.id, label: stage.label, emoji: stage.emoji, lessons: slice });
-  }
-  return categories;
-}
-
-TIER_CATEGORIES.teen = buildTeenCategories();
+TIER_CATEGORIES.teen = [
+  {
+    id: "teen-tenses", label: "Tenses in context", emoji: "⏳",
+    lessons: [
+      { id: "teen-tenses-1", label: "Present perfect", emoji: "⏱️", themes: ["t-perfect-past", "t-for-since-yet", "t-perfect-continuous"] },
+      { id: "teen-tenses-2", label: "The future", emoji: "🔮", themes: ["t-future-forms", "t-time-clauses", "t-verb-patterns"] },
+    ],
+  },
+  {
+    id: "teen-structures", label: "Exam structures", emoji: "🏗️",
+    lessons: [
+      { id: "teen-struct-1", label: "Conditionals and wishes", emoji: "🔁", themes: ["t-conditionals-12", "t-conditionals-3", "t-wish"] },
+      { id: "teen-struct-2", label: "Passive and reported speech", emoji: "📰", themes: ["t-passive", "t-reported-speech", "t-indirect-questions"] },
+      { id: "teen-struct-3", label: "Relative clauses and linking", emoji: "🔗", themes: ["t-relatives", "t-contrast", "t-purpose-result"] },
+    ],
+  },
+  {
+    id: "teen-use-of-english", label: "Use of English", emoji: "🧩",
+    lessons: [
+      { id: "teen-uoe-1", label: "Word formation", emoji: "🧩", themes: ["t-wf-nouns", "t-wf-adjectives", "t-wf-verbs-adverbs"] },
+      { id: "teen-uoe-2", label: "Collocations and phrasal verbs", emoji: "🧲", themes: ["t-collocations", "t-phrasal", "t-dependent-prep"] },
+    ],
+  },
+  {
+    id: "teen-topics", label: "Topics teens talk about", emoji: "💬",
+    lessons: [
+      { id: "teen-topics-1", label: "Online life", emoji: "📱", themes: ["t-social-media", "t-tech-gaming", "t-opinions"] },
+      { id: "teen-topics-2", label: "The world and the future", emoji: "🌍", themes: ["t-environment", "t-careers", "t-money"] },
+    ],
+  },
+  {
+    id: "teen-traps", label: "Romanian traps", emoji: "🎭",
+    lessons: [
+      { id: "teen-traps-1", label: "Mistakes Romanians make", emoji: "🎭", themes: ["t-false-friends", "t-articles", "t-word-order"] },
+    ],
+  },
+];
 
 // ---------------------------------------------------------------------------
 // Lazy load of the Advanced/Expert extra question banks
 // ---------------------------------------------------------------------------
 // The base banks above cover only a handful of grammar themes; the full
-// Advanced/Expert/Teen content lives in grammar-extra.js + grammar-extra2.js.
-// This imports them once (idempotent, concurrency-safe via a cached promise),
-// merges them into the grammar banks, and rebuilds the generated Teen
-// structure so it reflects the full 68-theme bank. A grammar-tier flow awaits
-// this before touching getCategories / getStructuredLesson / totalLessons.
+// Advanced/Expert content lives in grammar-extra.js + grammar-extra2.js and the
+// Teen bank in grammar-teen.js. This imports them once (idempotent,
+// concurrency-safe via a cached promise) and swaps them into BANKS. A
+// grammar-tier flow awaits this before resolving a grammar lesson's items.
 let extrasPromise = null;
 export function ensureGrammarExtras() {
   if (!extrasPromise) {
     extrasPromise = Promise.all([
       import("./grammar-extra.js"),
       import("./grammar-extra2.js"),
-    ]).then(([extra, extra2]) => {
+      import("./grammar-teen.js"),
+    ]).then(([extra, extra2, teen]) => {
       ADVANCED_ALL = [...ADVANCED_LESSONS, ...extra.ADVANCED_EXTRA, ...extra2.ADVANCED_EXTRA2];
       EXPERT_ALL = [...EXPERT_LESSONS, ...extra.EXPERT_EXTRA, ...extra2.EXPERT_EXTRA2];
       BANKS.advanced = ADVANCED_ALL;
       BANKS.expert = EXPERT_ALL;
-      BANKS.teen = [...ADVANCED_ALL, ...EXPERT_ALL];
-      // The Teen structure is generated from the bank, so rebuild it now that
-      // the bank is complete (replaces the base-only structure built at load).
-      TIER_CATEGORIES.teen = buildTeenCategories();
+      BANKS.teen = teen.TEEN_LESSONS;
     });
   }
   return extrasPromise;

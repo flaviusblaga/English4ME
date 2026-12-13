@@ -1,6 +1,4 @@
 {
   "note": "Known content errors, accepted so CI stays green while they are fixed. Fix them, then run `npm run check:content -- --update-baseline` to shrink this list. Never add to it by hand to silence a new error.",
-  "errors": [
-    "reading-set-missing | profile/teen | no READING_SETS entry for tier \"teen\""
-  ]
+  "errors": []
 }

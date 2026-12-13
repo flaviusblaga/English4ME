@@ -192,7 +192,10 @@
 // v96: lesson content fixes from the teacher audit: English menu labels,
 //      British spelling and words, Romanian translations, commas after fronted
 //      clauses, one correct answer per item (kids sentences, grammar), repeats.
-const CACHE_VERSION = "english4me-v96";
+// v97: Teen gets its own content: 30 exam-focused themes (js/grammar-teen.js,
+//      lazy-loaded) in 10 lessons, and 6 teen reading passages. Old Teen
+//      progress moves to legacyCompleted through the usual migration.
+const CACHE_VERSION = "english4me-v97";
 
 // Critical, visible assets pre-cached on install (before `activate` deletes the
 // previous cache). Without this, a CACHE_VERSION bump left a window with no

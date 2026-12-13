@@ -10,7 +10,7 @@
 // module simply renders whatever they chose. `DEFAULT_REWARDS` in
 // js/families.data.js is only the starting point.
 
-import { READING_PASSAGES } from "./reading-client.js";
+import { READING_PASSAGES, TEEN_READING } from "./reading-client.js";
 import { totalLessons } from "./lesson-structure.js";
 import { DEFAULT_REWARDS, rewardsFor } from "./families.data.js";
 import { fetchFamilyRewards } from "./worker-client.js";
@@ -27,7 +27,7 @@ const TIER_SPECS = {
   },
   teen: {
     buckets: ["lessonsTeen", "reading"],
-    total: () => totalLessons("teen") + READING_PASSAGES.length,
+    total: () => totalLessons("teen") + TEEN_READING.length,
   },
 };
 

@@ -36,8 +36,9 @@ const { LESSONS, SENTENCE_LESSONS } = await import("../js/lessons-client.js");
 const { ADVANCED_LESSONS, EXPERT_LESSONS } = await import("../js/grammar-client.js");
 const { ADVANCED_EXTRA, EXPERT_EXTRA } = await import("../js/grammar-extra.js");
 const { ADVANCED_EXTRA2, EXPERT_EXTRA2 } = await import("../js/grammar-extra2.js");
+const { TEEN_LESSONS } = await import("../js/grammar-teen.js");
 const { TIER_CATEGORIES, ensureGrammarExtras } = await import("../js/lesson-structure.js");
-const { BEGINNER_READING, INTERMEDIATE_READING, READING_PASSAGES, READING_SETS } = await import("../js/reading-client.js");
+const { BEGINNER_READING, INTERMEDIATE_READING, READING_PASSAGES, TEEN_READING, READING_SETS } = await import("../js/reading-client.js");
 const { PLACEMENT_QUESTIONS } = await import("../js/placement-client.js");
 const { SCENARIOS } = await import("../js/scenarios-client.js");
 const { SCENARIO_LESSONS } = await import("../js/scenario-lessons.data.js");
@@ -164,12 +165,15 @@ function checkLabel(where, label) {
 }
 
 // ---------------------------------------------------------------------------
-// Grammar banks (Advanced, Expert; Teen = both)
+// Grammar banks (Advanced, Expert, Teen)
 // ---------------------------------------------------------------------------
 {
+  // Teen has its own bank; duplicates are checked within each audience
+  // (kids: Advanced + Expert, teens: Teen), since nobody sees both.
+  for (const banks of [[["advanced", ADVANCED], ["expert", EXPERT]], [["teen", TEEN_LESSONS]]]) {
   const seenQ = new Map();
   const seenFilled = new Map();
-  for (const [tier, bank] of [["advanced", ADVANCED], ["expert", EXPERT]]) {
+  for (const [tier, bank] of banks) {
     for (const theme of bank) {
       const at = `${tier}/${theme.id}`;
       checkLabel(at, theme.label);
@@ -198,14 +202,16 @@ function checkLabel(where, label) {
       }
     }
   }
+  }
 }
 
 // Repeated teaching points across the grammar banks: the same 4-word chunk
 // around the answer in two different themes ("call it a day" twice). Teen sees
 // both banks, so a repeat there is a wasted question. Warning only.
 {
+  for (const banks of [[["advanced", ADVANCED], ["expert", EXPERT]], [["teen", TEEN_LESSONS]]]) {
   const chunks = new Map();
-  for (const [tier, bank] of [["advanced", ADVANCED], ["expert", EXPERT]]) {
+  for (const [tier, bank] of banks) {
     for (const theme of bank) {
       for (const q of theme.questions || []) {
         const answer = (q.options || [])[q.correct];
@@ -231,6 +237,7 @@ function checkLabel(where, label) {
     byPair.set(pair, [...(byPair.get(pair) || []), chunk]);
   }
   for (const [pair, list] of byPair) warn("repeated-chunk", pair, list.map((c) => `"${c}"`).join(", "));
+  }
 }
 
 // ---------------------------------------------------------------------------
@@ -248,7 +255,7 @@ for (const [tier, cats] of Object.entries(TIER_CATEGORIES)) {
 // ---------------------------------------------------------------------------
 {
   const seen = new Map();
-  for (const [set, passages] of [["beginner", BEGINNER_READING], ["intermediate", INTERMEDIATE_READING], ["expert", READING_PASSAGES]]) {
+  for (const [set, passages] of [["beginner", BEGINNER_READING], ["intermediate", INTERMEDIATE_READING], ["expert", READING_PASSAGES], ["teen", TEEN_READING]]) {
     for (const p of passages) {
       const where = `reading/${set}/${p.id || p.title}`;
       if (!p.id) error("structure", where, "missing id");
