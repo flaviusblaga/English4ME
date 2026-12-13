@@ -128,6 +128,11 @@ body[data-usertype="adult"] .identity-avatar img {
 }
 
 /* ---------- 7. Progress + accents ---------- */
+.continue-cta { background: var(--primary); color: #fff; box-shadow: none; border-radius: var(--r-pill); }
+:root[data-theme="dark"] .continue-cta { background: #EEF3F1; color: #07090A; }
+.continue-bar { height: 6px; background: var(--line); }
+.continue-bar > i { background: var(--secondary); }
+.continue-eyebrow { letter-spacing: 0.02em; }
 .progress-track { background: var(--line); border-radius: 3px; height: 6px; }
 .progress-fill { background: var(--secondary); border-radius: 3px; }
 .gamification-streak { background: var(--rd-accent-wash); color: var(--rd-accent); }
@@ -140,14 +145,16 @@ body[data-usertype="adult"] .identity-avatar img {
    9. DESKTOP (>= 900px)
    ============================================================= */
 @media (min-width: 900px) {
-  /* Wider canvas for the screens that have a desktop layout. */
+  /* Wider canvas for the screens that have a desktop layout. When the side
+     rail is on screen, leave room for it on the left. */
+  body:has(#app-nav:not([hidden])) .screen { max-width: min(1120px, calc(100vw - 240px)); }
   #screen-profile-picker,
   #screen-level-picker,
   #screen-lesson,
   #screen-reading,
   #screen-parent-view,
   #screen-control-panel {
-    max-width: 1120px;
+    max-width: min(1120px, calc(100vw - 48px));
   }
 
   /* Bottom nav becomes a floating left rail. */
@@ -204,7 +211,10 @@ body[data-usertype="adult"] .identity-avatar img {
   #lesson-menu-view > #lesson-menu-grid { grid-column: 2; }
   #lesson-menu-view > #lesson-list-heading { grid-row: 1; margin-top: 0; }
   #lesson-menu-view > #lesson-menu-grid { grid-row: 2 / span 40; padding-inline: 0; }
-  #lesson-mascot-select-bar { padding-inline: 24px; }
+  #lesson-mascot-select-bar { padding-inline: 24px; flex-wrap: nowrap; }
+  #lesson-mascot-select-bar .mascot-select-label { flex: 0 0 auto; flex-basis: auto; margin-right: 6px; max-width: 90px; }
+  #lesson-mascot-select-bar .mascot-select-btn { flex: 1 1 0; min-width: 0; }
+  #lesson-mascot-select-bar .mascot-avatar--body { height: 56px; }
 
   /* Exercises, stats, checkpoint, completion: a calm centred column. */
   #lesson-exercise-view,
