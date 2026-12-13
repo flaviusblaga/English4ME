@@ -388,8 +388,12 @@ function questionTypeLabel(type) {
 
 // Mascots that have a full set of animated poses (assets/mascot/<file>-<state>.webp).
 // Where one of them is the speaker, the static portrait is swapped for the live,
-// animated character; the others keep their portrait until they get poses too.
-const LIVE_MASCOTS = { Bobo: "bobo" };
+// animated character (any name without poses keeps its static portrait).
+const LIVE_MASCOTS = {
+  Bobo: "bobo", Fizz: "fizz", Sushi: "sushi",
+  // Poses ready for the other Socatei, should they join the lessons later.
+  Maki: "maki", Otto: "otto", Rex: "rex", Spike: "spike",
+};
 const liveMascots = new Map(); // portrait <img> -> { host, mascot }
 
 // Returns the live mascot standing in for this portrait, or null when the

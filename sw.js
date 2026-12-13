@@ -170,7 +170,10 @@
 // v88: live animated Bobo (js/mascot.js + assets/mascot/bobo-*.webp) stands in
 //      for Bobo's portrait in kids' lessons: wave/think when he asks,
 //      happy/oops when he reacts, a victory dance on the completion screen.
-const CACHE_VERSION = "english4me-v88";
+// v89: Fizz and Sushi get animated poses too (assets/mascot/<name>-*.webp, plus
+//      Maki/Otto/Rex/Spike for the demo page), and the "My teacher today" /
+//      "Talk to" chips show each character's whole body instead of a face.
+const CACHE_VERSION = "english4me-v89";
 
 // Critical, visible assets pre-cached on install (before `activate` deletes the
 // previous cache). Without this, a CACHE_VERSION bump left a window with no
@@ -204,6 +207,21 @@ const PRECACHE = [
   "assets/mascot/bobo-oops.webp",
   "assets/mascot/bobo-think.webp",
   "assets/mascot/bobo-party.webp",
+  "assets/mascot/bobo-chip.webp",
+  "assets/mascot/fizz-chip.webp",
+  "assets/mascot/sushi-chip.webp",
+  "assets/mascot/fizz-idle.webp",
+  "assets/mascot/fizz-wave.webp",
+  "assets/mascot/fizz-happy.webp",
+  "assets/mascot/fizz-oops.webp",
+  "assets/mascot/fizz-think.webp",
+  "assets/mascot/fizz-party.webp",
+  "assets/mascot/sushi-idle.webp",
+  "assets/mascot/sushi-wave.webp",
+  "assets/mascot/sushi-happy.webp",
+  "assets/mascot/sushi-oops.webp",
+  "assets/mascot/sushi-think.webp",
+  "assets/mascot/sushi-party.webp",
 ];
 
 self.addEventListener("install", (event) => {

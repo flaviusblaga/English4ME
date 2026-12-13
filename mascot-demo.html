@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex">
-  <title>Bobo – mascotă (demo)</title>
+  <title>Socatei – mascote (demo)</title>
   <style>
     body{margin:0;min-height:100vh;display:grid;place-items:center;background:#F2F5F3;color:#0D2629;
       font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -15,12 +15,14 @@
     .btns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:560px}
     button{font:600 15px/1 inherit;padding:11px 16px;border-radius:12px;border:1.5px solid #0D2629;background:#fff;color:#0D2629;cursor:pointer}
     button:hover{background:#0D2629;color:#fff}
+    #who button.on{background:#0D2629;color:#fff}
     button.primary{background:#C2551F;border-color:#C2551F;color:#fff}
     p{margin:0;color:#5E7A73;max-width:520px;text-align:center;font-size:14px}
   </style>
 </head>
 <body>
 <main>
+  <div class="btns" id="who"></div>
   <div class="stage">
     <div class="card"><div id="big"></div><small>în lecție · 200 px</small></div>
     <div class="card"><div id="small"></div><small>în colț · 96 px</small></div>
@@ -34,12 +36,21 @@
     <button data-s="party">Lecție gata</button>
     <button class="primary" id="demo">Rulează o lecție</button>
   </div>
-  <p>Atinge-l pe Bobo ca să reacționeze.</p>
+  <p>Atinge personajul ca să reacționeze.</p>
 </main>
 <script type="module">
   import { createMascot } from "./js/mascot.js";
-  const big = createMascot(document.getElementById("big"), { name: "bobo", size: 200, label: "Bobo" });
-  const small = createMascot(document.getElementById("small"), { name: "bobo", size: 96, label: "Bobo" });
+  const NAMES = ["Bobo", "Fizz", "Sushi", "Maki", "Otto", "Rex", "Spike"];
+  let big, small;
+  const who = document.getElementById("who");
+  function pick(name) {
+    big?.destroy(); small?.destroy();
+    big = createMascot(document.getElementById("big"), { name: name.toLowerCase(), size: 200, label: name });
+    small = createMascot(document.getElementById("small"), { name: name.toLowerCase(), size: 96, label: name });
+    who.querySelectorAll("button").forEach((b) => b.classList.toggle("on", b.textContent === name));
+    setTimeout(() => playBoth("wave"), 200);
+  }
+  NAMES.forEach((n) => { const b = document.createElement("button"); b.textContent = n; b.onclick = () => pick(n); who.append(b); });
   const lines = { wave: "Hi! Ready?", happy: "Correct! 🎉", oops: "Almost! Try again.", think: "Hmm…", party: "Lesson done!" };
   const playBoth = (s) => { big.play(s); small.play(s); if (lines[s]) big.say(lines[s]); else big.hush(); };
   document.querySelectorAll("[data-s]").forEach((b) => b.onclick = () => playBoth(b.dataset.s));
@@ -49,7 +60,7 @@
       playBoth(s); await wait(ms);
     }
   };
-  setTimeout(() => playBoth("wave"), 600);
+  pick(new URLSearchParams(location.search).get("m") || "Bobo");
 </script>
 </body>
 </html>
