@@ -61,6 +61,13 @@ phrasebank, scenarios). Invite-only.
 
 ## Tests / CI
 - `npm run check` → `node --check` every JS file + `sw.js`.
+- `npm run check:content` → lesson content check (`scripts/validate-content.mjs`):
+  structure, duplicates, British spelling, English labels, commas after fronted
+  clauses, Romanian diacritics. Known issues sit in `scripts/content-baseline.json`;
+  only NEW errors fail CI. Fixing content? Re-run with `-- --update-baseline` so
+  the list shrinks; never add to it by hand. Authoring rules (one defensible
+  answer per item, level per tier, RO-learner errors) are in the global skill
+  `english4me-lesson-author`.
 - `npx playwright test` runs `tests/` (hermetic: external Google origins are
   stubbed; a seeded localStorage session restores the static-family picker).
   Locally set `PW_CHROMIUM=/opt/pw-browsers/chromium-1194/chrome-linux/chrome`.

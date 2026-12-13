@@ -5,6 +5,7 @@
   "description": "Dev tooling only (tests / CI). The app itself is static — no build step, no runtime dependencies.",
   "scripts": {
     "check": "for f in js/*.js sw.js; do node --check \"$f\" || exit 1; done",
+    "check:content": "node --no-warnings scripts/validate-content.mjs",
     "test": "playwright test"
   },
   "devDependencies": {

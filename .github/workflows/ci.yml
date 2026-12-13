@@ -23,6 +23,20 @@ jobs:
             node --check "$f"
           done
 
+  content:
+    name: Lesson content check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      # Structure, duplicates, British spelling, English labels, commas,
+      # Romanian diacritics. Known issues live in scripts/content-baseline.json;
+      # only NEW errors fail the build.
+      - name: Validate lesson content
+        run: node --no-warnings scripts/validate-content.mjs
+
   smoke:
     name: Smoke (Playwright)
     runs-on: ubuntu-latest
