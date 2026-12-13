@@ -83,7 +83,7 @@ const sentencesOf = (text) => String(text ?? "").split(/(?<=[.!?])\s+/).filter(B
 const CEDILLA = /[şţŞŢ]/;
 // UI labels must be English (see CLAUDE.md "Language"). Diacritics or common
 // Romanian words in a label give it away.
-const RO_LABEL = /[ăâîșțĂÂÎȘȚşţ]|\b(si|și|din|cu|despre|lumea|cum|mea|natura|vocabular|timpuri|verbe|reguli|perechi|marcatori|substantivizare|idiomuri|proverbe|adverbe|acordul|comparatii|structuri|fraza|precizie|nuanta|cuvinte|forma|expresii|capcane|stil|registru|formulezi|trecut|viitor|obiceiuri|vorbire|intrebari|pasiv|cauzativ|relative si|conditionale|gerunziu|tipare|articole|nenumarabile|cantitati|determinanti|comparatii|ordinea|deductie|obligatie|contrast si|scop|intensitate|scurte|particula|prepozitie|dificile|ortografie|generale|birou|corp|bani|timp|fixe|confuzii|prieteni|falsi|greseli|frecvente|omofone|pozitia|nuante|cantitate|inversiune|scindare|ireal|fine|elipsa|emfaza|reformulare|formal si|prudenta|academice|conotatie|colocatii|golite|formarea|conectori|subiect)\b/i;
+const RO_LABEL = /[ăâîșțĂÂÎȘȚşţ]|\b(si|și|din|cu|despre|lumea|cum|mea|natura|vocabular|timpuri|verbe|reguli|perechi|marcatori|substantivizare|idiomuri|proverbe|adverbe|acordul|comparatii|structuri|fraza|precizie|nuanta|cuvinte|forma|expresii|capcane|stil|registru|formulezi|trecut|viitor|obiceiuri|vorbire|intrebari|pasiv|cauzativ|relative si|conditionale|gerunziu|tipare|articole|nenumarabile|cantitati|determinanti|comparatii|ordinea|deductie|obligatie|contrast si|scop|intensitate|scurte|particula|prepozitie|dificile|ortografie|generale|birou|corp|bani|timp|fixe|confuzii|prieteni|falsi|greseli|frecvente|omofone|pozitia|nuante|cantitate|inversiune|scindare|ireal|fine|elipsa|emfaza|reformulare|formal si|prudenta|academice|conotatie|colocatii|golite|formarea|conectori|subiect|duble)\b/i;
 
 function checkEnglish(where, text, { comma = true } = {}) {
   if (!text) return;
@@ -336,7 +336,12 @@ for (const f of FACTS) {
 // Baseline + output
 // ---------------------------------------------------------------------------
 const errors = issues.filter((i) => i.level === "error");
-const warnings = issues.filter((i) => i.level === "warning");
+// Warnings a teacher has read and judged fine. The fingerprint includes the
+// options, so editing a reviewed item brings its warning back.
+const REVIEWED_PATH = join(HERE, "content-reviewed.json");
+const reviewed = new Set(existsSync(REVIEWED_PATH) ? JSON.parse(readFileSync(REVIEWED_PATH, "utf8")).warnings : []);
+const allWarnings = issues.filter((i) => i.level === "warning");
+const warnings = allWarnings.filter((i) => !reviewed.has(fingerprint(i)));
 
 if (args.has("--update-baseline")) {
   const list = [...new Set(errors.map(fingerprint))].sort();
@@ -356,7 +361,7 @@ const stale = [...baseline].filter((f) => !current.has(f));
 const byRule = (list) => list.reduce((m, i) => m.set(i.rule, (m.get(i.rule) || 0) + 1), new Map());
 const summary = (list) => [...byRule(list)].map(([r, n]) => `${r} ${n}`).join(", ") || "none";
 
-console.log(`Content check: ${errors.length} errors (${errors.length - fresh.length} known), ${warnings.length} warnings.`);
+console.log(`Content check: ${errors.length} errors (${errors.length - fresh.length} known), ${warnings.length} warnings (${allWarnings.length - warnings.length} reviewed).`);
 console.log(`  errors by rule:   ${summary(errors)}`);
 console.log(`  warnings by rule: ${summary(warnings)}`);
 

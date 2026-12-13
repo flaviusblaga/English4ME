@@ -50,7 +50,7 @@ export const ADVANCED_EXTRA2 = [
         explain: "Trousers is always plural; a single item is a pair of trousers." },
       { q: "He made good ____ on the project.", options: ["progresses", "progress", "a progress", "progressing"], correct: 1,
         explain: "Progress is uncountable." },
-      { q: "The ____ are on the table — help yourself.", options: ["fruit", "fruits", "fruit's", "a fruit"], correct: 0,
+      { q: "The ____ is on the table — help yourself.", options: ["fruit", "fruits", "fruit's", "a fruit"], correct: 0,
         explain: "Fruit is normally uncountable; fruits means different varieties." },
       { q: "We had some interesting ____ during the trip.", options: ["experience", "experiences", "an experience", "experiencing"], correct: 1,
         explain: "Experience is countable when it means individual events." },
@@ -142,8 +142,8 @@ export const ADVANCED_EXTRA2 = [
         explain: "Duration up to a future point → future perfect continuous." },
       { q: "____ you be using the car tonight?", options: ["Will", "Would", "Do", "Are"], correct: 0,
         explain: "Future continuous is also a polite way to ask about plans." },
-      { q: "In ten years' time robots ____ most of this work.", options: ["will do", "will have done", "will be doing", "do"], correct: 2,
-        explain: "An ongoing state of affairs at a future time → future continuous." },
+      { q: "This time next week, I ____ on a beach in Greece.", options: ["will lie", "will have lain", "will be lying", "lie"], correct: 2,
+        explain: "This time next week + an action in progress → future continuous." },
       { q: "I hope I ____ my driving test by the summer.", options: ["will pass", "will have passed", "pass", "am passing"], correct: 1,
         explain: '"By the summer" sets a deadline → future perfect.' },
     ],
@@ -167,13 +167,13 @@ export const ADVANCED_EXTRA2 = [
         explain: "Passive meaning — the results were published." },
       { q: "____ by the noise, the baby started to cry.", options: ["Waking", "Woken", "Wake", "To wake"], correct: 1,
         explain: "The baby received the action, so the past participle is right." },
-      { q: "____ harder, she would have finished on time.", options: ["Working", "Having worked", "Worked", "To work"], correct: 1,
-        explain: "Having worked expresses the completed cause." },
+      { q: "____ all her homework, she went out to play.", options: ["Having finished", "Finished", "To finish", "Finish"], correct: 0,
+        explain: "Having + past participle shows the first action was finished before the second." },
     ],
   },
   {
     id: "agreement",
-    label: "Acordul subiect–verb",
+    label: "Subject–verb agreement",
     emoji: "🔗",
     questions: [
       { q: "The news ____ better today.", options: ["are", "is", "were", "have"], correct: 1,
@@ -186,8 +186,8 @@ export const ADVANCED_EXTRA2 = [
         explain: "Neither of + plural noun still takes a singular verb." },
       { q: "Mathematics ____ my favourite subject.", options: ["are", "is", "were", "have"], correct: 1,
         explain: "Subjects ending in -ics are singular." },
-      { q: "The team ____ playing brilliantly this season.", options: ["is", "are", "has", "was"], correct: 1,
-        explain: "A group acting as individuals takes a plural verb in British usage." },
+      { q: "These scissors ____ very sharp.", options: ["is", "are", "has", "was"], correct: 1,
+        explain: "Scissors is a plural noun, so it takes are." },
       { q: "There ____ a lot of people outside.", options: ["is", "are", "was", "has"], correct: 1,
         explain: "The real subject is people, which is plural." },
       { q: "Ten kilometres ____ a long way to walk.", options: ["are", "is", "were", "have"], correct: 1,
@@ -242,7 +242,7 @@ export const ADVANCED_EXTRA2 = [
   },
   {
     id: "double-comparatives",
-    label: "Comparative duble",
+    label: "Double comparatives",
     emoji: "📈",
     questions: [
       { q: "The more you practise, ____ you get.", options: ["the better", "better", "the best", "more better"], correct: 0,
@@ -301,7 +301,7 @@ export const ADVANCED_EXTRA2 = [
         explain: "So + adjective + that expresses result." },
       { q: "It was ____ a cold day that we stayed in.", options: ["so", "such", "too", "very"], correct: 1,
         explain: "Such + a + adjective + noun." },
-      { q: "He studied hard ____ to pass.", options: ["in order", "for", "so", "that"], correct: 0,
+      { q: "She saved her pocket money ____ to buy a bike.", options: ["in order", "for", "so", "that"], correct: 0,
         explain: "In order to is the formal purpose phrase." },
       { q: "Take a map ____ you get lost.", options: ["in case", "for case", "in the case", "so case"], correct: 0,
         explain: "In case = as a precaution." },
@@ -334,7 +334,7 @@ export const ADVANCED_EXTRA2 = [
   },
   {
     id: "spelling-rules",
-    label: "Reguli de ortografie",
+    label: "Spelling rules",
     emoji: "✒️",
     questions: [
       { q: "study → he ____", options: ["studys", "studies", "studyes", "studis"], correct: 1,
@@ -375,7 +375,7 @@ export const EXPERT_EXTRA2 = [
         explain: "That follows the fronted element in an it-cleft." },
       { q: "____ happened next surprised us all.", options: ["That", "It", "What", "Which"], correct: 2,
         explain: "What introduces the noun clause acting as subject." },
-      { q: "The reason ____ I called is simple.", options: ["what", "why", "which", "that"], correct: 1,
+      { q: "The reason ____ I called is simple.", options: ["what", "why", "which", "who"], correct: 1,
         explain: "The reason why (or the reason that) is the fixed pairing." },
       { q: "____ they did was completely unfair.", options: ["That", "What", "Which", "It"], correct: 1,
         explain: "Again a what-cleft fronting the action for emphasis." },
@@ -406,7 +406,7 @@ export const EXPERT_EXTRA2 = [
   },
   {
     id: "discourse-markers",
-    label: "Marcatori de discurs",
+    label: "Discourse markers",
     emoji: "🧭",
     questions: [
       { q: "____, let's look at the numbers.", options: ["Firstly", "At first", "First of all time", "In the first"], correct: 0,
@@ -429,7 +429,7 @@ export const EXPERT_EXTRA2 = [
   },
   {
     id: "binomials",
-    label: "Perechi fixe",
+    label: "Word pairs",
     emoji: "⚖️",
     questions: [
       { q: "Let's weigh the pros and ____.", options: ["contras", "cons", "againsts", "opposites"], correct: 1,
@@ -452,7 +452,7 @@ export const EXPERT_EXTRA2 = [
   },
   {
     id: "delexical-verbs",
-    label: "Verbe golite de sens",
+    label: "Delexical verbs",
     emoji: "🫗",
     questions: [
       { q: "Let's ____ a look at the figures.", options: ["do", "make", "have", "give"], correct: 2,
@@ -544,7 +544,7 @@ export const EXPERT_EXTRA2 = [
   },
   {
     id: "academic-verbs",
-    label: "Verbe formale",
+    label: "Formal verbs",
     emoji: "🎓",
     questions: [
       { q: "The study ____ three main causes.", options: ["found out", "identified", "spotted", "dug up"], correct: 1,
@@ -613,7 +613,7 @@ export const EXPERT_EXTRA2 = [
   },
   {
     id: "proverbs",
-    label: "Proverbe",
+    label: "Proverbs",
     emoji: "📜",
     questions: [
       { q: "Don't count your chickens before they ____.", options: ["grow", "hatch", "fly", "lay"], correct: 1,
@@ -636,7 +636,7 @@ export const EXPERT_EXTRA2 = [
   },
   {
     id: "emphasis-adverbs",
-    label: "Adverbe de intensitate",
+    label: "Intensifying adverbs",
     emoji: "📢",
     questions: [
       { q: "The film was ____ brilliant.", options: ["very", "absolutely", "much", "too much"], correct: 1,
@@ -659,7 +659,7 @@ export const EXPERT_EXTRA2 = [
   },
   {
     id: "nominalisation",
-    label: "Substantivizare",
+    label: "Nominalisation",
     emoji: "🏛️",
     questions: [
       { q: "Formal noun from \"decide\":", options: ["deciding", "decision", "decisive", "decidement"], correct: 1,
@@ -682,7 +682,7 @@ export const EXPERT_EXTRA2 = [
   },
   {
     id: "idioms-money",
-    label: "Idiomuri despre bani",
+    label: "Money idioms",
     emoji: "💰",
     questions: [
       { q: "That car cost a small ____.", options: ["fortune", "treasure", "money", "gold"], correct: 0,
@@ -693,7 +693,7 @@ export const EXPERT_EXTRA2 = [
         explain: "Rolling in money = extremely rich." },
       { q: "That price is a rip-____.", options: ["off", "up", "out", "over"], correct: 0,
         explain: "A rip-off = grossly overpriced." },
-      { q: "Let us go ____ on the bill.", options: ["Dutch", "German", "French", "Swiss"], correct: 0,
+      { q: "Let's go ____ on the bill.", options: ["Dutch", "German", "French", "Swiss"], correct: 0,
         explain: "Go Dutch = each person pays their own share." },
       { q: "She is saving for a rainy ____.", options: ["day", "week", "time", "season"], correct: 0,
         explain: "For a rainy day = for a future difficulty." },
@@ -705,13 +705,13 @@ export const EXPERT_EXTRA2 = [
   },
   {
     id: "idioms-time",
-    label: "Idiomuri despre timp",
+    label: "Time idioms",
     emoji: "⏳",
     questions: [
       { q: "We finished in the ____ of time.", options: ["nick", "cut", "edge", "point"], correct: 0,
         explain: "In the nick of time = only just in time." },
-      { q: "It is late — let us call it a ____.", options: ["day", "night", "time", "end"], correct: 0,
-        explain: "Call it a day = stop working for now." },
+      { q: "They will find out soon — it's only a matter of ____.", options: ["time", "hours", "clock", "days"], correct: 0,
+        explain: "A matter of time = it will certainly happen soon." },
       { q: "He arrived out of the ____.", options: ["blue", "green", "red", "grey"], correct: 0,
         explain: "Out of the blue = completely unexpectedly." },
       { q: "That happens once in a blue ____.", options: ["sky", "moon", "star", "day"], correct: 1,
@@ -722,8 +722,8 @@ export const EXPERT_EXTRA2 = [
         explain: "In the long run = eventually." },
       { q: "Time ____ when you are having fun.", options: ["runs", "flies", "jumps", "walks"], correct: 1,
         explain: "Time flies is the fixed saying." },
-      { q: "Let us play it by ____ and decide later.", options: ["ear", "eye", "hand", "time"], correct: 0,
-        explain: "Play it by ear = decide as you go." },
+      { q: "Start today — there's no time like the ____.", options: ["present", "future", "past", "moment"], correct: 0,
+        explain: "No time like the present = now is the best moment to do it." },
     ],
   },
   {
@@ -783,12 +783,12 @@ export const EXPERT_EXTRA2 = [
         explain: "A finished period takes the past simple." },
       { q: "She ____ always losing her keys!", options: ["is", "has", "does", "was"], correct: 0,
         explain: "Present continuous + always expresses irritation at a habit." },
-      { q: "The train ____ at 7.15 tomorrow.", options: ["is leaving", "leaves", "will leave", "left"], correct: 1,
+      { q: "Our flight ____ at 6 a.m. on Monday, so we must get up early.", options: ["left", "leaves", "has left", "leaving"], correct: 1,
         explain: "Timetables take the present simple even about the future." },
       { q: "I ____ him tomorrow — it is all arranged.", options: ["will meet", "am meeting", "meet", "would meet"], correct: 1,
         explain: "A fixed arrangement takes the present continuous." },
-      { q: "Look at those clouds — it ____ rain.", options: ["will", "is going to", "shall", "would"], correct: 1,
-        explain: "Present evidence points to going to, not will." },
+      { q: "Hurry up — the bus ____ leave!", options: ["is about to", "is about", "about to", "will about"], correct: 0,
+        explain: "Be about to = going to happen very soon." },
       { q: "That is the phone ringing — I ____ it.", options: ["am getting", "will get", "get", "would get"], correct: 1,
         explain: "A decision made at the moment of speaking takes will." },
       { q: "I ____ tennis since I was six.", options: ["play", "played", "have been playing", "was playing"], correct: 2,
@@ -829,12 +829,12 @@ export const EXPERT_EXTRA2 = [
         explain: "Be used to + -ing means it is familiar now." },
       { q: "She suggested ____ a break.", options: ["to take", "taking", "take", "us to take"], correct: 1,
         explain: "Suggest takes -ing or that + clause, never to + verb." },
-      { q: "I explained ____ the problem.", options: ["him", "to him", "at him", "for him"], correct: 1,
-        explain: "Explain something TO someone." },
+      { q: "I explained the problem ____ him.", options: ["to", "at", "for", "with"], correct: 0,
+        explain: "Explain something TO someone; never explain him the problem." },
       { q: "Despite ____ tired, he continued.", options: ["he was", "being", "was", "that he"], correct: 1,
         explain: "Despite takes a noun or -ing form, not a clause." },
-      { q: "It depends ____ the weather.", options: ["of", "on", "from", "by"], correct: 1,
-        explain: "Depend ON — depend of is a direct-translation error." },
+      { q: "My little brother is afraid ____ the dark.", options: ["of", "from", "by", "for"], correct: 0,
+        explain: "Afraid OF: not afraid from, the direct translation of frică de." },
       { q: "I am interested ____ learning more.", options: ["to", "in", "for", "about"], correct: 1,
         explain: "Interested in + -ing." },
       { q: "The information ____ very useful.", options: ["are", "is", "were", "have been"], correct: 1,

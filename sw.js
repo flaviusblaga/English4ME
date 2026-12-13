@@ -189,7 +189,10 @@
 // v95: redesign "premium editorial, calm" (css/redesign.css, loaded after
 //      style.css): pill buttons, 20px cards, one apricot accent, mascots always
 //      whole; desktop layouts (>=900px) for kids menu, pickers, parent, admin.
-const CACHE_VERSION = "english4me-v95";
+// v96: lesson content fixes from the teacher audit: English menu labels,
+//      British spelling and words, Romanian translations, commas after fronted
+//      clauses, one correct answer per item (kids sentences, grammar), repeats.
+const CACHE_VERSION = "english4me-v96";
 
 // Critical, visible assets pre-cached on install (before `activate` deletes the
 // previous cache). Without this, a CACHE_VERSION bump left a window with no

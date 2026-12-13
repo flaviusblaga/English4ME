@@ -14,7 +14,7 @@ export const BEGINNER_READING = [
     text: "I have a dog. His name is Max. Max is brown and small. He likes to run and play. Every day, we play in the park. Max is my best friend.",
     questions: [
       { q: "What is the dog's name?", options: ["Max", "Tom", "Rex", "Sam"], correct: 0 },
-      { q: "What color is Max?", options: ["Black", "White", "Brown", "Grey"], correct: 2 },
+      { q: "What colour is Max?", options: ["Black", "White", "Brown", "Grey"], correct: 2 },
       { q: "Where do they play?", options: ["At school", "In the park", "At home", "In the car"], correct: 1 },
     ],
   },
@@ -24,7 +24,7 @@ export const BEGINNER_READING = [
     emoji: "🍎",
     text: "Ana has a red apple. The apple is big and sweet. She eats it after lunch. Apples are good for you. Ana likes apples very much.",
     questions: [
-      { q: "What color is the apple?", options: ["Green", "Red", "Yellow", "Blue"], correct: 1 },
+      { q: "What colour is the apple?", options: ["Green", "Red", "Yellow", "Blue"], correct: 1 },
       { q: "How does the apple taste?", options: ["Sour", "Salty", "Sweet", "Bitter"], correct: 2 },
       { q: "When does Ana eat the apple?", options: ["After lunch", "Before school", "At night", "In the car"], correct: 0 },
     ],
@@ -46,14 +46,14 @@ export const BEGINNER_READING = [
     emoji: "🐱",
     text: "Lily has a small cat. The cat is white and soft. It sleeps all day on the bed. At night, the cat plays with a ball. Lily loves her cat.",
     questions: [
-      { q: "What color is the cat?", options: ["Black", "Brown", "White", "Orange"], correct: 2 },
+      { q: "What colour is the cat?", options: ["Black", "Brown", "White", "Orange"], correct: 2 },
       { q: "Where does the cat sleep?", options: ["On the bed", "On the chair", "In the box", "On the floor"], correct: 0 },
       { q: "When does the cat play?", options: ["In the morning", "At night", "After lunch", "At school"], correct: 1 },
     ],
   },
   {
     id: "b-big-tree", title: "The Big Tree", emoji: "🌳",
-    text: "In our garden there is a big tree. It is very old and very tall. In summer, the tree has many green leaves. Birds make their nests in the tree. My brother and I like to sit under it when the sun is hot. It is our favorite place to play.",
+    text: "In our garden there is a big tree. It is very old and very tall. In summer, the tree has many green leaves. Birds make their nests in the tree. My brother and I like to sit under it when the sun is hot. It is our favourite place to play.",
     questions: [
       { q: "Where is the tree?", options: ["In the park", "In our garden", "At school", "In the forest"], correct: 1 },
       { q: "When does the tree have green leaves?", options: ["In winter", "In summer", "At night", "Never"], correct: 1 },
@@ -64,7 +64,7 @@ export const BEGINNER_READING = [
     id: "b-school-bag", title: "My School Bag", emoji: "🎒",
     text: "This is my school bag. It is blue and green. Inside, I have my books, my pencils, and my lunch. My bag is a little heavy, but I like it. Every morning, I put it on my back and walk to school with my friend.",
     questions: [
-      { q: "What colors is the bag?", options: ["Red and yellow", "Blue and green", "Black and white", "Pink"], correct: 1 },
+      { q: "What colours is the bag?", options: ["Red and yellow", "Blue and green", "Black and white", "Pink"], correct: 1 },
       { q: "What is inside the bag?", options: ["Toys and games", "Books, pencils, and lunch", "A cat", "Shoes"], correct: 1 },
       { q: "How does the child go to school?", options: ["By car", "By bus", "Walks with a friend", "By train"], correct: 2 },
     ],
@@ -152,11 +152,11 @@ export const BEGINNER_READING = [
   },
   {
     id: "b-zoo-trip", title: "The Zoo Trip", emoji: "🦁",
-    text: "Yesterday my class went to the zoo. We saw lions, monkeys, and a big elephant. The monkeys were very funny and made us laugh. My favorite animal was the tall giraffe. We ate our lunch near the birds. It was a wonderful day.",
+    text: "Yesterday my class went to the zoo. We saw lions, monkeys, and a big elephant. The monkeys were very funny and made us laugh. My favourite animal was the tall giraffe. We ate our lunch near the birds. It was a wonderful day.",
     questions: [
       { q: "Where did the class go?", options: ["To the park", "To the zoo", "To the museum", "To the beach"], correct: 1 },
       { q: "Which animals were funny?", options: ["The lions", "The monkeys", "The birds", "The fish"], correct: 1 },
-      { q: "What was the child's favorite animal?", options: ["The lion", "The giraffe", "The elephant", "The monkey"], correct: 1 },
+      { q: "What was the child's favourite animal?", options: ["The lion", "The giraffe", "The elephant", "The monkey"], correct: 1 },
     ],
   },
   {
@@ -164,7 +164,7 @@ export const BEGINNER_READING = [
     text: "It was a very hot day. My father took me to the shop to buy ice cream. I chose strawberry and he chose chocolate. The ice cream was cold and sweet. We ate it in the park under a tree. I want ice cream again tomorrow!",
     questions: [
       { q: "How was the day?", options: ["Cold", "Very hot", "Rainy", "Windy"], correct: 1 },
-      { q: "What flavor did the child choose?", options: ["Chocolate", "Strawberry", "Vanilla", "Lemon"], correct: 1 },
+      { q: "What flavour did the child choose?", options: ["Chocolate", "Strawberry", "Vanilla", "Lemon"], correct: 1 },
       { q: "Where did they eat the ice cream?", options: ["At home", "In the park", "In the shop", "In the car"], correct: 1 },
     ],
   },
@@ -246,9 +246,9 @@ export const INTERMEDIATE_READING = [
   },
   {
     id: "i-homework-mixup", title: "The Homework Mix-up", emoji: "📓",
-    text: "Andrei was sure he had finished his math homework, but when the teacher asked for it, his notebook was full of drawings instead. He had taken his little sister's notebook by mistake! His face turned red. Luckily, the teacher smiled and let him bring the real homework the next day. That evening, Andrei wrote his name in big letters on every notebook so it would never happen again.",
+    text: "Andrei was sure he had finished his maths homework, but when the teacher asked for it, his notebook was full of drawings instead. He had taken his little sister's notebook by mistake! His face turned red. Luckily, the teacher smiled and let him bring the real homework the next day. That evening, Andrei wrote his name in big letters on every notebook so it would never happen again.",
     questions: [
-      { q: "What did Andrei find in the notebook?", options: ["His math homework", "His sister's drawings", "A letter", "Nothing"], correct: 1 },
+      { q: "What did Andrei find in the notebook?", options: ["His maths homework", "His sister's drawings", "A letter", "Nothing"], correct: 1 },
       { q: "How did the teacher react?", options: ["She was angry", "She smiled and gave him another day", "She called his parents", "She laughed at him"], correct: 1 },
       { q: "What did Andrei do that evening?", options: ["Nothing", "Wrote his name on every notebook", "Hid the notebooks", "Did more drawings"], correct: 1 },
     ],
@@ -300,7 +300,7 @@ export const INTERMEDIATE_READING = [
   },
   {
     id: "i-school-play", title: "The School Play", emoji: "🎭",
-    text: "Maria's class was putting on a play about a magic forest. Maria wanted the main part, but she was given the role of a small tree instead. At first she was disappointed. But she decided to be the best tree ever, moving her branches and making the audience laugh. After the show, many people said the funny tree was their favorite part. Maria realized that even a small role can shine.",
+    text: "Maria's class was putting on a play about a magic forest. Maria wanted the main part, but she was given the role of a small tree instead. At first she was disappointed. But she decided to be the best tree ever, moving her branches and making the audience laugh. After the show, many people said the funny tree was their favourite part. Maria realized that even a small role can shine.",
     questions: [
       { q: "What was the play about?", options: ["A castle", "A magic forest", "The sea", "A city"], correct: 1 },
       { q: "What role did Maria get?", options: ["The main part", "A small tree", "A witch", "A bird"], correct: 1 },
@@ -318,10 +318,10 @@ export const INTERMEDIATE_READING = [
   },
   {
     id: "i-new-bicycle", title: "The New Bicycle", emoji: "🚲",
-    text: "For months, Radu saved every coin he received to buy a shiny red bicycle. Finally, he had enough. But on the day he went to the shop, he saw his neighbor crying because she could not afford medicine for her son. Radu thought hard, then gave her some of his money. He did not get the fanciest bicycle, but the smile on his neighbor's face felt better than any new toy.",
+    text: "For months, Radu saved every coin he received to buy a shiny red bicycle. Finally, he had enough. But on the day he went to the shop, he saw his neighbour crying because she could not afford medicine for her son. Radu thought hard, then gave her some of his money. He did not get the fanciest bicycle, but the smile on his neighbour's face felt better than any new toy.",
     questions: [
       { q: "What was Radu saving for?", options: ["A phone", "A red bicycle", "A game", "Shoes"], correct: 1 },
-      { q: "Why was the neighbor crying?", options: ["She was hurt", "She could not afford medicine for her son", "She lost a pet", "She was lonely"], correct: 1 },
+      { q: "Why was the neighbour crying?", options: ["She was hurt", "She could not afford medicine for her son", "She lost a pet", "She was lonely"], correct: 1 },
       { q: "What did Radu do?", options: ["Ignored her", "Gave her some of his money", "Bought the bicycle anyway", "Went home"], correct: 1 },
     ],
   },
@@ -374,7 +374,7 @@ export const INTERMEDIATE_READING = [
     id: "i-library-book", title: "The Library Book", emoji: "📚",
     text: "Ema borrowed a mystery book from the school library and could not stop reading it. One evening she read so late that she fell asleep with the book on her face. The next day she was tired but excited to finish it. When she returned the book, the librarian recommended two more just like it. Ema discovered that reading could be even more exciting than television.",
     questions: [
-      { q: "What kind of book did Ema borrow?", options: ["A cookbook", "A mystery book", "A math book", "A comic"], correct: 1 },
+      { q: "What kind of book did Ema borrow?", options: ["A cookbook", "A mystery book", "A maths book", "A comic"], correct: 1 },
       { q: "What happened one evening?", options: ["She lost the book", "She fell asleep reading it", "She tore a page", "She finished it"], correct: 1 },
       { q: "What did Ema discover?", options: ["That books are boring", "Reading can be more exciting than TV", "She hates mysteries", "Libraries are closed"], correct: 1 },
     ],
@@ -416,7 +416,7 @@ export const READING_PASSAGES = [
       { q: "How long had Maya worked on her project?",
         options: ["Three days", "Three weeks", "Three months", "One week"], correct: 1 },
       { q: "What happened the night before the fair?",
-        options: ["Maya forgot her project at school", "The paint dried in the wrong color", "Her brother accidentally broke the model", "The judges canceled the fair"], correct: 2 },
+        options: ["Maya forgot her project at school", "The paint dried in the wrong colour", "Her brother accidentally broke the model", "The judges canceled the fair"], correct: 2 },
       { q: "How did Maya solve the problem?",
         options: ["She built a completely new model", "She turned the crack into a cross-section", "She borrowed a friend's project", "She glued the model back together"], correct: 1 },
       { q: "What did the judge find impressive?",
@@ -475,7 +475,7 @@ export const READING_PASSAGES = [
     id: "the-forgotten-language",
     title: "The Forgotten Language",
     emoji: "📜",
-    text: "Professor Ionescu spent her career studying languages that no one speaks anymore, but her favorite discovery happened by accident. While recording an elderly shepherd in the mountains for a project about folk songs, she noticed he counted his sheep using words she had never heard — not Romanian, not Hungarian, not anything in her books. The shepherd shrugged: 'My grandfather counted this way, and his grandfather before him. It's just how sheep are counted.' It turned out to be a counting system centuries old, surviving in exactly one valley, used by exactly eleven families, and only ever for sheep. The professor published her findings, but her favorite part wasn't the fame. It was that the shepherd, after all the interviews, still refused to count anything else that way.",
+    text: "Professor Ionescu spent her career studying languages that no one speaks anymore, but her favourite discovery happened by accident. While recording an elderly shepherd in the mountains for a project about folk songs, she noticed he counted his sheep using words she had never heard — not Romanian, not Hungarian, not anything in her books. The shepherd shrugged: 'My grandfather counted this way, and his grandfather before him. It's just how sheep are counted.' It turned out to be a counting system centuries old, surviving in exactly one valley, used by exactly eleven families, and only ever for sheep. The professor published her findings, but her favourite part wasn't the fame. It was that the shepherd, after all the interviews, still refused to count anything else that way.",
     questions: [
       { q: "What was Professor Ionescu recording when she made her discovery?",
         options: ["A history lecture", "An elderly shepherd for a folk song project", "A counting competition", "Her grandfather's stories"], correct: 1 },
@@ -483,7 +483,7 @@ export const READING_PASSAGES = [
         options: ["They were very modern", "They matched no language she knew", "They were only numbers above one hundred", "They were borrowed from English"], correct: 1 },
       { q: "How widespread was the counting system?",
         options: ["Used across the whole country", "Used in one valley by eleven families", "Used by all shepherds in the mountains", "Used in schools nearby"], correct: 1 },
-      { q: "What was the professor's favorite part of the discovery?",
+      { q: "What was the professor's favourite part of the discovery?",
         options: ["The fame from publishing it", "The money from the project", "That the shepherd only used it for sheep, as always", "That the system spread to other villages"], correct: 2 },
     ],
   },

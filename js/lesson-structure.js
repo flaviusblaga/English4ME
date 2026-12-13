@@ -104,7 +104,7 @@ export const TIER_CATEGORIES = {
       lessons: [
         { id: "beg-nat-1", label: "Pets and farm animals", emoji: "🐶", themes: ["animals", "farm-animals", "birds"] },
         { id: "beg-nat-2", label: "Wild and sea animals", emoji: "🦁", themes: ["wild-animals", "sea-animals", "insects"] },
-        { id: "beg-nat-3", label: "Natura din jur", emoji: "🌳", themes: ["nature", "garden", "weather"] },
+        { id: "beg-nat-3", label: "Nature around us", emoji: "🌳", themes: ["nature", "garden", "weather"] },
         { id: "beg-nat-4", label: "Seasons and space", emoji: "🌍", themes: ["seasons", "space"] },
       ],
     },
@@ -144,14 +144,14 @@ export const TIER_CATEGORIES = {
       ],
     },
     {
-      id: "int-form", label: "Cum formulezi", emoji: "🗣️",
+      id: "int-form", label: "Building sentences", emoji: "🗣️",
       lessons: [
         { id: "int-form-1", label: "Questions and prepositions", emoji: "❓", themes: ["questions", "prepositions"] },
         { id: "int-form-2", label: "Descriptions and connectors", emoji: "🔗", themes: ["describing", "connectors"] },
       ],
     },
     {
-      id: "int-world", label: "Lumea mea", emoji: "🌍",
+      id: "int-world", label: "My world", emoji: "🌍",
       lessons: [
         { id: "int-world-1", label: "Animals and weather", emoji: "🐾", themes: ["animals", "weather"] },
         { id: "int-world-2", label: "Hobbies and my town", emoji: "🎸", themes: ["hobbies", "my-town"] },
@@ -169,90 +169,90 @@ export const TIER_CATEGORIES = {
 
   advanced: [
     {
-      id: "adv-tenses", label: "Timpuri verbale", emoji: "⏳",
+      id: "adv-tenses", label: "Verb tenses", emoji: "⏳",
       lessons: [
-        { id: "adv-tenses-1", label: "Trecut si prezent perfect", emoji: "🕰️", themes: ["past-tenses", "present-perfect"] },
-        { id: "adv-tenses-2", label: "Viitor si viitor perfect", emoji: "🔮", themes: ["future-forms", "future-perfect"] },
-        { id: "adv-tenses-3", label: "Obiceiuri trecute si timp", emoji: "⏮️", themes: ["used-to-would", "time-clauses"] },
-        { id: "adv-tenses-4", label: "Vorbire si intrebari indirecte", emoji: "💬", themes: ["reported-speech", "indirect-questions"] },
+        { id: "adv-tenses-1", label: "Past and present perfect", emoji: "🕰️", themes: ["past-tenses", "present-perfect"] },
+        { id: "adv-tenses-2", label: "Future and future perfect", emoji: "🔮", themes: ["future-forms", "future-perfect"] },
+        { id: "adv-tenses-3", label: "Past habits and time clauses", emoji: "⏮️", themes: ["used-to-would", "time-clauses"] },
+        { id: "adv-tenses-4", label: "Reported speech and indirect questions", emoji: "💬", themes: ["reported-speech", "indirect-questions"] },
       ],
     },
     {
-      id: "adv-structures", label: "Structuri de fraza", emoji: "🏗️",
+      id: "adv-structures", label: "Sentence structures", emoji: "🏗️",
       lessons: [
-        { id: "adv-struct-1", label: "Pasiv si cauzativ", emoji: "🔄", themes: ["passive-voice", "causative"] },
-        { id: "adv-struct-2", label: "Relative si participiale", emoji: "🔗", themes: ["relative-clauses", "participle-clauses"] },
-        { id: "adv-struct-3", label: "Conditionale", emoji: "🔀", themes: ["conditionals", "mixed-conditionals"] },
-        { id: "adv-struct-4", label: "Gerunziu si tipare verbale", emoji: "🎯", themes: ["gerunds-infinitives", "verb-patterns"] },
+        { id: "adv-struct-1", label: "Passive and causative", emoji: "🔄", themes: ["passive-voice", "causative"] },
+        { id: "adv-struct-2", label: "Relative and participle clauses", emoji: "🔗", themes: ["relative-clauses", "participle-clauses"] },
+        { id: "adv-struct-3", label: "Conditionals", emoji: "🔀", themes: ["conditionals", "mixed-conditionals"] },
+        { id: "adv-struct-4", label: "Gerunds and verb patterns", emoji: "🎯", themes: ["gerunds-infinitives", "verb-patterns"] },
       ],
     },
     {
-      id: "adv-precision", label: "Precizie", emoji: "⚖️",
+      id: "adv-precision", label: "Precision", emoji: "⚖️",
       lessons: [
-        { id: "adv-prec-1", label: "Articole si nenumarabile", emoji: "📌", themes: ["articles", "countable-uncountable"] },
-        { id: "adv-prec-2", label: "Cantitati si determinanti", emoji: "🔢", themes: ["quantifiers", "determiners"] },
-        { id: "adv-prec-3", label: "Comparatii", emoji: "📈", themes: ["comparatives", "double-comparatives"] },
-        { id: "adv-prec-4", label: "Ordinea si acordul", emoji: "🔤", themes: ["adverb-order", "agreement"] },
+        { id: "adv-prec-1", label: "Articles and uncountable nouns", emoji: "📌", themes: ["articles", "countable-uncountable"] },
+        { id: "adv-prec-2", label: "Quantifiers and determiners", emoji: "🔢", themes: ["quantifiers", "determiners"] },
+        { id: "adv-prec-3", label: "Comparisons", emoji: "📈", themes: ["comparatives", "double-comparatives"] },
+        { id: "adv-prec-4", label: "Word order and agreement", emoji: "🔤", themes: ["adverb-order", "agreement"] },
       ],
     },
     {
-      id: "adv-nuance", label: "Nuanta si legaturi", emoji: "🧭",
+      id: "adv-nuance", label: "Nuance and linking", emoji: "🧭",
       lessons: [
-        { id: "adv-nuance-1", label: "Modale: deductie si obligatie", emoji: "🕵️", themes: ["modals-deduction", "obligation-permission"] },
-        { id: "adv-nuance-2", label: "Contrast si scop", emoji: "🪢", themes: ["linking-contrast", "purpose-result"] },
-        { id: "adv-nuance-3", label: "Intensitate si intrebari scurte", emoji: "📏", themes: ["so-such-enough", "question-tags"] },
+        { id: "adv-nuance-1", label: "Modals: deduction and obligation", emoji: "🕵️", themes: ["modals-deduction", "obligation-permission"] },
+        { id: "adv-nuance-2", label: "Contrast and purpose", emoji: "🪢", themes: ["linking-contrast", "purpose-result"] },
+        { id: "adv-nuance-3", label: "Intensity and question tags", emoji: "📏", themes: ["so-such-enough", "question-tags"] },
       ],
     },
     {
-      id: "adv-words", label: "Cuvinte si forma", emoji: "🔌",
+      id: "adv-words", label: "Words and form", emoji: "🔌",
       lessons: [
-        { id: "adv-words-1", label: "Verbe cu particula si prepozitie", emoji: "🧲", themes: ["phrasal-verbs", "prepositional-verbs"] },
-        { id: "adv-words-2", label: "Prepozitii dificile si ortografie", emoji: "✒️", themes: ["prepositions-advanced", "spelling-rules"] },
+        { id: "adv-words-1", label: "Phrasal and prepositional verbs", emoji: "🧲", themes: ["phrasal-verbs", "prepositional-verbs"] },
+        { id: "adv-words-2", label: "Tricky prepositions and spelling", emoji: "✒️", themes: ["prepositions-advanced", "spelling-rules"] },
       ],
     },
   ],
 
   expert: [
     {
-      id: "exp-idioms", label: "Expresii", emoji: "🎭",
+      id: "exp-idioms", label: "Expressions", emoji: "🎭",
       lessons: [
-        { id: "exp-idioms-1", label: "Idiomuri generale si de birou", emoji: "💼", themes: ["idioms", "idioms-work"] },
-        { id: "exp-idioms-2", label: "Natura si corp", emoji: "🌦️", themes: ["idioms-nature", "idioms-body"] },
-        { id: "exp-idioms-3", label: "Bani si timp", emoji: "💰", themes: ["idioms-money", "idioms-time"] },
-        { id: "exp-idioms-4", label: "Proverbe si perechi fixe", emoji: "📜", themes: ["proverbs", "binomials"] },
+        { id: "exp-idioms-1", label: "Everyday and work idioms", emoji: "💼", themes: ["idioms", "idioms-work"] },
+        { id: "exp-idioms-2", label: "Nature and body idioms", emoji: "🌦️", themes: ["idioms-nature", "idioms-body"] },
+        { id: "exp-idioms-3", label: "Money and time idioms", emoji: "💰", themes: ["idioms-money", "idioms-time"] },
+        { id: "exp-idioms-4", label: "Proverbs and word pairs", emoji: "📜", themes: ["proverbs", "binomials"] },
       ],
     },
     {
-      id: "exp-traps", label: "Capcane", emoji: "⚠️",
+      id: "exp-traps", label: "Traps", emoji: "⚠️",
       lessons: [
-        { id: "exp-traps-1", label: "Confuzii si prieteni falsi", emoji: "🪞", themes: ["confusables", "false-friends-ro"] },
-        { id: "exp-traps-2", label: "Greseli frecvente si omofone", emoji: "🔊", themes: ["commonly-misused", "sound-alikes"] },
-        { id: "exp-traps-3", label: "Verbe cu particula: pozitia", emoji: "🔀", themes: ["phrasal-verbs-advanced", "phrasal-separable"] },
-        { id: "exp-traps-4", label: "Nuante de cantitate si timp", emoji: "🥄", themes: ["quantifier-nuance", "tense-nuance"] },
+        { id: "exp-traps-1", label: "Confusable words and false friends", emoji: "🪞", themes: ["confusables", "false-friends-ro"] },
+        { id: "exp-traps-2", label: "Common mistakes and sound-alikes", emoji: "🔊", themes: ["commonly-misused", "sound-alikes"] },
+        { id: "exp-traps-3", label: "Phrasal verbs: word order", emoji: "🔀", themes: ["phrasal-verbs-advanced", "phrasal-separable"] },
+        { id: "exp-traps-4", label: "Quantity and tense nuances", emoji: "🥄", themes: ["quantifier-nuance", "tense-nuance"] },
       ],
     },
     {
-      id: "exp-style", label: "Stil avansat", emoji: "✍️",
+      id: "exp-style", label: "Advanced style", emoji: "✍️",
       lessons: [
-        { id: "exp-style-1", label: "Inversiune si scindare", emoji: "🔦", themes: ["inversion", "cleft-sentences"] },
-        { id: "exp-style-2", label: "Ireal si modale fine", emoji: "🌙", themes: ["unreal-past", "nuance-modals"] },
-        { id: "exp-style-3", label: "Elipsa si emfaza", emoji: "➖", themes: ["ellipsis", "emphasis-adverbs"] },
-        { id: "exp-style-4", label: "Reformulare si substantivizare", emoji: "🏛️", themes: ["paraphrase", "nominalisation"] },
+        { id: "exp-style-1", label: "Inversion and cleft sentences", emoji: "🔦", themes: ["inversion", "cleft-sentences"] },
+        { id: "exp-style-2", label: "Unreal past and modal nuance", emoji: "🌙", themes: ["unreal-past", "nuance-modals"] },
+        { id: "exp-style-3", label: "Ellipsis and emphasis", emoji: "➖", themes: ["ellipsis", "emphasis-adverbs"] },
+        { id: "exp-style-4", label: "Paraphrase and nominalisation", emoji: "🏛️", themes: ["paraphrase", "nominalisation"] },
       ],
     },
     {
-      id: "exp-register", label: "Registru", emoji: "🎩",
+      id: "exp-register", label: "Register", emoji: "🎩",
       lessons: [
-        { id: "exp-reg-1", label: "Formal si informal", emoji: "✉️", themes: ["register", "formal-writing"] },
-        { id: "exp-reg-2", label: "Prudenta si verbe academice", emoji: "🎓", themes: ["hedging", "academic-verbs"] },
-        { id: "exp-reg-3", label: "Conotatie si marcatori", emoji: "🎨", themes: ["connotation", "discourse-markers"] },
+        { id: "exp-reg-1", label: "Formal and informal", emoji: "✉️", themes: ["register", "formal-writing"] },
+        { id: "exp-reg-2", label: "Hedging and formal verbs", emoji: "🎓", themes: ["hedging", "academic-verbs"] },
+        { id: "exp-reg-3", label: "Connotation and discourse markers", emoji: "🎨", themes: ["connotation", "discourse-markers"] },
       ],
     },
     {
-      id: "exp-words", label: "Cuvinte", emoji: "🧲",
+      id: "exp-words", label: "Words", emoji: "🧲",
       lessons: [
-        { id: "exp-words-1", label: "Colocatii si verbe golite", emoji: "🧲", themes: ["collocations", "delexical-verbs"] },
-        { id: "exp-words-2", label: "Formarea cuvintelor si conectori", emoji: "🧩", themes: ["word-formation", "advanced-connectors"] },
+        { id: "exp-words-1", label: "Collocations and delexical verbs", emoji: "🧲", themes: ["collocations", "delexical-verbs"] },
+        { id: "exp-words-2", label: "Word formation and connectors", emoji: "🧩", themes: ["word-formation", "advanced-connectors"] },
       ],
     },
   ],
@@ -286,7 +286,7 @@ function buildTeenCategories() {
   const STAGES = [
     { id: "teen-tenses",  label: "Tenses and structures",  emoji: "⏳", take: 4 },
     { id: "teen-precision", label: "Precision and nuance",  emoji: "🎯", take: 4 },
-    { id: "teen-vocab",   label: "Vocabular avansat",     emoji: "📚", take: 3 },
+    { id: "teen-vocab",   label: "Advanced vocabulary",     emoji: "📚", take: 3 },
     { id: "teen-idioms",  label: "Expressions and idioms",  emoji: "💬", take: 3 },
     { id: "teen-style",   label: "Style and pitfalls",       emoji: "✍️", take: 99 }, // the rest
   ];
