@@ -36,7 +36,26 @@ async function failFrom(response) {
 // Google's own JSON ({ audioContent: base64 }) — both become an audio Blob here. Throws on any non-OK (not deployed, over cap,
 // upstream error) so js/voice.js can fall back to the browser voice. Returns an
 // audio Blob on success.
+// The lesson-only teachers have their own voice keys. Until the Worker knows a
+// key it answers 400 unknown_voice; the line is then spoken with the nearest
+// existing voice (and that key is skipped for the rest of the session) rather
+// than dropping to the device's robot voice.
+const TTS_VOICE_FALLBACK = { maki: "sushi", otto: "fizz", rex: "bobo", spike: "fizz" };
+const unknownTtsVoices = new Set();
+
 export async function fetchTtsAudio(text, voice) {
+  if (unknownTtsVoices.has(voice)) voice = TTS_VOICE_FALLBACK[voice];
+  try {
+    return await fetchTtsAudioOnce(text, voice);
+  } catch (err) {
+    const fallback = TTS_VOICE_FALLBACK[voice];
+    if (err.code !== "unknown_voice" || !fallback) throw err;
+    unknownTtsVoices.add(voice);
+    return fetchTtsAudioOnce(text, fallback);
+  }
+}
+
+async function fetchTtsAudioOnce(text, voice) {
   const response = await fetch(`${CONFIG.WORKER_URL}/tts`, {
     method: "POST",
     headers: authHeaders({ "content-type": "application/json" }),

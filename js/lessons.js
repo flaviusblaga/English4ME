@@ -92,14 +92,15 @@ const MASCOT_AVATARS = {
 // (free chat keeps its cast of three — their personas live in the Worker).
 const LESSON_MASCOT_NAMES = [...MASCOT_NAMES, "Maki", "Otto", "Rex", "Spike"];
 
-// Voices for the lesson-only teachers reuse the Worker's existing voice
-// keys; pitch/rate keep them distinct on the browser-speech fallback.
+// Voices for the lesson-only teachers: each has its own Worker voice key
+// (js/worker-client.js falls back to an existing voice until the Worker maps
+// it); pitch/rate keep them distinct on the browser-speech fallback.
 const LESSON_MASCOT_VOICES = {
   ...MASCOT_VOICES,
-  Maki: { pitch: 1.3, rate: 1.0, voice: "sushi" },
-  Otto: { pitch: 1.05, rate: 0.95, voice: "fizz" },
-  Rex: { pitch: 1.4, rate: 1.15, voice: "bobo" },
-  Spike: { pitch: 1.1, rate: 1.05, voice: "fizz" },
+  Maki: { pitch: 1.3, rate: 1.0, voice: "maki" },
+  Otto: { pitch: 1.05, rate: 0.95, voice: "otto" },
+  Rex: { pitch: 1.4, rate: 1.15, voice: "rex" },
+  Spike: { pitch: 1.1, rate: 1.05, voice: "spike" },
 };
 
 // One entry per contentTier — the only place that needs to grow when a new

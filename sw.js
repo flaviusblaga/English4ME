@@ -184,7 +184,9 @@
 //      kept the first one, usually Bobo); TTS no longer mentions ElevenLabs and
 //      accepts Google's JSON audio ({audioContent}) as well as raw audio, and
 //      logs "[tts] …" in the console whenever it falls back to the device voice.
-const CACHE_VERSION = "english4me-v93";
+// v94: Maki, Otto, Rex and Spike ask the Worker for their own voices
+//      (maki/otto/rex/spike); until it knows them, the nearest existing voice.
+const CACHE_VERSION = "english4me-v94";
 
 // Critical, visible assets pre-cached on install (before `activate` deletes the
 // previous cache). Without this, a CACHE_VERSION bump left a window with no
