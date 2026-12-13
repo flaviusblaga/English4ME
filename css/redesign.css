@@ -141,6 +141,7 @@ body[data-usertype="adult"] .identity-avatar img {
 
 /* Kid tiles: one calm system instead of a colour per mascot. */
 .kid-card { border-color: var(--line); }
+.picker-cardwrap > .adult-card .go { margin-right: 26px; }
 .kid-card .kgo { background: var(--primary); color: #fff; box-shadow: none; }
 :root[data-theme="dark"] .kid-card .kgo { background: #EEF3F1; color: #07090A; }
 .kid-badge { background: var(--rd-sea-wash); color: var(--secondary); }
@@ -269,6 +270,9 @@ body[data-usertype="adult"] .identity-avatar img {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
     column-gap: 28px;
+    width: 100%;
+    max-width: 1000px;
+    margin-inline: auto;
     align-items: start;
     padding-inline: 24px;
   }
@@ -276,6 +280,17 @@ body[data-usertype="adult"] .identity-avatar img {
   .parent-view-body > .reward-settings { grid-column: 1; }
   .parent-view-body > #reward-settings { grid-row: 1; }
   .parent-view-body > #reset-lessons { grid-row: 2; }
+
+  /* ---- Control panel: usage across the top, tiles side by side ---- */
+  .control-panel-body {
+    max-width: 900px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    align-items: stretch;
+  }
+  .control-panel-body > .cp-section { grid-column: 1 / -1; }
+  .control-panel-body > * { margin: 0; }
 
   /* ---- Reading: comfortable measure ---- */
   .reading-body { max-width: 760px; margin-inline: auto; }
