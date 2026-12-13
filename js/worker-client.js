@@ -30,10 +30,10 @@ async function failFrom(response) {
   return err;
 }
 
-// Text-to-speech via the Worker's ElevenLabs proxy. Sends only a LOGICAL voice
-// key ("male" | "female" | "bobo" | "fizz" | "sushi"); the Worker maps it to a
-// real ElevenLabs voice id, applies the model + monthly cap, caches the result,
-// and returns the MP3 bytes. Throws on any non-OK (not deployed, over cap,
+// Text-to-speech via the Worker's /tts route (Google Text-to-Speech). Sends only
+// a LOGICAL voice key ("male" | "female" | "bobo" | "fizz" | "sushi"); the Worker
+// maps it to a real voice. The Worker may answer with the audio bytes, or with
+// Google's own JSON ({ audioContent: base64 }) — both become an audio Blob here. Throws on any non-OK (not deployed, over cap,
 // upstream error) so js/voice.js can fall back to the browser voice. Returns an
 // audio Blob on success.
 export async function fetchTtsAudio(text, voice) {
@@ -43,6 +43,14 @@ export async function fetchTtsAudio(text, voice) {
     body: JSON.stringify({ text, voice }),
   });
   if (!response.ok) throw await failFrom(response);
+  const type = response.headers.get("content-type") || "";
+  if (type.includes("json")) {
+    const data = await response.json();
+    const b64 = data.audioContent || data.audio || "";
+    if (!b64) throw Object.assign(new Error("TTS response had no audio"), { code: "tts_no_audio" });
+    const bytes = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
+    return new Blob([bytes], { type: data.mimeType || "audio/mpeg" });
+  }
   return response.blob();
 }
 

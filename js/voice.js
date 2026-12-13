@@ -1,7 +1,7 @@
 // Text-to-speech + speech recognition wrapper. Speech synthesis prefers the
-// Worker's ElevenLabs voices (far more natural than the browser engine) and
-// falls back to the browser's Web Speech API whenever ElevenLabs is off,
-// unreachable, over its monthly cap, or errors — so lessons are never silent.
+// Worker's cloud voices (Google Text-to-Speech, far more natural than the
+// browser engine) and falls back to the browser's Web Speech API whenever the
+// Worker is off, unreachable or errors — so lessons are never silent.
 // Speech recognition (the "say" exercises) stays browser-native.
 import { CONFIG } from "./config.js";
 import { fetchTtsAudio } from "./worker-client.js";
@@ -272,11 +272,11 @@ function pickBestVoice(gender) {
 }
 
 // ---------------------------------------------------------------------------
-// ElevenLabs path (via the Worker). Kept entirely separate from the browser
+// cloud-voice path (via the Worker). Kept entirely separate from the browser
 // engine below; speak()/speakLines() try this first and fall back on any miss.
 // ---------------------------------------------------------------------------
 
-// The <audio> element currently playing an ElevenLabs clip (module scope so a
+// The <audio> element currently playing an cloud-voice clip (module scope so a
 // new call can stop the previous one, mirroring speechSynthesis.cancel()).
 let currentAudio = null;
 
@@ -314,19 +314,23 @@ function playBlob(blob, { onstart, onend } = {}) {
     audio.onplay = () => { started = true; if (onstart) onstart(); };
     audio.onended = () => finish(true, true);
     audio.onerror = () => finish(started, started); // started → treat as spoken; else let caller fall back
-    audio.play().catch(() => finish(false, false));  // autoplay blocked / decode error → fall back
+    audio.play().catch((err) => {
+      console.warn("[tts] cloud audio could not play, using the device voice:", err && err.name, blob.type);
+      finish(false, false);
+    });  // autoplay blocked / decode error → fall back
   });
 }
 
 // Fetches + plays one line via the Worker. Returns true if it played, false to
 // fall back. Never throws.
 async function speakViaWorker(text, voiceKey, cbs) {
-  if (!CONFIG.ELEVENLABS_TTS) return false;
+  if (!CONFIG.CLOUD_TTS) return false;
   let blob;
   try {
     blob = await fetchTtsAudio(text, voiceKey);
-  } catch {
-    return false; // worker off, over cap, or upstream error → browser fallback
+  } catch (err) {
+    console.warn("[tts] cloud voice failed, using the device voice:", err.code || err.message);
+    return false; // worker off or upstream error → browser fallback
   }
   if (!blob || !blob.size) return false;
   return playBlob(blob, cbs);
@@ -336,11 +340,12 @@ async function speakViaWorker(text, voiceKey, cbs) {
 // engines), then plays them in order. Returns false if any fetch fails, so the
 // caller falls back to the browser engine for the whole sequence.
 async function speakSequenceViaWorker(segments) {
-  if (!CONFIG.ELEVENLABS_TTS) return false;
+  if (!CONFIG.CLOUD_TTS) return false;
   let blobs;
   try {
     blobs = await Promise.all(segments.map((s) => fetchTtsAudio(s.text, resolveVoiceKey(s.voice))));
-  } catch {
+  } catch (err) {
+    console.warn("[tts] cloud voice failed, using the device voice:", err.code || err.message);
     return false;
   }
   if (blobs.some((b) => !b || !b.size)) return false;
@@ -360,7 +365,7 @@ async function speakSequenceViaWorker(segments) {
 export async function speak(text, { pitch = 1.0, rate = 1.0, voice, onstart, onend } = {}) {
   if (isTtsMuted() || !text) return;
 
-  // Stop whatever is currently speaking on either engine, then try ElevenLabs
+  // Stop whatever is currently speaking on either engine, then try cloud-voice
   // first; fall through to the browser engine on any miss.
   stopCurrentAudio();
   if (isSpeechSynthesisSupported()) window.speechSynthesis.cancel();
@@ -410,7 +415,7 @@ export async function speakLines(segments) {
   const clean = segments.filter((s) => s.text);
   if (!clean.length) return;
 
-  // Stop both engines, then try the ElevenLabs sequence; fall back to the
+  // Stop both engines, then try the cloud-voice sequence; fall back to the
   // browser engine for the whole sequence on any miss.
   stopCurrentAudio();
   if (isSpeechSynthesisSupported()) window.speechSynthesis.cancel();

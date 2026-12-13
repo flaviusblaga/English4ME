@@ -180,7 +180,11 @@
 //      teal chips (active teacher chip, badges, icon tiles).
 // v92: the kids' section header is now an animated stage with all seven
 //      Socatei (js/app.js kidsMascotRow) instead of four static stickers.
-const CACHE_VERSION = "english4me-v92";
+// v93: the lesson teacher's animated figure follows the chosen character (it
+//      kept the first one, usually Bobo); TTS no longer mentions ElevenLabs and
+//      accepts Google's JSON audio ({audioContent}) as well as raw audio, and
+//      logs "[tts] …" in the console whenever it falls back to the device voice.
+const CACHE_VERSION = "english4me-v93";
 
 // Critical, visible assets pre-cached on install (before `activate` deletes the
 // previous cache). Without this, a CACHE_VERSION bump left a window with no

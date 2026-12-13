@@ -80,7 +80,7 @@ export const KIDS_VOICE_OPTIONS = { pitch: 1.35, rate: 1.05, voice: "bobo" };
 // Sushi sits between the two in pitch but is the fastest talker — she's the
 // theatrical one, and rate is what keeps her distinct from Bobo without going
 // near the 1.5 ceiling that breaks Windows' local SAPI voices.
-// `voice` is the LOGICAL key sent to the Worker's ElevenLabs proxy (js/voice.js
+// `voice` is the LOGICAL key sent to the Worker's /tts route (js/voice.js
 // → /tts); pitch/rate are only used by the browser-engine fallback. Maki reuses
 // Sushi's voice (per design), and the Worker maps each key to a real voice id.
 export const MASCOT_VOICES = {

@@ -92,7 +92,7 @@ const MASCOT_AVATARS = {
 // (free chat keeps its cast of three — their personas live in the Worker).
 const LESSON_MASCOT_NAMES = [...MASCOT_NAMES, "Maki", "Otto", "Rex", "Spike"];
 
-// Voices for the lesson-only teachers reuse the Worker's existing ElevenLabs
+// Voices for the lesson-only teachers reuse the Worker's existing voice
 // keys; pitch/rate keep them distinct on the browser-speech fallback.
 const LESSON_MASCOT_VOICES = {
   ...MASCOT_VOICES,
@@ -424,6 +424,13 @@ function syncLiveMascot(imgEl, name) {
     imgEl.classList.remove("mascot-avatar--live");
     return null;
   }
+  // The host was built for another character: rebuild it for this one.
+  if (slot && slot.file !== file) {
+    slot.mascot.destroy();
+    slot.host.remove();
+    liveMascots.delete(imgEl);
+    slot = null;
+  }
   if (!slot) {
     const host = document.createElement("div");
     host.className = "mascot-live" + (imgEl.classList.contains("mascot-avatar--big") ? " mascot-live--big" : "");
@@ -431,7 +438,7 @@ function syncLiveMascot(imgEl, name) {
     imgEl.before(host);
     // Taps keep doing what a tap on the portrait does (e.g. replay the question).
     host.addEventListener("click", (e) => imgEl.onclick && imgEl.onclick(e));
-    slot = { host, mascot: createMascot(host, { name: file, label: name }) };
+    slot = { host, file, mascot: createMascot(host, { name: file, label: name }) };
     liveMascots.set(imgEl, slot);
   }
   slot.host.hidden = false;
