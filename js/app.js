@@ -1068,7 +1068,7 @@ function applyTheme(theme) {
   document.documentElement.setAttribute("data-theme", theme);
   const meta = document.querySelector('meta[name="theme-color"]');
   // Brand chrome colour: Ink in dark, Signal Orange in light.
-  if (meta) meta.setAttribute("content", theme === "dark" ? "#141311" : "#FF6B1A");
+  if (meta) meta.setAttribute("content", theme === "dark" ? "#07090A" : "#0D2629");
   updateThemeToggleLabels(theme);
 }
 
