@@ -2679,6 +2679,12 @@ body.mascot-theme .mascot-name {
   border: 0;
 }
 
+/* Seven teachers + "All" in lessons: two rows of four. */
+#lesson-mascot-select-bar .mascot-select-btn {
+  flex: 1 1 calc(25% - var(--sp-2));
+  align-self: stretch;
+}
+
 .mascot-select-btn--active {
   background: var(--primary-soft);
   color: var(--primary-dark);

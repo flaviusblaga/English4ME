@@ -51,6 +51,13 @@ export function getMascotPreference() {
   return localStorage.getItem(MASCOT_PREFERENCE_KEY) || "both";
 }
 
+// Chat's view of the shared preference: a lesson-only teacher (Maki, Otto,
+// Rex, Spike) isn't in the chat cast, so chat then shows all three.
+function chatMascotPreference() {
+  const pref = getMascotPreference();
+  return MASCOT_NAMES.includes(pref) ? pref : "both";
+}
+
 export function setMascotPreference(pref) {
   localStorage.setItem(MASCOT_PREFERENCE_KEY, pref);
 }
@@ -95,7 +102,7 @@ function parseMascotLines(text) {
 // child sees SOMETHING rather than an empty bubble — a silent reply would look
 // like the app broke.
 function visibleMascotLines(parsed) {
-  const preference = getMascotPreference();
+  const preference = chatMascotPreference();
   if (preference === "both") return parsed;
   const picked = parsed.filter((p) => p.name === preference);
   return picked.length ? picked : parsed;
@@ -538,7 +545,7 @@ function updateTtsButtonLabel() {
 }
 
 function updateMascotSelectUi() {
-  const preference = getMascotPreference();
+  const preference = chatMascotPreference();
   for (const pref of [...MASCOT_NAMES, "both"]) {
     el(`mascot-select-${pref.toLowerCase()}`).classList.toggle("mascot-select-btn--active", pref === preference);
   }
@@ -1091,7 +1098,7 @@ async function handleSend() {
       scenarioId: currentScenarioId,
       documentContext: documentEntry ? documentEntry.text : null,
       lessonWordList: session.lessonWordList,
-      mascotPreference: session.profile.features.mascots ? getMascotPreference() : null,
+      mascotPreference: session.profile.features.mascots ? chatMascotPreference() : null,
     });
 
     if (result.budgetStatus === "soft_block") {
@@ -1205,7 +1212,7 @@ async function handleWritingSend(draft) {
       scenarioId: null,
       documentContext: null,
       lessonWordList: null,
-      mascotPreference: session.profile.features.mascots ? getMascotPreference() : null,
+      mascotPreference: session.profile.features.mascots ? chatMascotPreference() : null,
     });
 
     if (result.budgetStatus === "soft_block") {
@@ -1276,7 +1283,7 @@ async function handleDebrief() {
       scenarioId: null,
       documentContext: null,
       lessonWordList: null,
-      mascotPreference: session.profile.features.mascots ? getMascotPreference() : null,
+      mascotPreference: session.profile.features.mascots ? chatMascotPreference() : null,
     });
 
     if (result.budgetStatus === "soft_block") {

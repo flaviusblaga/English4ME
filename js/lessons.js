@@ -82,6 +82,24 @@ const MASCOT_AVATARS = {
   Bobo: { emoji: "🦫", img: "assets/socatei/bobo-face.png" },
   Fizz: { emoji: "🐿️", img: "assets/socatei/fizz-face.png" },
   Sushi: { emoji: "🐱", img: "assets/socatei/sushi-face.png" },
+  Maki: { emoji: "🐈‍⬛", img: "assets/mascot/maki-chip.webp" },
+  Otto: { emoji: "🦦", img: "assets/mascot/otto-chip.webp" },
+  Rex: { emoji: "🐰", img: "assets/mascot/rex-chip.webp" },
+  Spike: { emoji: "🦔", img: "assets/mascot/spike-chip.webp" },
+};
+
+// Lesson teachers: the three chat Socatei plus four who only teach lessons
+// (free chat keeps its cast of three — their personas live in the Worker).
+const LESSON_MASCOT_NAMES = [...MASCOT_NAMES, "Maki", "Otto", "Rex", "Spike"];
+
+// Voices for the lesson-only teachers reuse the Worker's existing ElevenLabs
+// keys; pitch/rate keep them distinct on the browser-speech fallback.
+const LESSON_MASCOT_VOICES = {
+  ...MASCOT_VOICES,
+  Maki: { pitch: 1.3, rate: 1.0, voice: "sushi" },
+  Otto: { pitch: 1.05, rate: 0.95, voice: "fizz" },
+  Rex: { pitch: 1.4, rate: 1.15, voice: "bobo" },
+  Spike: { pitch: 1.1, rate: 1.05, voice: "fizz" },
 };
 
 // One entry per contentTier — the only place that needs to grow when a new
@@ -453,13 +471,13 @@ function speakAsMascot(text, voiceOpts, avatarEl) {
 }
 
 // Which mascot leads (asks the current question): a single-mascot preference
-// always uses that one; "both" rotates through all three by question index so
+// always uses that one; "both" rotates through all of them by question index so
 // the child actually sees each of them take turns asking, rather than one
 // dominating and the others only showing up to react.
 function activeMascotForAsking(questionIndex) {
   const pref = getMascotPreference();
-  if (MASCOT_NAMES.includes(pref)) return pref;
-  return MASCOT_NAMES[questionIndex % MASCOT_NAMES.length];
+  if (LESSON_MASCOT_NAMES.includes(pref)) return pref;
+  return LESSON_MASCOT_NAMES[questionIndex % LESSON_MASCOT_NAMES.length];
 }
 
 // Which mascot reacts to an answer: with "both" (the default), Bobo
@@ -468,18 +486,18 @@ function activeMascotForAsking(questionIndex) {
 // picking a single mascot makes that one handle everything.
 function activeMascotForReaction(wasCorrect) {
   const pref = getMascotPreference();
-  if (MASCOT_NAMES.includes(pref)) return pref;
+  if (LESSON_MASCOT_NAMES.includes(pref)) return pref;
   return wasCorrect ? "Bobo" : "Fizz";
 }
 
 function activeMascotForComplete() {
   const pref = getMascotPreference();
-  return MASCOT_NAMES.includes(pref) ? pref : "Fizz";
+  return LESSON_MASCOT_NAMES.includes(pref) ? pref : "Fizz";
 }
 
 function updateLessonMascotSelectUi() {
   const preference = getMascotPreference();
-  for (const pref of [...MASCOT_NAMES, "both"]) {
+  for (const pref of [...LESSON_MASCOT_NAMES, "both"]) {
     el(`lesson-mascot-select-${pref.toLowerCase()}`).classList.toggle("mascot-select-btn--active", pref === preference);
   }
 }
@@ -525,7 +543,7 @@ export async function initLessons({ accessToken, userEmail, displayName, fileId,
 
   if (!listenersInitialized) {
     listenersInitialized = true;
-    for (const pref of [...MASCOT_NAMES, "both"]) {
+    for (const pref of [...LESSON_MASCOT_NAMES, "both"]) {
       el(`lesson-mascot-select-${pref.toLowerCase()}`).addEventListener("click", () => {
         setMascotPreference(pref);
         updateLessonMascotSelectUi();
@@ -725,7 +743,7 @@ function continueMascotSrc() {
   const av = session.avatar || "";
   if (/-sticker\.png$/.test(av)) return av;
   const pref = getMascotPreference();
-  const name = MASCOT_NAMES.includes(pref) ? pref : "Bobo";
+  const name = LESSON_MASCOT_NAMES.includes(pref) ? pref : "Bobo";
   return `assets/socatei/${name.toLowerCase()}-sticker.png`;
 }
 
@@ -1324,7 +1342,7 @@ function renderQuestion() {
 
     // Hear it first, then repeat it — model before production.
     const askerVoice = usesMascots
-      ? MASCOT_VOICES[asker] || KIDS_VOICE_OPTIONS
+      ? LESSON_MASCOT_VOICES[asker] || KIDS_VOICE_OPTIONS
       : { voice: learnerVoiceKey(session.profile) };
     stem.style.cursor = "pointer";
     stem.onclick = () => speakAsMascot(target, askerVoice, promptAvatar);
@@ -1384,7 +1402,7 @@ function renderQuestion() {
   if (canReplayNow) {
     // Spoken in the asking mascot's own voice, so who you see is who you hear.
     const askerVoice = usesMascots
-      ? MASCOT_VOICES[asker] || KIDS_VOICE_OPTIONS
+      ? LESSON_MASCOT_VOICES[asker] || KIDS_VOICE_OPTIONS
       : { voice: learnerVoiceKey(session.profile) };
     promptAvatar.style.cursor = "pointer";
     promptAvatar.onclick = () => speakAsMascot(spokenTarget, askerVoice, promptAvatar);
@@ -1623,7 +1641,7 @@ function finalizeAnswer(question, wasCorrect) {
     // flavor line) — this is the one moment every question guarantees the
     // child hears it pronounced, whether they got it right or not. Spoken in
     // the reacting mascot's own voice (Bobo vs Fizz sound different).
-    replayVoice = MASCOT_VOICES[reactor] || KIDS_VOICE_OPTIONS;
+    replayVoice = LESSON_MASCOT_VOICES[reactor] || KIDS_VOICE_OPTIONS;
     speakAsMascot(`${reactionLine} ${spokenAnswer}.`, replayVoice, reactionAvatar);
   } else {
     // Grown-up tiers: no mascots, and the WHY matters more than cheering —

@@ -173,7 +173,9 @@
 // v89: Fizz and Sushi get animated poses too (assets/mascot/<name>-*.webp, plus
 //      Maki/Otto/Rex/Spike for the demo page), and the "My teacher today" /
 //      "Talk to" chips show each character's whole body instead of a face.
-const CACHE_VERSION = "english4me-v89";
+// v90: Maki, Otto, Rex and Spike join the lesson teachers (two rows of
+//      chips; "All" rotates through all seven). Free chat keeps its three.
+const CACHE_VERSION = "english4me-v90";
 
 // Critical, visible assets pre-cached on install (before `activate` deletes the
 // previous cache). Without this, a CACHE_VERSION bump left a window with no
@@ -210,6 +212,34 @@ const PRECACHE = [
   "assets/mascot/bobo-chip.webp",
   "assets/mascot/fizz-chip.webp",
   "assets/mascot/sushi-chip.webp",
+  "assets/mascot/maki-chip.webp",
+  "assets/mascot/maki-idle.webp",
+  "assets/mascot/maki-wave.webp",
+  "assets/mascot/maki-happy.webp",
+  "assets/mascot/maki-oops.webp",
+  "assets/mascot/maki-think.webp",
+  "assets/mascot/maki-party.webp",
+  "assets/mascot/otto-chip.webp",
+  "assets/mascot/otto-idle.webp",
+  "assets/mascot/otto-wave.webp",
+  "assets/mascot/otto-happy.webp",
+  "assets/mascot/otto-oops.webp",
+  "assets/mascot/otto-think.webp",
+  "assets/mascot/otto-party.webp",
+  "assets/mascot/rex-chip.webp",
+  "assets/mascot/rex-idle.webp",
+  "assets/mascot/rex-wave.webp",
+  "assets/mascot/rex-happy.webp",
+  "assets/mascot/rex-oops.webp",
+  "assets/mascot/rex-think.webp",
+  "assets/mascot/rex-party.webp",
+  "assets/mascot/spike-chip.webp",
+  "assets/mascot/spike-idle.webp",
+  "assets/mascot/spike-wave.webp",
+  "assets/mascot/spike-happy.webp",
+  "assets/mascot/spike-oops.webp",
+  "assets/mascot/spike-think.webp",
+  "assets/mascot/spike-party.webp",
   "assets/mascot/fizz-idle.webp",
   "assets/mascot/fizz-wave.webp",
   "assets/mascot/fizz-happy.webp",
