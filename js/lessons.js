@@ -32,6 +32,7 @@ import {
   getMascotPreference,
   setMascotPreference,
 } from "./chat.js";
+import { createMascot } from "./mascot.js";
 import { speak, recognizeOnce, isSpeechInputAvailable, learnerVoiceKey } from "./voice.js";
 import { renderDidYouKnow } from "./lessons-didyouknow.js";
 import { renderActivityChart } from "./activity-chart.js";
@@ -385,7 +386,39 @@ function questionTypeLabel(type) {
   }
 }
 
+// Mascots that have a full set of animated poses (assets/mascot/<file>-<state>.webp).
+// Where one of them is the speaker, the static portrait is swapped for the live,
+// animated character; the others keep their portrait until they get poses too.
+const LIVE_MASCOTS = { Bobo: "bobo" };
+const liveMascots = new Map(); // portrait <img> -> { host, mascot }
+
+// Returns the live mascot standing in for this portrait, or null when the
+// named character has no animated poses (the portrait is shown as before).
+function syncLiveMascot(imgEl, name) {
+  const file = LIVE_MASCOTS[name];
+  let slot = liveMascots.get(imgEl);
+  if (!file) {
+    if (slot) slot.host.hidden = true;
+    imgEl.classList.remove("mascot-avatar--live");
+    return null;
+  }
+  if (!slot) {
+    const host = document.createElement("div");
+    host.className = "mascot-live" + (imgEl.classList.contains("mascot-avatar--big") ? " mascot-live--big" : "");
+    // Inserted before the portrait so "img[hidden] + caption" in CSS still works.
+    imgEl.before(host);
+    // Taps keep doing what a tap on the portrait does (e.g. replay the question).
+    host.addEventListener("click", (e) => imgEl.onclick && imgEl.onclick(e));
+    slot = { host, mascot: createMascot(host, { name: file, label: name }) };
+    liveMascots.set(imgEl, slot);
+  }
+  slot.host.hidden = false;
+  imgEl.classList.add("mascot-avatar--live");
+  return slot.mascot;
+}
+
 function setMascotAvatar(imgEl, name) {
+  const live = syncLiveMascot(imgEl, name);
   const avatar = MASCOT_AVATARS[name];
   imgEl.src = avatar.img;
   imgEl.alt = name;
@@ -402,6 +435,7 @@ function setMascotAvatar(imgEl, name) {
     fallback.textContent = avatar.emoji;
     this.replaceWith(fallback);
   };
+  return live;
 }
 
 // Speaks a line in a mascot's voice while animating that mascot's portrait —
@@ -808,7 +842,7 @@ function showMenu() {
     // across ALL THREE mascots for "both" so repeat visits show real variety
     // (0/1 alone never produced Sushi, since activeMascotForAsking does index % 3).
     const asker = activeMascotForAsking(Math.floor(Math.random() * 3));
-    setMascotAvatar(el("lesson-menu-avatar"), asker);
+    setMascotAvatar(el("lesson-menu-avatar"), asker)?.play("wave");
     el("lesson-menu-intro-line").textContent = `${asker}: ${getRandomLine(LESSON_MENU_INTRO_LINES)}`;
   } else {
     menuIntroRow.hidden = true;
@@ -1212,7 +1246,8 @@ function renderQuestion() {
   const promptAvatar = el("lesson-prompt-avatar");
   if (usesMascots) {
     promptAvatar.hidden = false;
-    setMascotAvatar(promptAvatar, asker);
+    // Live Bobo says hi on the first question, then ponders along with the child.
+    setMascotAvatar(promptAvatar, asker)?.play(currentIndex === 0 ? "wave" : "think");
     el("lesson-prompt-text").textContent = `${asker}: ${getRandomLine(tier.stemLines[question.type])}`;
   } else {
     promptAvatar.hidden = true;
@@ -1558,7 +1593,11 @@ function finalizeAnswer(question, wasCorrect) {
   if (usesMascots) {
     const reactor = activeMascotForReaction(wasCorrect);
     reactionAvatar.hidden = false;
-    setMascotAvatar(reactionAvatar, reactor);
+    setMascotAvatar(reactionAvatar, reactor)?.play(wasCorrect ? "happy" : "oops");
+    // The asker stops pondering once the answer is in.
+    if (liveMascots.get(el("lesson-prompt-avatar"))?.mascot.state === "think") {
+      liveMascots.get(el("lesson-prompt-avatar")).mascot.play("idle");
+    }
     // One-shot emotional reaction on the portrait: a happy jump for a correct
     // answer, a sympathetic head-wobble for a miss. Class removed + reflow so
     // the animation replays on every answer, not just the first.
@@ -1787,10 +1826,17 @@ function showComplete(score, total, newlyUnlocked, rewardInfo = {}) {
   if (session.profile.features.mascots) {
     completeAvatar.hidden = false;
     const closer = activeMascotForComplete();
-    setMascotAvatar(completeAvatar, closer);
+    const live = setMascotAvatar(completeAvatar, closer);
     // A different silly little "antic" (spin, jump, backflip...) every time, so
     // finishing a lesson always ends with Bobo or Fizz doing something fun.
-    const antic = playMascotAntic(completeAvatar);
+    // Live Bobo has his own victory dance, so the caption matches what he does.
+    let antic;
+    if (live) {
+      live.play("party");
+      antic = "*does a goofy victory dance*";
+    } else {
+      antic = playMascotAntic(completeAvatar);
+    }
     el("lesson-complete-line").textContent = `${closer}: ${antic} ${getLessonCompleteLine(score, total)}`;
   } else {
     completeAvatar.hidden = true;

@@ -2508,6 +2508,14 @@ body.mascot-theme .mascot-avatar-name {
   display: none;
 }
 
+/* Live (animated) mascot standing in for a portrait — see syncLiveMascot in
+   lessons.js. It is a full-body figure, so it is taller than the portrait. */
+.mascot-avatar.mascot-avatar--live { display: none; }
+.mascot-live { --mascot-size: 80px; }
+.mascot-live--big { --mascot-size: 132px; }
+.mascot-live[hidden],
+.mascot-figure:has(> img[hidden]) > .mascot-live { display: none; }
+
 /* ---------- Mascot life: idle bob, talking wiggle, reactions ---------- */
 @keyframes mascot-idle {
   0%, 100% { transform: translateY(0) rotate(-1deg); }

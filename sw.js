@@ -167,7 +167,10 @@
 // v62: review fixes on the value pass — the chat welcome sets the member's name
 //      as text (never HTML); Debrief guards against a double-run from the header
 //      button and the mobile Tools menu at once.
-const CACHE_VERSION = "english4me-v87";
+// v88: live animated Bobo (js/mascot.js + assets/mascot/bobo-*.webp) stands in
+//      for Bobo's portrait in kids' lessons: wave/think when he asks,
+//      happy/oops when he reacts, a victory dance on the completion screen.
+const CACHE_VERSION = "english4me-v88";
 
 // Critical, visible assets pre-cached on install (before `activate` deletes the
 // previous cache). Without this, a CACHE_VERSION bump left a window with no
@@ -194,6 +197,13 @@ const PRECACHE = [
   "assets/socatei/fizz-face.png",
   "assets/socatei/sushi-face.png",
   "assets/socatei/login-scene.svg",
+  "js/mascot.js",
+  "assets/mascot/bobo-idle.webp",
+  "assets/mascot/bobo-wave.webp",
+  "assets/mascot/bobo-happy.webp",
+  "assets/mascot/bobo-oops.webp",
+  "assets/mascot/bobo-think.webp",
+  "assets/mascot/bobo-party.webp",
 ];
 
 self.addEventListener("install", (event) => {
