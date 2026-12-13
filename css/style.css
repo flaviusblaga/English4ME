@@ -280,7 +280,7 @@ h1, h2, h3, h4 {
 
 .btn-primary {
   background: var(--primary);
-  color: #111; /* Ink on Signal Orange — WCAG AA (6.6:1) */
+  color: #fff; /* white on the teal primary (light #0D2629, dark #357A75) */
   box-shadow: 0 6px 16px rgba(94, 122, 115, 0.34);
 }
 
@@ -1031,7 +1031,7 @@ body.mascot-theme .identity-avatar {
 }
 .chat-mode-btn--active {
   background: var(--primary);
-  color: #111;
+  color: #fff;
 }
 
 /* ===================== Adult "premium dashboard" theme =====================
@@ -1099,7 +1099,7 @@ body[data-usertype="adult"] .chat-mode-toggle {
 }
 body[data-usertype="adult"] .chat-mode-btn--active {
   background: var(--primary);
-  color: #111;
+  color: #fff;
 }
 
 /* ---- Adult header tidy-up: from a "morman" to clear sections ----
@@ -1447,14 +1447,14 @@ body[data-usertype="adult"] .budget-indicator { display: none; }
 .phrase-act--primary {
   background: var(--primary);
   border-color: var(--primary);
-  color: #111;
+  color: #fff;
 }
 body[data-usertype="adult"] .phrase-act--primary {
   background: var(--primary);
   border-color: var(--primary);
-  color: #111;
+  color: #fff;
 }
-.phrase-act--copied { background: var(--primary); border-color: var(--primary); color: #111; }
+.phrase-act--copied { background: var(--primary); border-color: var(--primary); color: #fff; }
 
 /* ===================== Adult chat welcome / empty-state ===================== */
 .chat-welcome {
@@ -1531,7 +1531,7 @@ body[data-usertype="adult"] .chat-welcome-chip:hover { background: var(--primary
 body[data-usertype="adult"] .scenario-lesson-start {
   background: var(--primary);
   border-color: var(--primary);
-  color: #111;
+  color: #fff;
 }
 
 /* ===================== Progress panel (adult) ===================== */
@@ -1641,7 +1641,7 @@ body[data-usertype="adult"] .progress-pro-cov--done svg { color: var(--primary-b
 body[data-usertype="adult"] .weekly-plan-action {
   background: var(--primary);
   border-color: var(--primary);
-  color: #111;
+  color: #fff;
 }
 
 /* Competency snapshot — scenario coverage by professional area */
@@ -1705,7 +1705,7 @@ body[data-usertype="adult"] .progress-pro-comp-bar i { background: var(--primary
    the rail is currently displaying. */
 body[data-usertype="adult"] .tool-tab--active {
   background: var(--primary);
-  color: #111;
+  color: #fff;
   border-color: var(--primary);
 }
 
@@ -4090,7 +4090,7 @@ body.mascot-theme .chat-bubble--assistant {
   justify-content: center;
   border-radius: 50%;
   background: var(--primary);
-  color: #111;
+  color: #fff;
 }
 .lesson-row-play .icon { width: 0.95em; height: 0.95em; fill: currentColor; stroke: currentColor; }
 .lesson-row-stars { gap: 1px; color: var(--star-gold); }
@@ -4768,7 +4768,7 @@ body.mascot-theme .mascot-avatar.antic-flip,
   border: none;
   border-radius: 999px;
   background: var(--primary);
-  color: #111;
+  color: #fff;
   cursor: pointer;
   flex: none;
 }
@@ -4797,4 +4797,17 @@ body.mascot-theme .mascot-avatar.antic-flip,
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Dark mode: teal text (--primary-dark) on the dark teal chip (--primary-soft)
+   was ~2:1 — use the light seagrass accent text instead. */
+:root[data-theme="dark"] .cp-tile-ico,
+:root[data-theme="dark"] .cp-entry-ico,
+:root[data-theme="dark"] .grp-label--teens,
+:root[data-theme="dark"] .teen-card .teen-go,
+:root[data-theme="dark"] .level-recommended-badge,
+:root[data-theme="dark"] .mascot-select-btn--active,
+:root[data-theme="dark"] .rewards-item-ico,
+:root[data-theme="dark"] .section-card--teen .section-ico {
+  color: var(--primary-text);
 }

@@ -175,7 +175,10 @@
 //      "Talk to" chips show each character's whole body instead of a face.
 // v90: Maki, Otto, Rex and Spike join the lesson teachers (two rows of
 //      chips; "All" rotates through all seven). Free chat keeps its three.
-const CACHE_VERSION = "english4me-v90";
+// v91: white text on every teal primary button (it was #111 left over from the
+//      orange palette — unreadable on #0D2629), and light text on the dark-mode
+//      teal chips (active teacher chip, badges, icon tiles).
+const CACHE_VERSION = "english4me-v91";
 
 // Critical, visible assets pre-cached on install (before `activate` deletes the
 // previous cache). Without this, a CACHE_VERSION bump left a window with no
