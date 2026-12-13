@@ -167,7 +167,7 @@
 // v62: review fixes on the value pass — the chat welcome sets the member's name
 //      as text (never HTML); Debrief guards against a double-run from the header
 //      button and the mobile Tools menu at once.
-const CACHE_VERSION = "english4me-v86";
+const CACHE_VERSION = "english4me-v87";
 
 // Critical, visible assets pre-cached on install (before `activate` deletes the
 // previous cache). Without this, a CACHE_VERSION bump left a window with no
@@ -179,6 +179,8 @@ const PRECACHE = [
   "index.html",
   "css/style.css",
   "js/app.js",
+  "js/logo-geo.js",
+  "js/logo-anim.js",
   "manifest.webmanifest",
   "assets/brand/mark.svg",
   "assets/brand/logo.svg",

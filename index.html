@@ -45,9 +45,9 @@
            mascot illustration → Google button → install → invitation card. -->
       <div class="login-brand">
         <!-- The english4Me app logo (speech-bubble mark), above the wordmark. -->
-        <img class="login-logo" src="assets/brand/mark.svg" alt="english4Me" width="88" height="88"
-             onerror="this.remove()" />
-        <h1 class="wordmark"><span class="wm-en">english</span><span class="wm-4">4</span><span class="wm-me">Me</span></h1>
+        <!-- Logo animat e-Socatel (js/logo-anim.js): rulează o dată și rămâne pe logo. -->
+        <canvas id="login-logo-anim" class="login-logo-anim" width="600" height="340" role="img" aria-label="english4Me"></canvas>
+        <h1 class="wordmark sr-only"><span class="wm-en">english</span><span class="wm-4">4</span><span class="wm-me">Me</span></h1>
       </div>
 
       <p class="login-eyebrow">Business English</p>
@@ -700,6 +700,8 @@
     </button>
   </nav>
 
+  <script src="js/logo-geo.js"></script>
+  <script src="js/logo-anim.js"></script>
   <script type="module" src="js/app.js"></script>
 </body>
 </html>
