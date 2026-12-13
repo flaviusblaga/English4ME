@@ -29,7 +29,7 @@
   /* motion */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 
-  /* 13.12.2026: paleta Peers v4 (în ton cu logo-ul e-Socatel) — apricot ars #C2551F =
+  /* 13.12.2026: paleta Peers v4 (în ton cu logo-ul e-Socatel) — apricot ars #0D2629 =
      acțiune, Raven Teal #0D2629 = cerneală, seagrass = progres. Numele vechi rămân.
      colour system — english4Me brand (brand book v1): Signal Orange is the
      action/primary, Clear Cyan is progress/accent, on Ink + Paper neutrals.
@@ -45,17 +45,17 @@
   --text-muted: #4D615C;      /* readable secondary text */
   --text-faint: #7E918C;      /* Muted — inactive nav / labels */
 
-  --primary: #C2551F;         /* Signal Orange — action: primary buttons, logo */
-  --primary-dark: #A8461A;    /* Orange Deep — hover/pressed, orange text on light */
-  --primary-bright: #F7934C;  /* lighter orange — gradient ends, warm accents */
-  --primary-soft: #FDE6D6;    /* Orange Tint — chip / card bg */
-  --primary-tint: #FEF3EB;    /* subtle orange panel wash */
+  --primary: #0D2629;         /* Signal Orange — action: primary buttons, logo */
+  --primary-dark: #071618;    /* Orange Deep — hover/pressed, orange text on light */
+  --primary-bright: #5E7A73;  /* lighter orange — gradient ends, warm accents */
+  --primary-soft: #DCE6E3;    /* Orange Tint — chip / card bg */
+  --primary-tint: #EEF3F1;    /* subtle orange panel wash */
   --secondary: #5E7A73;       /* Clear Cyan — progress, active states, "Me" */
-  --highlight: #F7934C;       /* light orange — featured borders, warm highlights */
+  --highlight: #9DB2A9;       /* light orange — featured borders, warm highlights */
   --star-gold: #f4b400;       /* filled reward stars */
 
   /* raw brand tokens, verbatim from the brand book (mirror of the semantic set) */
-  --e4m-orange: #C2551F; --e4m-orange-deep: #A8461A; --e4m-orange-tint: #FDE6D6;
+  --e4m-orange: #0D2629; --e4m-orange-deep: #071618; --e4m-orange-tint: #DCE6E3;
   --e4m-cyan: #5E7A73;   --e4m-cyan-deep: #4D615C;   --e4m-cyan-tint: #E1E9E5;
   --e4m-ink: #0D2629;    --e4m-paper: #FFFFFF;       --e4m-warm: #F2F5F3;
   --e4m-line: #E3E0DB;   --e4m-muted: #8A8580;
@@ -68,24 +68,24 @@
   --danger-text: #b91c1c;
 
   /* warm status chips — points (amber) + streak (orange) */
-  --chip-warm-bg: #fef3c7;    /* points */
-  --chip-warm-text: #92400e;
-  --chip-hot-bg: #ffedd5;     /* streak */
-  --chip-hot-text: #c2410c;
+  --chip-warm-bg: #E1E9E5;    /* points */
+  --chip-warm-text: #0D2629;
+  --chip-hot-bg: #FDE6D6;     /* streak — singurul accent apricot mic */
+  --chip-hot-text: #A8461A;
 
   /* accents — profile-card tints, confetti, lesson nodes. --kid-purple keeps its
      NAME but now carries the brand Signal Orange primary, so every
      "current/primary" accent that referenced it turns orange; --kid-teal carries
      Clear Cyan. The yellow/pink/blue stay as playful accents for the kid screens. */
-  --kid-purple: #C2551F; --kid-purple-dark: #A8461A;
-  --kid-coral: #C2551F;  --kid-coral-dark: #A8461A;
+  --kid-purple: #0D2629; --kid-purple-dark: #071618;
+  --kid-coral: #0D2629;  --kid-coral-dark: #071618;
   --kid-teal: #5E7A73;   --kid-teal-dark: #4D615C;
   --kid-yellow: #fbbf24; --kid-yellow-dark: #f59e0b;
   --kid-pink: #f472b6;   --kid-pink-dark: #ec4899;
   --kid-blue: #38bdf8;   --kid-blue-dark: #0ea5e9;
 
   /* tint backgrounds for the round icon tiles */
-  --tile-coral: #FDE6D6; --tile-blue: #E1E9E5; --tile-green: #d1fae5; --tile-yellow: #fef3c7;
+  --tile-coral: #DCE6E3; --tile-blue: #E1E9E5; --tile-green: #d1fae5; --tile-yellow: #fef3c7;
 }
 
 /* ---------- Dark mode ----------
@@ -100,7 +100,8 @@
 :root {
   /* orange ACCENT TEXT on a light surface uses Orange Deep so it passes AA
      (Signal Orange on white is only 2.9:1). Buttons keep Signal Orange. */
-  --primary-text: #A8461A;
+  --primary-text: #2F5A55;
+  --accent-text: #5E7A73;      /* seagrass — headline accent word */
 }
 /* Dark palette. Keyed off <html data-theme="dark">, which an inline <head>
    script sets before first paint from the saved preference or, when there is
@@ -119,9 +120,13 @@
 
   /* Orange accents on dark: buttons keep Signal Orange; orange TEXT on a dark
      surface uses a lighter orange for contrast → --primary-text. */
-  --primary-text: #F7934C;     /* light orange, for accent text on dark */
-  --primary-soft: #3A2415;     /* dark orange chip bg */
-  --primary-tint: #2A1B10;     /* subtler dark orange panel */
+  --primary-text: #9DB2A9;
+  --accent-text: #9DB2A9;
+  --primary: #357A75;          /* teal luminos — butoane pe fundal negru (alb 5:1) */
+  --primary-dark: #2C6A66;
+  --primary-bright: #9DB2A9;     /* light orange, for accent text on dark */
+  --primary-soft: #16302F;     /* dark orange chip bg */
+  --primary-tint: #0F2122;     /* subtler dark orange panel */
 
   --success-soft: #0b3b30;
   --success-text: #6ee7b7;     /* green-300 */
@@ -129,11 +134,11 @@
   --danger-text: #fca5a5;      /* red-300 */
 
   /* warm status chips → dark bg + light text */
-  --chip-warm-bg: #3a2a0a;  --chip-warm-text: #fcd34d;   /* points  */
-  --chip-hot-bg: #3a1f0e;   --chip-hot-text: #fdba74;    /* streak  */
+  --chip-warm-bg: #16302F;  --chip-warm-text: #C9D8D2;   /* points  */
+  --chip-hot-bg: #16302F;   --chip-hot-text: #C9D8D2;    /* streak  */
 
   /* round icon-tile tints, darkened */
-  --tile-coral: #3a2415; --tile-blue: #13292B; --tile-green: #0e3b2e; --tile-yellow: #3a2f10;
+  --tile-coral: #16302F; --tile-blue: #13292B; --tile-green: #0e3b2e; --tile-yellow: #3a2f10;
 
   /* shadows: slate-tinted ones vanish on dark — use deeper black */
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.45);
@@ -276,12 +281,12 @@ h1, h2, h3, h4 {
 .btn-primary {
   background: var(--primary);
   color: #111; /* Ink on Signal Orange — WCAG AA (6.6:1) */
-  box-shadow: 0 6px 16px rgba(194, 85, 31, 0.34);
+  box-shadow: 0 6px 16px rgba(94, 122, 115, 0.34);
 }
 
 .btn-primary:not(:disabled):active {
   transform: translateY(1px) scale(0.98);
-  box-shadow: 0 3px 10px rgba(194, 85, 31, 0.30);
+  box-shadow: 0 3px 10px rgba(94, 122, 115, 0.30);
 }
 
 .btn-primary:disabled {
@@ -821,13 +826,13 @@ body.mascot-theme .btn-primary {
   background: var(--primary);
   color: #fff;
   outline-color: var(--primary-soft);
-  box-shadow: 0 0 0 6px rgba(194, 85, 31, 0.18), var(--shadow-md);
+  box-shadow: 0 0 0 6px rgba(94, 122, 115, 0.18), var(--shadow-md);
   animation: node-pulse 1.8s var(--ease-out) infinite;
 }
 
 @keyframes node-pulse {
-  0%, 100% { box-shadow: 0 0 0 6px rgba(194, 85, 31, 0.18), var(--shadow-md); }
-  50%      { box-shadow: 0 0 0 13px rgba(194, 85, 31, 0.07), var(--shadow-md); }
+  0%, 100% { box-shadow: 0 0 0 6px rgba(94, 122, 115, 0.18), var(--shadow-md); }
+  50%      { box-shadow: 0 0 0 13px rgba(94, 122, 115, 0.07), var(--shadow-md); }
 }
 
 .lesson-node-label {
@@ -1044,7 +1049,7 @@ body[data-usertype="adult"] .app-identity { gap: var(--sp-3); }
 body[data-usertype="adult"] .identity-avatar {
   width: 54px; height: 54px; overflow: hidden;
   background: radial-gradient(circle at 50% 35%, #d5f2ee, #b9e8e1);
-  box-shadow: 0 0 0 2px rgba(194, 85, 31, 0.35), var(--shadow-sm);
+  box-shadow: 0 0 0 2px rgba(94, 122, 115, 0.35), var(--shadow-sm);
 }
 body[data-usertype="adult"] .identity-avatar img {
   width: 100%; height: 100%; object-fit: cover; object-position: top center;
@@ -1055,8 +1060,8 @@ body[data-usertype="adult"] .profile-tag { color: var(--text-muted); }
 /* usage read-out as a soft teal pill */
 body[data-usertype="adult"] .budget-indicator {
   color: var(--primary-dark);
-  background: rgba(194, 85, 31, 0.08);
-  border: 1px solid rgba(194, 85, 31, 0.25);
+  background: rgba(94, 122, 115, 0.08);
+  border: 1px solid rgba(94, 122, 115, 0.25);
   border-radius: 999px;
   padding: 6px 12px;
   font-weight: 600;
@@ -1302,8 +1307,8 @@ body[data-usertype="adult"] .budget-indicator { display: none; }
 .gamification-badge-chip {
   padding: 0.35rem 0.75rem;
   border-radius: var(--r-pill);
-  background: rgba(194, 85, 31, 0.08);
-  border: 1px solid rgba(194, 85, 31, 0.28);
+  background: rgba(94, 122, 115, 0.08);
+  border: 1px solid rgba(94, 122, 115, 0.28);
   color: var(--text);
   font-size: var(--fs-xs);
   font-weight: 700;
@@ -1815,7 +1820,7 @@ body[data-usertype="adult"] .tool-tab--active {
 #screen-level-picker,
 #screen-placement {
   background:
-    radial-gradient(1100px 620px at 15% -12%, rgba(194, 85, 31, 0.10), transparent 60%),
+    radial-gradient(1100px 620px at 15% -12%, rgba(94, 122, 115, 0.10), transparent 60%),
     radial-gradient(900px 520px at 95% 112%, rgba(157, 178, 169, 0.10), transparent 58%),
     var(--surface);
 }
@@ -1824,13 +1829,13 @@ body[data-usertype="adult"] .tool-tab--active {
 :root[data-theme="dark"] #screen-level-picker,
 :root[data-theme="dark"] #screen-placement {
   background:
-    radial-gradient(1100px 620px at 15% -12%, rgba(194, 85, 31, 0.20), transparent 60%),
+    radial-gradient(1100px 620px at 15% -12%, rgba(94, 122, 115, 0.20), transparent 60%),
     radial-gradient(900px 520px at 95% 112%, rgba(157, 178, 169, 0.16), transparent 58%),
     linear-gradient(165deg, #0D2629 0%, #07090A 100%);
 }
 /* A soft orange glow so the app logo reads as a premium mark in either theme. */
 #screen-login .login-logo {
-  filter: drop-shadow(0 6px 22px rgba(194, 85, 31, 0.40));
+  filter: drop-shadow(0 6px 22px rgba(94, 122, 115, 0.40));
 }
 
 .login-card {
@@ -1876,7 +1881,8 @@ body[data-usertype="adult"] .tool-tab--active {
   margin: 0;
 }
 .wordmark .wm-en { color: var(--text); font-weight: 500; }
-.wordmark .wm-4 { color: var(--primary); font-weight: 800; }
+.wordmark .wm-4 { color: #C2551F; font-weight: 800; }   /* apricot doar ca în logo */
+:root[data-theme="dark"] .wordmark .wm-4 { color: #F7934C; }
 .wordmark .wm-me { color: var(--text); font-weight: 800; }
 
 /* Small uppercase mono eyebrow above the headline — the premium "product line"
@@ -1898,7 +1904,7 @@ body[data-usertype="adult"] .tool-tab--active {
   color: var(--text);
   margin: var(--sp-2) 0 0;
 }
-.login-headline .hl-accent { color: var(--primary); }
+.login-headline .hl-accent { color: var(--accent-text); }
 
 .subtitle {
   color: var(--text-muted);
@@ -2173,7 +2179,7 @@ body[data-usertype="adult"] .tool-tab--active {
   display: grid; place-items: center; color: #fff;
   font-family: var(--font-display); font-weight: 800; font-size: 1.6rem;
   background: linear-gradient(135deg, var(--primary), var(--primary-bright));
-  box-shadow: 0 6px 16px rgba(194, 85, 31, 0.3);
+  box-shadow: 0 6px 16px rgba(94, 122, 115, 0.3);
   overflow: hidden;
 }
 /* when a teen sticker is chosen, it fills the tile (head-and-shoulders crop) */
@@ -3627,7 +3633,7 @@ body.mascot-theme .chat-bubble--assistant {
   cursor: pointer;
   color: #fff;
   background: var(--primary);
-  box-shadow: 0 6px 16px rgba(194, 85, 31, 0.34);
+  box-shadow: 0 6px 16px rgba(94, 122, 115, 0.34);
   transition: transform 120ms var(--ease-out);
 }
 
@@ -4057,7 +4063,7 @@ body.mascot-theme .chat-bubble--assistant {
 .lesson-row-play .icon { width: 0.95em; height: 0.95em; fill: currentColor; stroke: currentColor; }
 .lesson-row-stars { gap: 1px; color: var(--star-gold); }
 .lesson-row-stars .icon { width: 1em; height: 1em; fill: var(--star-gold); color: var(--star-gold); }
-.lesson-row--current { border-color: var(--primary-text); box-shadow: 0 0 0 2px rgba(194, 85, 31, 0.15); }
+.lesson-row--current { border-color: var(--primary-text); box-shadow: 0 0 0 2px rgba(94, 122, 115, 0.15); }
 .lesson-row--current .lesson-row-icon { border-color: var(--primary-text); }
 .lesson-row--done .lesson-row-label { color: var(--text-muted); }
 
@@ -4167,7 +4173,7 @@ body[data-usertype="teen"] #screen-reading {
   border-radius: var(--r-lg);
   box-shadow: var(--shadow-sm);
 }
-.stats-mod-card--done { border-color: rgba(194, 85, 31, 0.35); }
+.stats-mod-card--done { border-color: rgba(94, 122, 115, 0.35); }
 .stats-mod-emoji {
   flex-shrink: 0;
   width: 44px;
