@@ -99,6 +99,7 @@ input, select, textarea { border-radius: var(--r-md); }
 }
 /* Header identity avatar (all user types). */
 .identity-avatar,
+body.mascot-theme .identity-avatar,
 body[data-usertype="adult"] .identity-avatar {
   border-radius: 14px;
   overflow: hidden;
@@ -114,6 +115,29 @@ body[data-usertype="adult"] .identity-avatar img {
 .kid-card .stick img { object-fit: contain; }
 .avatar-choice img { object-fit: contain; border-radius: 0; }
 .mascot-avatar--emoji-fallback { border-radius: 16px; }
+
+/* ---------- 5b. Level ("adventure") cards: calm white cards, the
+   character on a soft tile; one accent ring marks the recommended level. ---------- */
+.mod-card {
+  background: var(--surface-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--r-xl);
+  box-shadow: var(--shadow-sm);
+  --mod-ink: var(--text);
+}
+.mod-card--recommended { outline: 2px solid var(--rd-accent); outline-offset: -2px; }
+.mod-art {
+  background: var(--rd-sea-wash);
+  border-radius: 16px;
+  padding: 6px 6px 2px;
+  align-self: center;
+  min-height: 96px;
+}
+.mod-art img { filter: none; max-height: 92px; }
+.mod-txt strong { color: var(--text); }
+.mod-sub { color: var(--text-muted); opacity: 1; }
+.mod-reco { background: var(--rd-accent-wash); color: var(--rd-accent); }
+.mod-chev { background: var(--surface); color: var(--text); box-shadow: none; border: 1px solid var(--line); }
 
 /* ---------- 6. Teacher selector chips ---------- */
 .mascot-select-btn {
@@ -193,7 +217,8 @@ body[data-usertype="adult"] .identity-avatar img {
 
   /* ---- Profile picker: wider, tiles in columns ---- */
   #screen-profile-picker .card-wide,
-  #screen-level-picker .card-wide { max-width: 880px; width: 100%; }
+  #screen-level-picker .card-wide { max-width: 880px; width: 100%; margin-inline: auto; }
+  #screen-level-picker .profile-picker-list { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
   #screen-profile-picker .kids-grid { grid-template-columns: repeat(4, 1fr); }
 
   /* ---- Kids lesson menu: left column (greeting, teacher, continue,
@@ -228,6 +253,7 @@ body[data-usertype="adult"] .identity-avatar img {
     width: 100%;
   }
   #lesson-exercise-view .lesson-options-grid { gap: 14px; }
+  #lesson-exercise-view .mascot-live { --mascot-size: 130px; }
 
   /* ---- Parent view: settings on the left, child lookup + results right ---- */
   .parent-view-body {
