@@ -15,6 +15,7 @@ export const UNITS_PER_YEAR = 36;
 // soon as its first units exist; units not written yet are simply not listed.
 const GRADE_LOADERS = {
   "cp": () => import("./school-gcp.js").then((m) => m.GCP_UNITS),
+  "1": () => import("./school-g1.js").then((m) => m.G1_UNITS),
   "3": () => import("./school-g3.js").then((m) => m.G3_UNITS),
   "5": () => import("./school-g5.js").then((m) => m.G5_UNITS),
 };
@@ -47,7 +48,7 @@ export function bonusTierForGrade(tier) {
 // A grade is offered to parents only once its whole year (36 units) is
 // written: a family must never start a year that stops half-way. Add a grade
 // here when scripts/test-school.mjs shows it complete.
-const READY_GRADES = new Set(["cp"]);
+const READY_GRADES = new Set(["cp", "1"]);
 
 export function gradeHasContent(grade) {
   return READY_GRADES.has(String(grade)) && Object.prototype.hasOwnProperty.call(GRADE_LOADERS, String(grade));

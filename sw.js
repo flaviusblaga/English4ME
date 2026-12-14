@@ -214,7 +214,8 @@
 // v103: Preparatory year (clasa pregatitoare) complete, 36 units. A grade
 //      is offered to parents only once all 36 units exist, so grades 3 and 5
 //      are hidden until finished. scripts/add-units.py writes units.
-const CACHE_VERSION = "english4me-v103";
+// v104: Grade 1 (clasa I) complete, 36 units, offered to parents.
+const CACHE_VERSION = "english4me-v104";
 
 // Critical, visible assets pre-cached on install (before `activate` deletes the
 // previous cache). Without this, a CACHE_VERSION bump left a window with no
