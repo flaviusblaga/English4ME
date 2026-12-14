@@ -18,6 +18,7 @@ const GRADE_LOADERS = {
   "1": () => import("./school-g1.js").then((m) => m.G1_UNITS),
   "2": () => import("./school-g2.js").then((m) => m.G2_UNITS),
   "3": () => import("./school-g3.js").then((m) => m.G3_UNITS),
+  "4": () => import("./school-g4.js").then((m) => m.G4_UNITS),
   "5": () => import("./school-g5.js").then((m) => m.G5_UNITS),
 };
 
@@ -49,7 +50,7 @@ export function bonusTierForGrade(tier) {
 // A grade is offered to parents only once its whole year (36 units) is
 // written: a family must never start a year that stops half-way. Add a grade
 // here when scripts/test-school.mjs shows it complete.
-const READY_GRADES = new Set(["cp", "1", "2", "3"]);
+const READY_GRADES = new Set(["cp", "1", "2", "3", "4"]);
 
 export function gradeHasContent(grade) {
   return READY_GRADES.has(String(grade)) && Object.prototype.hasOwnProperty.call(GRADE_LOADERS, String(grade));
