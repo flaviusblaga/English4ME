@@ -198,7 +198,10 @@
 // v98: seven more Teen lessons (21 themes): past narrative, modals,
 //      verb patterns, exam writing, phrasal verbs and idioms, health/sport/
 //      travel, more Romanian traps. Teen is now 17 lessons like the others.
-const CACHE_VERSION = "english4me-v98";
+// v99: pacing. At most 2 new lessons a day, a lesson counts as done only at
+//      80% (40/50), and passed lessons come back for review after 3, 7 and
+//      30 days (then "mastered"). Old completions are kept and get a review.
+const CACHE_VERSION = "english4me-v99";
 
 // Critical, visible assets pre-cached on install (before `activate` deletes the
 // previous cache). Without this, a CACHE_VERSION bump left a window with no

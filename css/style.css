@@ -4093,6 +4093,36 @@ body.mascot-theme .chat-bubble--assistant {
 .lesson-row--current .lesson-row-icon { border-color: var(--primary-text); }
 .lesson-row--done .lesson-row-label { color: var(--text-muted); }
 
+/* Pacing: review-due and locked lesson rows, the note above the list and the
+   pass/fail line on the complete screen. Uses the existing tokens only. */
+.lesson-row-review {
+  width: 30px;
+  height: 30px;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--secondary);
+  color: #fff;
+}
+.lesson-row-review .icon { width: 0.95em; height: 0.95em; }
+.lesson-row--review { border-color: var(--secondary); }
+.lesson-row--review .lesson-row-label { color: var(--text); }
+.lesson-row-lock { color: var(--text-muted); }
+.lesson-row-lock .icon { width: 1em; height: 1em; }
+.lesson-row--locked { cursor: default; opacity: 0.6; }
+@media (hover: hover) { .lesson-row--locked:hover { border-color: var(--line); } }
+.pace-note {
+  margin: 0 0 var(--sp-3);
+  padding: var(--sp-2) var(--sp-3);
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+}
+.pace-note--alert { color: var(--text); border-color: var(--primary-text); }
+.pace-result { margin: var(--sp-2) 0 0; font-weight: 600; font-size: var(--fs-sm); color: var(--text); }
+.pace-result--fail { color: var(--primary-text); }
+
 /* Same illustrated backdrop as the login screen, softened with a light veil so
    the white cards over it stay readable. Kid (mascot) screens only — teen and
    adult keep their own themed canvases. The veil is slightly stronger on the

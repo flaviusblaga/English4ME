@@ -233,6 +233,26 @@ const STRINGS = {
     completeToward: " {a}/{b} lessons toward the {x} bonus",
   },
 
+  pace: {
+    newLeft: "New lessons left today: {n} of {max}.",
+    newNone: "That's all the new lessons for today. Reviews and replays are still open.",
+    reviewsOne: "1 lesson is ready for review.",
+    reviewsMany: "{n} lessons are ready for review.",
+    blocked: "You've started {max} new lessons today. Review a lesson you know, or come back tomorrow for a new one.",
+    lockedTitle: "Opens tomorrow",
+    reviewDue: "Review due",
+    reviewBtn: "Review",
+    reviewEyebrow: "Time to review",
+    scoreLine: "You got {s} of {t}.",
+    rewardOnPass: " Pass this lesson to earn +{x}.",
+    resultPassed: "Passed! This lesson comes back for a review in 3 days.",
+    resultFailed: "Almost there! You need {need} of {total} to pass. Try this lesson again.",
+    resultReviewPassed: "Review passed! The next review comes a bit later.",
+    resultMastered: "Mastered! You've remembered this lesson over a whole month.",
+    resultReviewFailed: "This one needs more practice. It comes back tomorrow.",
+    resultReplay: "Good practice! Your progress is saved.",
+  },
+
   daily: {
     title: "Today's practice",
     stats: " {m} known · {l} learning · of {t}",

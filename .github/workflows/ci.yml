@@ -36,6 +36,8 @@ jobs:
       # only NEW errors fail the build.
       - name: Validate lesson content
         run: node --no-warnings scripts/validate-content.mjs
+      - name: Pacing rules (daily cap, pass mark, reviews)
+        run: node --no-warnings scripts/test-pacing.mjs
 
   smoke:
     name: Smoke (Playwright)

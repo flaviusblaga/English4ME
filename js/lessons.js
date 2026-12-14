@@ -37,6 +37,10 @@ import { speak, recognizeOnce, isSpeechInputAvailable, learnerVoiceKey } from ".
 import { renderDidYouKnow } from "./lessons-didyouknow.js";
 import { renderActivityChart } from "./activity-chart.js";
 import { iconSvg } from "./icons.js";
+import {
+  canStartLesson, registerLessonStart, newLessonsLeftToday, scheduleAfterAttempt,
+  isReviewDue, dueReviews, passMark, NEW_PER_DAY,
+} from "./pacing.js";
 import { t, profileTagLabel } from "./i18n.js";
 import {
   LESSONS,
@@ -772,8 +776,15 @@ function findContinueLesson() {
     }
   }
   for (const category of cats) {
+    const due = dueReviews(bucket, category.lessons);
+    if (due.length) return { lesson: due[0], category, pct: 100, resuming: false, review: true };
+  }
+  for (const category of cats) {
     for (const lesson of category.lessons) {
-      if (!bucket.completed[lesson.id]) return { lesson, category, pct: 0, resuming: false };
+      if (!bucket.completed[lesson.id]) {
+        if (!canStartLesson(bucket, lesson.id)) return null;
+        return { lesson, category, pct: 0, resuming: false };
+      }
     }
   }
   return null;
@@ -794,11 +805,13 @@ function renderContinueCard() {
     card.hidden = true;
     return;
   }
-  const pctText = next.resuming ? t("home.continuePct", { n: next.pct }) : t("home.continueFresh");
-  const btnText = next.resuming ? t("home.continueBtn") : t("home.continueStartBtn");
+  const pctText = next.review ? t("pace.reviewDue")
+    : next.resuming ? t("home.continuePct", { n: next.pct }) : t("home.continueFresh");
+  const btnText = next.review ? t("pace.reviewBtn")
+    : next.resuming ? t("home.continueBtn") : t("home.continueStartBtn");
   card.innerHTML =
     `<span class="continue-body">` +
-    `<span class="continue-eyebrow">${t("home.continueEyebrow")}</span>` +
+    `<span class="continue-eyebrow">${t(next.review ? "pace.reviewEyebrow" : "home.continueEyebrow")}</span>` +
     `<strong class="continue-title">${next.lesson.label}</strong>` +
     `<span class="continue-sub">${next.category.label}</span>` +
     `<span class="continue-bar"><i style="width:${Math.max(6, next.pct)}%"></i></span>` +
@@ -916,6 +929,7 @@ function showMenu() {
   const grid = el("lesson-menu-grid");
   grid.className = "lesson-accordion";
   grid.innerHTML = "";
+  renderPaceNote(grid, bucket);
 
   // Lessons are grouped into collapsible CATEGORY cards (an accordion) instead
   // of one long trail: each category is a header (emoji, name, progress) that
@@ -962,8 +976,13 @@ function showMenu() {
       const row = document.createElement("button");
       row.type = "button";
       row.className = "lesson-row";
+      const reviewDue = record && isReviewDue(record);
+      const locked = !record && !canStartLesson(bucket, lesson.id, { hasResume: !!resumableProgress(lesson.id) });
       if (record) {
         row.classList.add("lesson-row--done");
+        if (reviewDue) row.classList.add("lesson-row--review");
+      } else if (locked) {
+        row.classList.add("lesson-row--locked");
       } else if (!currentMarked) {
         row.classList.add("lesson-row--current");
         currentMarked = true;
@@ -980,7 +999,15 @@ function showMenu() {
       row.appendChild(label);
 
       const status = document.createElement("span");
-      if (record) {
+      if (reviewDue) {
+        status.className = "lesson-row-status lesson-row-review";
+        status.innerHTML = iconSvg("rotate-cw");
+        status.title = t("pace.reviewDue");
+      } else if (locked) {
+        status.className = "lesson-row-status lesson-row-lock";
+        status.innerHTML = iconSvg("lock");
+        status.title = t("pace.lockedTitle");
+      } else if (record) {
         const starCount = starsForScore(record.bestScore, maxScore);
         status.className = "lesson-row-status lesson-row-stars";
         status.innerHTML = iconSvg("star").repeat(starCount) || iconSvg("circle-check");
@@ -1002,6 +1029,39 @@ function showMenu() {
     cat.append(head, panel);
     grid.appendChild(cat);
   });
+}
+
+// One line above the lesson list: how many new lessons are left today and how
+// many reviews are waiting. It is also where a blocked tap explains itself.
+function renderPaceNote(grid, bucket) {
+  let note = el("lesson-pace-note");
+  if (!note) {
+    note = document.createElement("p");
+    note.id = "lesson-pace-note";
+    note.className = "pace-note";
+    note.setAttribute("role", "status");
+    grid.parentNode.insertBefore(note, grid);
+  }
+  note.classList.remove("pace-note--alert");
+  if (!bucket || !bucket.completed) {
+    note.hidden = true;
+    return;
+  }
+  const cats = getCategories(session.profile.contentTier);
+  const reviews = cats.reduce((n, c) => n + dueReviews(bucket, c.lessons).length, 0);
+  const left = newLessonsLeftToday(bucket);
+  let text = left > 0 ? t("pace.newLeft", { n: left, max: NEW_PER_DAY }) : t("pace.newNone");
+  if (reviews > 0) text += " " + t(reviews === 1 ? "pace.reviewsOne" : "pace.reviewsMany", { n: reviews });
+  note.textContent = text;
+  note.hidden = false;
+}
+
+function showPaceBlocked() {
+  const note = el("lesson-pace-note");
+  if (!note) return;
+  note.textContent = t("pace.blocked", { max: NEW_PER_DAY });
+  note.classList.add("pace-note--alert");
+  note.scrollIntoView({ behavior: "smooth", block: "center" });
 }
 
 // The reward ladder agreed with the parents, always visible above the lesson
@@ -1203,12 +1263,19 @@ function startDailyPractice() {
 
 function startLesson(lessonId) {
   const tier = currentTierConfig();
+  const saved = resumableProgress(lessonId);
+  const bucket = currentStateBucket();
+  if (!canStartLesson(bucket, lessonId, { hasResume: !!saved })) {
+    showPaceBlocked();
+    return;
+  }
+  registerLessonStart(bucket, lessonId, { hasResume: !!saved });
+
   isDailyPractice = false;
   currentLesson = tier.getLessonFn(lessonId);
 
   // Resume where the child left off, if this lesson was paused mid-way;
   // otherwise build a fresh 50-question queue.
-  const saved = resumableProgress(lessonId);
   if (saved) {
     currentQueue = saved.queue;
     currentIndex = saved.index;
@@ -1751,7 +1818,19 @@ function finishLesson() {
   // completed — its progress lives entirely in the spaced-repetition schedule
   // (already updated per answer in finalizeAnswer).
   const existing = isDailyPractice ? null : bucket.completed[currentLesson.id];
-  if (!isDailyPractice) {
+  const pace = isDailyPractice ? null : scheduleAfterAttempt(existing, score, total);
+  if (pace && pace.outcome === "failed-new") {
+    // Below the pass mark: the lesson stays open. Keep the attempt on record
+    // (best score, tries) without marking it done or paying for it.
+    if (!bucket.tries) bucket.tries = {};
+    const prev = bucket.tries[currentLesson.id];
+    bucket.tries[currentLesson.id] = {
+      bestScore: prev ? Math.max(prev.bestScore, score) : score,
+      attempts: prev ? prev.attempts + 1 : 1,
+      lastTriedAt: new Date().toISOString(),
+    };
+    clearLessonProgress(currentLesson.id);
+  } else if (!isDailyPractice) {
     const masteredSet = new Set(existing ? existing[tier.masteryField] : []);
     // An item counts once it's been answered correctly at least once, in this
     // or any past attempt — a simple accumulating mastery set.
@@ -1764,6 +1843,8 @@ function finishLesson() {
       attempts: existing ? existing.attempts + 1 : 1,
       lastCompletedAt: new Date().toISOString(),
       [tier.masteryField]: [...masteredSet],
+      ...(existing ? { reviewStage: existing.reviewStage, reviewDue: existing.reviewDue, mastered: existing.mastered } : {}),
+      ...pace.schedule,
     };
     // Lesson is done — drop its saved resume point.
     clearLessonProgress(currentLesson.id);
@@ -1783,12 +1864,13 @@ function finishLesson() {
   // so it must NOT count as a first completion — otherwise it logs a phantom
   // "[Reward] First completion …" line (real screen-time the family pays) and
   // shows the per-lesson "earned" text every single day.
-  const isFirstCompletion = !isDailyPractice && !existing;
+  const isFirstCompletion = !!pace && pace.outcome === "passed-new";
   const bonusJustEarned = !!(rewards && rewards.bonusEarned && rewardsBefore && !rewardsBefore.bonusEarned);
 
   recordTurnForParentSync(session.state, {
     role: "assistant",
-    text: `[Lesson: ${currentLesson.label}] Finished with ${score}/${total} correct. 🎉`,
+    text: `[Lesson: ${currentLesson.label}] Finished with ${score}/${total} correct.` +
+      (pace ? ` ${PACE_LOG[pace.outcome]}` : " 🎉"),
     ts: new Date().toISOString(),
   });
 
@@ -1844,8 +1926,16 @@ function finishLesson() {
     }).catch((err) => console.warn("Parent-progress sync failed (non-fatal):", err));
   }
 
-  showComplete(score, total, newlyUnlocked, { rewards, isFirstCompletion, bonusJustEarned });
+  showComplete(score, total, newlyUnlocked, { rewards, isFirstCompletion, bonusJustEarned, pace });
 }
+
+const PACE_LOG = {
+  "passed-new": "Passed. 🎉",
+  "failed-new": "Below the pass mark, to be tried again.",
+  "review-passed": "Review passed. 🎉",
+  "review-failed": "Review below the pass mark, back tomorrow.",
+  replay: "Practice replay.",
+};
 
 function showComplete(score, total, newlyUnlocked, rewardInfo = {}) {
   el("lesson-exercise-view").hidden = true;
@@ -1882,7 +1972,11 @@ function showComplete(score, total, newlyUnlocked, rewardInfo = {}) {
     if (idx < earned) star.classList.add("star--filled");
   });
 
-  el("lesson-complete-score").textContent = t("recap.completeScore", { s: score, t: total });
+  const paceFailed = !!rewardInfo.pace && !rewardInfo.pace.passed && rewardInfo.pace.outcome !== "replay";
+  el("lesson-complete-score").textContent = paceFailed
+    ? t("pace.scoreLine", { s: score, t: total })
+    : t("recap.completeScore", { s: score, t: total });
+  renderPaceResult(rewardInfo.pace, total);
 
   if (newlyUnlocked.length > 0) {
     const badgeNames = newlyUnlocked.map((b) => `${b.emoji} ${badgeLabel(b.id)}`).join(", ");
@@ -1893,7 +1987,7 @@ function showComplete(score, total, newlyUnlocked, rewardInfo = {}) {
   renderLessonSummary();
   wireSaveRecapButton(score, total);
 
-  if (session.profile.features.mascots) launchConfetti();
+  if (session.profile.features.mascots && !paceFailed) launchConfetti();
 
   el("lesson-chat-about-it-btn").innerHTML = session.profile.features.mascots
     ? `${iconSvg("message-circle")} ${t("lesson.chatAboutMascots")}`
@@ -1914,10 +2008,37 @@ function showComplete(score, total, newlyUnlocked, rewardInfo = {}) {
   };
 }
 
+// One line under the score saying what the attempt means: passed and when the
+// review comes, mastered, or how many are needed to pass next time.
+function renderPaceResult(pace, total) {
+  let line = el("lesson-complete-pace");
+  if (!line) {
+    line = document.createElement("p");
+    line.id = "lesson-complete-pace";
+    line.className = "pace-result";
+    el("lesson-complete-score").after(line);
+  }
+  if (!pace) {
+    line.hidden = true;
+    return;
+  }
+  const need = passMark(total);
+  const key = {
+    "passed-new": "pace.resultPassed",
+    "failed-new": "pace.resultFailed",
+    "review-passed": pace.mastered ? "pace.resultMastered" : "pace.resultReviewPassed",
+    "review-failed": "pace.resultReviewFailed",
+    replay: "pace.resultReplay",
+  }[pace.outcome];
+  line.textContent = t(key, { need, total });
+  line.classList.toggle("pace-result--fail", !pace.passed && pace.outcome !== "replay");
+  line.hidden = false;
+}
+
 // Reward callout on the complete screen: the screen time just earned, the
 // running totals, and — the big one — the module bonus the moment the last
 // lesson of the tier is first completed.
-function renderCompleteRewards({ rewards, isFirstCompletion, bonusJustEarned }) {
+function renderCompleteRewards({ rewards, isFirstCompletion, bonusJustEarned, pace }) {
   const box = el("lesson-complete-rewards");
   if (!rewards) {
     box.hidden = true;
@@ -1929,9 +2050,11 @@ function renderCompleteRewards({ rewards, isFirstCompletion, bonusJustEarned }) 
   const timeLine = document.createElement("p");
   timeLine.className = "rewards-row";
   timeLine.innerHTML = iconSvg("timer");
-  timeLine.append(isFirstCompletion
-    ? t("rewards.completeTime1", { x: perLessonPhrase(rewards), y: earnedPhrase(rewards) })
-    : t("rewards.completeTime2", { y: earnedPhrase(rewards) }));
+  timeLine.append(pace && pace.outcome === "failed-new"
+    ? t("pace.rewardOnPass", { x: perLessonPhrase(rewards) })
+    : isFirstCompletion
+      ? t("rewards.completeTime1", { x: perLessonPhrase(rewards), y: earnedPhrase(rewards) })
+      : t("rewards.completeTime2", { y: earnedPhrase(rewards) }));
   box.appendChild(timeLine);
 
   if (bonusJustEarned) {
