@@ -6,6 +6,7 @@ import { GCP_UNITS } from "../js/school-gcp.js";
 import { G1_UNITS } from "../js/school-g1.js";
 import { G2_UNITS } from "../js/school-g2.js";
 import { G4_UNITS } from "../js/school-g4.js";
+import { G6_UNITS } from "../js/school-g6.js";
 import {
   currentWeek, ensureSchoolGrade, schoolCategories, getSchoolLesson, UNITS_PER_YEAR, gradeHasContent, gradesWithContent,
 } from "../js/school.js";
@@ -13,7 +14,7 @@ import {
 let pass = 0, fail = 0;
 const ok = (cond, msg) => { if (cond) pass++; else { fail++; console.log("FAIL:", msg); } };
 
-const GRADES = { gcp: GCP_UNITS, g1: G1_UNITS, g2: G2_UNITS, g3: G3_UNITS, g4: G4_UNITS, g5: G5_UNITS };
+const GRADES = { gcp: GCP_UNITS, g1: G1_UNITS, g2: G2_UNITS, g3: G3_UNITS, g4: G4_UNITS, g5: G5_UNITS, g6: G6_UNITS };
 for (const [tier, units] of Object.entries(GRADES)) {
   ok(gradesWithContent().includes(tier.slice(1)), `${tier} registered`);
   if (gradeHasContent(tier.slice(1))) ok(units.length === UNITS_PER_YEAR, `${tier} offered only with all ${UNITS_PER_YEAR} units`);
