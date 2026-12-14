@@ -2,16 +2,18 @@
 // counts from the start date. Run: node --no-warnings scripts/test-school.mjs
 import { G3_UNITS } from "../js/school-g3.js";
 import { G5_UNITS } from "../js/school-g5.js";
+import { GCP_UNITS } from "../js/school-gcp.js";
 import {
-  currentWeek, ensureSchoolGrade, schoolCategories, getSchoolLesson, UNITS_PER_YEAR, gradeHasContent,
+  currentWeek, ensureSchoolGrade, schoolCategories, getSchoolLesson, UNITS_PER_YEAR, gradeHasContent, gradesWithContent,
 } from "../js/school.js";
 
 let pass = 0, fail = 0;
 const ok = (cond, msg) => { if (cond) pass++; else { fail++; console.log("FAIL:", msg); } };
 
-const GRADES = { g3: G3_UNITS, g5: G5_UNITS };
+const GRADES = { gcp: GCP_UNITS, g3: G3_UNITS, g5: G5_UNITS };
 for (const [tier, units] of Object.entries(GRADES)) {
-  ok(gradeHasContent(tier.slice(1)), `${tier} registered`);
+  ok(gradesWithContent().includes(tier.slice(1)), `${tier} registered`);
+  if (gradeHasContent(tier.slice(1))) ok(units.length === UNITS_PER_YEAR, `${tier} offered only with all ${UNITS_PER_YEAR} units`);
   const nums = units.map((u) => u.n);
   ok(nums.every((n, i) => n === i + 1), `${tier} units numbered 1..N without gaps`);
   ok(units.length <= UNITS_PER_YEAR, `${tier} at most ${UNITS_PER_YEAR} units`);
