@@ -50,7 +50,7 @@ export function bonusTierForGrade(tier) {
 // A grade is offered to parents only once its whole year (36 units) is
 // written: a family must never start a year that stops half-way. Add a grade
 // here when scripts/test-school.mjs shows it complete.
-const READY_GRADES = new Set(["cp", "1", "2", "3", "4"]);
+const READY_GRADES = new Set(["cp", "1", "2", "3", "4", "5"]);
 
 export function gradeHasContent(grade) {
   return READY_GRADES.has(String(grade)) && Object.prototype.hasOwnProperty.call(GRADE_LOADERS, String(grade));
