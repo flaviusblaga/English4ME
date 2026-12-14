@@ -18,7 +18,8 @@ study English at school).
 | CP, I, II | Comunicare în limba modernă 1, OMEN 3418/2013 | https://rocnee.eu/images/rocnee/fisiere/planuri-cadru/primar/OMEM%203418_CL_moderna1.pdf |
 | III, IV | Limba modernă, OMEN 5003/2014 (anexa 2) | https://rocnee.eu/images/rocnee/fisiere/planuri-cadru/primar/OMEN%205003_CL_moderna.pdf |
 | V–VIII | Limba modernă 1, OMEN 3393/2017 (English examples pp. 17–23) | https://rocnee.eu/images/rocnee/fisiere/planuri-cadru/gimnazial/21102024/OMEN%203393_LIMBI%20MODERNE.pdf |
-| IX–XII | Limba modernă engleză 1–3 (OMEdC 3458/2004, 4598/2004, 3410/2006) | listed on rocnee.eu, liceu page; not yet read |
+| IX | Limba modernă 1, new programme 2025 (draft for public consultation, based on plan-cadru OMEC 4350/2025); English annex with example themes | https://edu.ro/sites/default/files/_fi%C8%99iere/Minister/2025/programe_scolare_cons_pub/Lb_moderna_1_TC_CS_IX_EN_FR_SP_IT.pdf |
+| X–XII | New programmes not yet published; levels from the 2025 overview: L1 goes from A2 in IX to B2 in XII | https://edu.ro/sites/default/files/_fi%C8%99iere/Minister/2025/programe_scolare_cons_pub/Limbi_moderne_1_2_Prezentare_programe_IX_XII.pdf |
 
 Hours: III–IV 2 h/week; V–VIII 2 h/week (target A2, starting B1 by the end of VIII).
 
@@ -60,3 +61,10 @@ Hours: III–IV 2 h/week; V–VIII 2 h/week (target A2, starting B1 by the end o
 ## Clasa a VIII-a
 - Themes: Life and television, Destinations around the world, Lost civilisations, Generations, Ideas and inventors, My community, Tales and books, Global issues.
 - Grammar: past perfect simple and continuous; future in the past; sequence of tenses; reported speech; passive voice; modals for possibility, obligation, necessity, advice; second and third conditionals.
+
+## Clasa a IX-a
+- Source: 2025 draft programme (above). The programme lists contexts and language functions, not a grammar syllabus; the English annex (Anexa 1) gives example themes, each with a grammar activity.
+- Contexts: daily life (routines, school, projects, free time, lifestyle, plans, arrangements, preferences, relationships, communities, countries); national, European and international celebrations and traditions; personalities; favourite books, films and characters; favourite apps and devices; cities and landmarks; volunteering; events; debates; the environment; technology and artificial intelligence.
+- Functions: ask for and give information and directions; ask for clarification; rephrase; invite; give instructions, opinions, recommendations and suggestions; explain; describe people, places, customs and activities; narrate and report events; express preferences, wishes and conditions; compare; argue; mediate the meaning of a text.
+- Annex themes and grammar: Teens' culture (used to vs would, past perfect); Social media (past perfect continuous, past continuous); AI in everyday life (future simple, future perfect); Books and movies (sequence of tenses, reported speech); Community life (passive voice, mixed tenses); Hidden tourist gems (modals of certainty, criticism, obligation, deduction); Greening life (second and third conditionals); Exploring passions (phrasal and prepositional verbs); Personal growth (word formation: prefixes, suffixes, compounds); Social and world issues (reported speech).
+- Level: A2 rising (the programme takes L1 from A2 in IX to B2 in XII).

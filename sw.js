@@ -222,7 +222,8 @@
 // v109: Grade 6 (clasa a VI-a) complete, 36 units, offered to parents.
 // v110: Grade 7 (clasa a VII-a) complete, 36 units, offered to parents.
 // v111: Grade 8 (clasa a VIII-a) complete, 36 units, offered to parents.
-const CACHE_VERSION = "english4me-v111";
+// v112: Grade 9 (clasa a IX-a) complete, 36 units, offered to parents.
+const CACHE_VERSION = "english4me-v112";
 
 // Critical, visible assets pre-cached on install (before `activate` deletes the
 // previous cache). Without this, a CACHE_VERSION bump left a window with no
