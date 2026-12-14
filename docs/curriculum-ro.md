@@ -72,3 +72,12 @@ Hours: III–IV 2 h/week; V–VIII 2 h/week (target A2, starting B1 by the end o
 ## Clasele X–XII (app's own map)
 - No new programme is published yet for X–XII (December 2026). The 2025 overview fixes only the levels: Limba modernă 1 goes from A2 in IX to B2 in XII. Decision (parent, 15.12.2026): build X–XII from those levels and the themes and contexts of the 2025 grade 9 programme, instead of the 2004–2006 programmes that are being replaced. Revisit when the new programmes appear.
 - X (B1): school and friendship, relative clauses, be/get used to, health and food (gerund vs infinitive, quantifiers), stress (too/enough, so/such), sport (comparatives, although/despite), jobs and money (present perfect continuous, have something done), wishes and regrets, cities (articles), science and space (zero conditional, unless, future continuous), legends and news (it is said that, passive), arts (-ed/-ing adjectives), nature and weather (ability, likely/bound to), cultures and manners (purpose, supposed/allowed to), identity (reflexive pronouns), careers and applications, crime, making a difference.
+
+### Clasa a XI-a (B1+, v114)
+
+Units 1–5: first impressions (past continuous, past perfect), preferences (would rather, prefer … to), body language, mixed conditionals, missed chances (could have, would have, might have).
+Units 7–11: staying safe online, video games (gerund after prepositions), advertising (make/let + infinitive), consumer society (it's time + past, would rather + past), fashion (adjective order, made of).
+Units 13–17: health and medicine, feelings (phrasal verbs), participle clauses (having finished, not knowing, built in …), great discoveries (passive reporting with perfect infinitive), the future of work (future perfect continuous).
+Units 19–23: climate change (provided that, suppose + past), city life (the more …, the better …), gap year (be about to, be due to, on the point of), reporting verbs (admit, deny, refuse, suggest, warn, insist), relationships (phrasal verbs).
+Units 25–29: compound adjectives, risk and advice (had better, ought to, worth + -ing), inventions (relative clauses with prepositions, whom), agreeing (so do I, neither do I), fame (cleft sentences).
+Units 31–35: global issues (however, therefore, whereas, moreover), writing an essay, rights and rules (make/let, be allowed to), time clauses, looking ahead.
