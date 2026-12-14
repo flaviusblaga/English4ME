@@ -15,6 +15,7 @@ export const UNITS_PER_YEAR = 36;
 // soon as its first units exist; units not written yet are simply not listed.
 const GRADE_LOADERS = {
   "3": () => import("./school-g3.js").then((m) => m.G3_UNITS),
+  "5": () => import("./school-g5.js").then((m) => m.G5_UNITS),
 };
 
 // English labels with the Romanian school name alongside, so a parent

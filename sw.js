@@ -208,7 +208,10 @@
 //      the same picture twice. Needs the Worker's /me/school and /admin/school.
 // v101: Grade 3 units 7-12 (clothes, colours, weather clothes, the shop,
 //      prices, review 2).
-const CACHE_VERSION = "english4me-v101";
+// v102: Grade 5 school year, units 1-6 (to be, possessives and dates, have
+//      got and describing people, present simple, 3rd person and frequency,
+//      review 1). Parents can now choose Grade 5.
+const CACHE_VERSION = "english4me-v102";
 
 // Critical, visible assets pre-cached on install (before `activate` deletes the
 // previous cache). Without this, a CACHE_VERSION bump left a window with no

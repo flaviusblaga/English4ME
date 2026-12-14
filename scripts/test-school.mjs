@@ -1,6 +1,7 @@
 // School-year checks: every written unit is well-formed and the week calendar
 // counts from the start date. Run: node --no-warnings scripts/test-school.mjs
 import { G3_UNITS } from "../js/school-g3.js";
+import { G5_UNITS } from "../js/school-g5.js";
 import {
   currentWeek, ensureSchoolGrade, schoolCategories, getSchoolLesson, UNITS_PER_YEAR, gradeHasContent,
 } from "../js/school.js";
@@ -8,7 +9,7 @@ import {
 let pass = 0, fail = 0;
 const ok = (cond, msg) => { if (cond) pass++; else { fail++; console.log("FAIL:", msg); } };
 
-const GRADES = { g3: G3_UNITS };
+const GRADES = { g3: G3_UNITS, g5: G5_UNITS };
 for (const [tier, units] of Object.entries(GRADES)) {
   ok(gradeHasContent(tier.slice(1)), `${tier} registered`);
   const nums = units.map((u) => u.n);
