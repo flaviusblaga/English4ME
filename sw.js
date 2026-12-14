@@ -206,7 +206,9 @@
 //      date (any year, no fixed calendar), and the level modules are hidden
 //      for them. First content: Grade 3, units 1-6. Wrong options never show
 //      the same picture twice. Needs the Worker's /me/school and /admin/school.
-const CACHE_VERSION = "english4me-v100";
+// v101: Grade 3 units 7-12 (clothes, colours, weather clothes, the shop,
+//      prices, review 2).
+const CACHE_VERSION = "english4me-v101";
 
 // Critical, visible assets pre-cached on install (before `activate` deletes the
 // previous cache). Without this, a CACHE_VERSION bump left a window with no
