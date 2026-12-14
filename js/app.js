@@ -15,7 +15,8 @@ import {
   avatarOptionsFor,
   isSuperAdmin,
 } from "./profile.js";
-import { fetchMyFamily, adminListFamilies, adminSaveFamily, adminDeleteFamily } from "./worker-client.js";
+import { fetchMyFamily, adminListFamilies, adminSaveFamily, adminDeleteFamily, fetchMemberSchool } from "./worker-client.js";
+import { gradeHasContent, tierForGrade, GRADE_LABELS } from "./school.js";
 import { getRememberedProfileId, rememberProfileId } from "./profile-picker.js";
 import { loadFamilyRewards } from "./rewards.js";
 import { initParentView, setParentChildren, setAllFamiliesChildren } from "./parent-view.js";
@@ -28,6 +29,7 @@ import { t, moduleName, profileTagLabel, hydrateStrings } from "./i18n.js";
 
 let currentUser = null; // { email, name } — set after sign-in, used once a profile is picked
 let currentSession = null; // { accessToken, userEmail, displayName, fileId, state, profile } — reused across lesson<->chat navigation
+let memberSchool = null; // { grade, startDate } a parent set for the current kid, or null
 let currentMember = null; // which family member is active — lets "Levels" return to this kid's level picker
 let currentFamilyMembers = []; // members shown in the picker (static OR admin-added via KV)
 // The super-admin lands on a sectioned hub (Adult / Teens / Kids / Admin) so
@@ -783,7 +785,7 @@ async function confirmDeleteFamily(fam) {
 // placement test the first time (which only RECOMMENDS a level), then always
 // lands on the level picker where EVERY level is open — the recommendation is
 // just highlighted, never a lock.
-function handleMemberPicked(member) {
+async function handleMemberPicked(member) {
   // `member` is the object the card closed over (works for static AND
   // admin-added KV members, which getMember could not resolve).
   currentMember = member;
@@ -792,6 +794,20 @@ function handleMemberPicked(member) {
   // Adults and teens map to one fixed profile — straight in, no level picker.
   if (member.kind === "adult" || member.kind === "teen") {
     loadSession(getProfile(member.profileId), member.name);
+    return;
+  }
+
+  // A kid whose parent set a school grade follows that school year instead of
+  // the level modules (no placement test needed).
+  memberSchool = null;
+  try {
+    const { school } = await fetchMemberSchool(member.id);
+    if (school && gradeHasContent(school.grade)) memberSchool = school;
+  } catch {
+    /* best-effort: without it the kid simply gets the level modules */
+  }
+  if (memberSchool) {
+    showLevelPicker(member, null);
     return;
   }
 
@@ -841,6 +857,42 @@ function showLevelPicker(member, recommendedProfileId) {
   const list = el("level-picker-list");
   list.innerHTML = "";
   list.className = "module-list"; // switch the container off the old card grid
+
+  // School year set by a parent: one module only, the child's own grade.
+  if (memberSchool) {
+    const base = getProfile("kids-school");
+    const profile = { ...base, contentTier: tierForGrade(memberSchool.grade), school: memberSchool };
+    const card = document.createElement("button");
+    card.type = "button";
+    card.className = "mod-card mod-card--playroom mod-card--school";
+    const art = document.createElement("span");
+    art.className = "mod-art";
+    const img = document.createElement("img");
+    img.src = "assets/socatei/bobo-sticker.png";
+    img.alt = "";
+    img.onerror = function () { this.replaceWith(document.createTextNode("🏫")); };
+    art.appendChild(img);
+    const txt = document.createElement("span");
+    txt.className = "mod-txt";
+    const h = document.createElement("strong");
+    h.textContent = t("school.moduleTitle");
+    const p = document.createElement("span");
+    p.className = "mod-sub";
+    p.textContent = t("school.moduleSub", { grade: GRADE_LABELS[memberSchool.grade] || memberSchool.grade });
+    txt.append(h, p);
+    const chev = document.createElement("span");
+    chev.className = "mod-chev";
+    chev.innerHTML = PICKER_CHEVRON;
+    card.append(art, txt, chev);
+    card.addEventListener("click", () => loadSession(profile, member.name));
+    list.appendChild(card);
+    const retake = el("level-picker-retake-btn");
+    if (retake) retake.hidden = true;
+    showScreen("level-picker");
+    return;
+  }
+  const retakeBtn = el("level-picker-retake-btn");
+  if (retakeBtn) retakeBtn.hidden = false;
 
   for (const levelId of KID_LEVELS) {
     const profile = getProfile(levelId);

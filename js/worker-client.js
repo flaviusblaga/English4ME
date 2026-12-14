@@ -210,6 +210,34 @@ export async function adminResetLessons({ childEmail, profileId, all, lessonIds 
   return response.json();
 }
 
+// School grade + start date. The child's app asks for a member of its own
+// family (`memberId`); a parent reads or sets it for a child by email.
+export async function fetchMemberSchool(memberId) {
+  const q = memberId ? `?memberId=${encodeURIComponent(memberId)}` : "";
+  const response = await fetch(`${CONFIG.WORKER_URL}/me/school${q}`, { headers: authHeaders() });
+  if (!response.ok) throw await failFrom(response);
+  return response.json();
+}
+
+export async function adminGetSchool(childEmail) {
+  const response = await fetch(`${CONFIG.WORKER_URL}/admin/school?childEmail=${encodeURIComponent(childEmail)}`, {
+    headers: authHeaders(),
+  });
+  if (!response.ok) throw await failFrom(response);
+  return response.json();
+}
+
+// `grade` null clears it (the child goes back to the level modules).
+export async function adminSetSchool({ childEmail, grade, startDate }) {
+  const response = await fetch(`${CONFIG.WORKER_URL}/admin/school`, {
+    method: "POST",
+    headers: authHeaders({ "content-type": "application/json" }),
+    body: JSON.stringify({ childEmail, grade, startDate }),
+  });
+  if (!response.ok) throw await failFrom(response);
+  return response.json();
+}
+
 // `userEmail` here is the CHILD being asked about, not the caller. The Worker
 // checks that the signed-in adult is in the same family before answering.
 export async function fetchChildProgress({ userEmail, profileId }) {

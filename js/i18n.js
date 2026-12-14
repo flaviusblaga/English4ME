@@ -233,6 +233,14 @@ const STRINGS = {
     completeToward: " {a}/{b} lessons toward the {x} bonus",
   },
 
+  school: {
+    weekNote: "Week {n} of 36.",
+    opensWeek: "Opens in week {n}",
+    blocked: "This unit opens in week {n}. Finish this week's units, or practise again for now.",
+    moduleTitle: "My school year",
+    moduleSub: "{grade}: one new unit every week.",
+  },
+
   pace: {
     newLeft: "New lessons left today: {n} of {max}.",
     newNone: "That's all the new lessons for today. Reviews and replays are still open.",
@@ -360,6 +368,8 @@ export function t(path, vars) {
 
 // Module display name for a tier/level id (beginner…teen). Falls back to the id.
 export function moduleName(tier) {
+  // School-year grades (g3, g5 …) all read as "My school year".
+  if (/^g(\d+|cp)$/.test(tier)) return STRINGS.school.moduleTitle;
   return STRINGS.modules[tier] || tier;
 }
 

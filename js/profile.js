@@ -53,6 +53,18 @@ export const PROFILES = [
     features: { scenarios: false, documents: false, gamification: true, parentVisible: true, lessons: true, mascots: false, lessonsTeen: true, reading: true },
   },
   {
+    // School year: the child follows their school grade, one unit a week (see
+    // js/school.js). contentTier is set per child at runtime (g3, g5 …) from
+    // the grade a parent chose; "school" here is only a placeholder.
+    id: "kids-school",
+    displayName: "english4Me — My school year",
+    level: "beginner",
+    contentTier: "school",
+    emoji: "🏫",
+    description: "The child's own school year of English, one unit a week.",
+    features: { scenarios: false, documents: false, gamification: true, parentVisible: true, lessons: true, mascots: true, reading: false },
+  },
+  {
     id: "kids-expert",
     displayName: "english4Me — Expert",
     level: "expert",

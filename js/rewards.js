@@ -14,6 +14,7 @@ import { READING_PASSAGES, TEEN_READING } from "./reading-client.js";
 import { totalLessons } from "./lesson-structure.js";
 import { DEFAULT_REWARDS, rewardsFor } from "./families.data.js";
 import { fetchFamilyRewards } from "./worker-client.js";
+import { isSchoolTier, schoolStateKey, bonusTierForGrade } from "./school.js";
 
 // Expert's module includes the reading passages — "finishing the module"
 // means finishing everything the tier offers, and reading is half of Expert.
@@ -67,7 +68,9 @@ function countCompleted(state, bucketKey) {
 
 // Returns null for profiles without a lesson tier (the adult profile).
 export function computeRewards(state, contentTier) {
-  const spec = TIER_SPECS[contentTier];
+  const spec = isSchoolTier(contentTier)
+    ? { buckets: [schoolStateKey(contentTier)], total: () => totalLessons(contentTier) }
+    : TIER_SPECS[contentTier];
   if (!spec) return null;
 
   const scheme = activeRewards;
@@ -86,7 +89,10 @@ export function computeRewards(state, contentTier) {
     earnedAmount: lessonsCompleted * scheme.perLesson.amount,
 
     // The module bonus for THIS tier.
-    bonusAmount: scheme.moduleBonus[BONUS_TIER_ALIAS[contentTier] || contentTier] || 0,
+    bonusAmount:
+      scheme.moduleBonus[
+        isSchoolTier(contentTier) ? bonusTierForGrade(contentTier) : BONUS_TIER_ALIAS[contentTier] || contentTier
+      ] || 0,
     bonusUnit: scheme.moduleBonus.unit,
   };
 }

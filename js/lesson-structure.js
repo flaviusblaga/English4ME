@@ -32,6 +32,7 @@ import {
   buildSentenceQuestion,
 } from "./lessons-client.js";
 import { ADVANCED_LESSONS, EXPERT_LESSONS, buildGrammarQuestion } from "./grammar-client.js";
+import { isSchoolTier, schoolCategories, getSchoolLesson, schoolLessonTotal } from "./school.js";
 
 export const EXERCISES_PER_LESSON = 50;
 
@@ -341,6 +342,8 @@ export function ensureGrammarExtras() {
 // ---------------------------------------------------------------------------
 
 export function getCategories(tier) {
+  // School-year grades (g3, g5 …) build their menu from js/school.js.
+  if (isSchoolTier(tier)) return schoolCategories(tier);
   return TIER_CATEGORIES[tier] || [];
 }
 
@@ -358,6 +361,7 @@ function themeItems(tier, themeId) {
 // Returns a lesson in the SAME shape the tier's renderers already expect
 // (words / sentences / questions), so nothing downstream needed changing.
 export function getStructuredLesson(tier, lessonId) {
+  if (isSchoolTier(tier)) return getSchoolLesson(tier, lessonId);
   const lesson = getStructuredLessons(tier).find((l) => l.id === lessonId);
   if (!lesson) throw new Error(`Unknown ${tier} lesson: ${lessonId}`);
   const items = lesson.themes.flatMap((t) => themeItems(tier, t));
@@ -449,11 +453,12 @@ export function migrateCompletions(tier, oldCompleted) {
 // True when a bucket still holds pre-restructure keys (theme ids rather than
 // lesson ids), which is what triggers the one-time migration.
 export function needsMigration(tier, completed) {
-  if (!completed) return false;
+  if (!completed || isSchoolTier(tier)) return false;
   const lessonIds = new Set(getStructuredLessons(tier).map((l) => l.id));
   return Object.keys(completed).some((key) => !lessonIds.has(key));
 }
 
 export function totalLessons(tier) {
+  if (isSchoolTier(tier)) return schoolLessonTotal();
   return getStructuredLessons(tier).length;
 }

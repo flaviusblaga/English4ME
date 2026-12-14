@@ -589,6 +589,32 @@
         <p id="reward-settings-status" class="hint" hidden></p>
       </details>
 
+      <!-- School year: the parent sets the child's school grade and the day the
+           year starts in the app. Units then open one a week from that day. -->
+      <details id="school-settings" class="reward-settings" hidden>
+        <summary><span class="icon-slot" data-icon="calendar"></span> School year — grade and start date</summary>
+        <p class="hint">
+          Choose the child's school grade. They then follow that year of English in the app,
+          one new unit a week from the start date, and the level modules are hidden for them.
+          It also works for a child who doesn't study English at school.
+        </p>
+        <div class="reward-settings-row">
+          <label for="school-child-select">Child:</label>
+          <select id="school-child-select"></select>
+        </div>
+        <div class="reward-settings-row">
+          <label for="school-grade-select">Grade:</label>
+          <select id="school-grade-select"></select>
+        </div>
+        <div class="reward-settings-row">
+          <label for="school-start-input">Start date:</label>
+          <input id="school-start-input" type="date">
+        </div>
+        <button id="school-save-btn" type="button" class="btn btn-primary">Save</button>
+        <button id="school-clear-btn" type="button" class="btn btn-small">Turn off the school year</button>
+        <p id="school-status" class="hint" hidden></p>
+      </details>
+
       <!-- Admin: reset a child's lesson progress. Whole module, a category, or a
            single lesson. Applies on the child's device next time they open it. -->
       <details id="reset-lessons" class="reward-settings">

@@ -1,4 +1,5 @@
-import { fetchChildProgress, fetchFamilyRewards, saveFamilyRewards, adminResetLessons } from "./worker-client.js";
+import { fetchChildProgress, fetchFamilyRewards, saveFamilyRewards, adminResetLessons, adminGetSchool, adminSetSchool } from "./worker-client.js";
+import { GRADE_LABELS, gradeHasContent } from "./school.js";
 import { BADGES, badgeLabel } from "./gamification.js";
 import { setActiveRewards } from "./rewards.js";
 import { iconSvg } from "./icons.js";
@@ -16,6 +17,8 @@ export function initParentView() {
   el("parent-view-load-btn").addEventListener("click", handleLoad);
   el("reward-settings-save").addEventListener("click", handleSaveRewards);
   fillRewardForm();
+
+  initSchoolSettings();
 
   const resetModule = el("reset-module-select");
   if (resetModule) resetModule.addEventListener("change", renderResetPicker);
@@ -49,7 +52,8 @@ export function setParentChildren(children) {
   const last = localStorage.getItem(LAST_CHILD_EMAIL_KEY);
   if (last && children.some((c) => c.email === last)) select.value = last;
 
-  // The reset panel uses its own copy of the same child list.
+  // The reset and school panels use their own copies of the same child list.
+  copyChildOptions(select, el("school-child-select"));
   const resetSelect = el("reset-child-select");
   if (resetSelect) {
     resetSelect.innerHTML = "";
@@ -109,6 +113,90 @@ export function setAllFamiliesChildren(families) {
 
   build(el("parent-view-child-select"));
   build(el("reset-child-select"));
+  build(el("school-child-select"));
+  loadSchoolForChild();
+}
+
+function copyChildOptions(from, to) {
+  if (!from || !to) return;
+  to.innerHTML = from.innerHTML;
+  to.value = from.value;
+  loadSchoolForChild();
+}
+
+// ---- School year: grade + start date per child ----
+function todayIso() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+
+function initSchoolSettings() {
+  const gradeSel = el("school-grade-select");
+  if (!gradeSel) return;
+  gradeSel.innerHTML = "";
+  // Only grades the app already has content for can be chosen.
+  for (const [grade, label] of Object.entries(GRADE_LABELS)) {
+    if (!gradeHasContent(grade)) continue;
+    const opt = document.createElement("option");
+    opt.value = grade;
+    opt.textContent = label;
+    gradeSel.appendChild(opt);
+  }
+  el("school-start-input").value = todayIso();
+  el("school-child-select").addEventListener("change", loadSchoolForChild);
+  el("school-save-btn").addEventListener("click", () => saveSchool(false));
+  el("school-clear-btn").addEventListener("click", () => saveSchool(true));
+}
+
+function schoolStatus(text) {
+  const status = el("school-status");
+  status.textContent = text;
+  status.hidden = !text;
+}
+
+async function loadSchoolForChild() {
+  const childSel = el("school-child-select");
+  if (!childSel || !childSel.value) return;
+  schoolStatus("");
+  const panel = el("school-settings");
+  try {
+    const { school } = await adminGetSchool(childSel.value);
+    panel.hidden = false;
+    if (school) {
+      if ([...el("school-grade-select").options].some((o) => o.value === school.grade)) {
+        el("school-grade-select").value = school.grade;
+      }
+      el("school-start-input").value = school.startDate;
+      schoolStatus(`Set: ${GRADE_LABELS[school.grade] || school.grade}, from ${school.startDate}.`);
+    } else {
+      el("school-start-input").value = todayIso();
+      schoolStatus("Not set: this child uses the level modules.");
+    }
+  } catch (err) {
+    // A server without the school-year routes answers 404: keep the panel
+    // hidden until the Worker is updated, instead of showing a broken form.
+    if (err.status === 404) panel.hidden = true;
+  }
+}
+
+async function saveSchool(clear) {
+  const childSel = el("school-child-select");
+  const childEmail = childSel ? childSel.value : "";
+  if (!childEmail) return schoolStatus("Select a child.");
+  const grade = clear ? null : el("school-grade-select").value;
+  const startDate = el("school-start-input").value;
+  if (!clear && (!grade || !startDate)) return schoolStatus("Choose a grade and a start date.");
+  schoolStatus("Saving…");
+  try {
+    await adminSetSchool({ childEmail, grade, startDate });
+    schoolStatus(
+      clear
+        ? "School year turned off. The child sees the level modules again."
+        : `Saved. ${GRADE_LABELS[grade]} starts on ${startDate}; it applies next time the child opens the app.`
+    );
+  } catch (err) {
+    schoolStatus(err.code === "forbidden" ? "Only a parent in the family can change this." : `Couldn't save: ${err.message}`);
+  }
 }
 
 // ---- Admin: reset a child's lessons ----

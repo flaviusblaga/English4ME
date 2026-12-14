@@ -201,7 +201,12 @@
 // v99: pacing. At most 2 new lessons a day, a lesson counts as done only at
 //      80% (40/50), and passed lessons come back for review after 3, 7 and
 //      30 days (then "mastered"). Old completions are kept and get a review.
-const CACHE_VERSION = "english4me-v99";
+// v100: school year. A parent sets a child's school grade and start date; the
+//      child then follows that year, one unit a week counted from the start
+//      date (any year, no fixed calendar), and the level modules are hidden
+//      for them. First content: Grade 3, units 1-6. Wrong options never show
+//      the same picture twice. Needs the Worker's /me/school and /admin/school.
+const CACHE_VERSION = "english4me-v100";
 
 // Critical, visible assets pre-cached on install (before `activate` deletes the
 // previous cache). Without this, a CACHE_VERSION bump left a window with no

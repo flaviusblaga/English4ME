@@ -1403,7 +1403,17 @@ function shuffle(arr) {
 }
 
 function buildOptions(allWords, correctWord, field) {
-  const distractors = shuffle(allWords.filter((w) => w.en !== correctWord.en)).slice(0, 3);
+  // Never two options that look the same (e.g. 👦 for both "boy" and "son"):
+  // a distractor must differ from the answer, and from every other distractor,
+  // in the field the learner actually sees.
+  const seen = new Set([correctWord[field]]);
+  const distractors = [];
+  for (const w of shuffle(allWords)) {
+    if (distractors.length === 3) break;
+    if (w.en === correctWord.en || seen.has(w[field])) continue;
+    seen.add(w[field]);
+    distractors.push(w);
+  }
   return shuffle(
     [correctWord, ...distractors].map((w) => ({ value: w[field], isCorrect: w.en === correctWord.en }))
   );

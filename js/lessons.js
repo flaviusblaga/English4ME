@@ -42,6 +42,7 @@ import {
   isReviewDue, dueReviews, passMark, NEW_PER_DAY,
 } from "./pacing.js";
 import { t, profileTagLabel } from "./i18n.js";
+import { isSchoolTier, schoolStateKey, schoolWordPool, ensureSchoolGrade, currentWeek } from "./school.js";
 import {
   LESSONS,
   getLesson,
@@ -163,6 +164,45 @@ const TIER_CONFIG = {
   },
 };
 
+// School-year grades (g3, g5 …): one config per grade, built on first use.
+// A unit's "words" lesson runs on the Playroom engine, its "use" lesson on the
+// Adventure engine, so both kinds of question live in one module.
+const schoolConfigs = {};
+function schoolTierConfig(tierName) {
+  if (!schoolConfigs[tierName]) {
+    schoolConfigs[tierName] = {
+      getLessonFn: (id) => getStructuredLesson(tierName, id),
+      buildQueue: (lesson) =>
+        lesson.words ? buildFiftyWordQueue(lesson, schoolWordPool(tierName, lesson.unit)) : buildFiftySentenceQueue(lesson),
+      stemLines: { ...QUESTION_STEM_LINES, ...SENTENCE_QUESTION_STEM_LINES },
+      stateKey: schoolStateKey(tierName),
+      masteryField: "itemsEverCorrect",
+      maxScore: () => EXERCISES_PER_LESSON,
+      // Daily practice: only words from units the calendar has opened.
+      get pool() {
+        const school = session && session.profile.school;
+        return schoolWordPool(tierName, school ? currentWeek(school.startDate) : Infinity);
+      },
+      exerciseTypes: BEGINNER_EXERCISE_TYPES,
+      itemLabel: (w) => w.en,
+      buildQuestion: (item, pool, type) => buildWordQuestion(item, pool, type),
+    };
+  }
+  return schoolConfigs[tierName];
+}
+
+function tierConfigFor(tierName) {
+  if (isSchoolTier(tierName)) return schoolTierConfig(tierName);
+  return TIER_CONFIG[tierName];
+}
+
+// School year: a unit opens in its own week, counted from the start date the
+// parent set. Units of later weeks stay visible but locked.
+function weekLocked(lesson) {
+  if (!lesson || !lesson.week || !session.profile.school) return false;
+  return lesson.week > currentWeek(session.profile.school.startDate);
+}
+
 let session = null; // { accessToken, userEmail, displayName, fileId, state, profile }
 let onJustChatCallback = null;
 let onChatAboutItCallback = null;
@@ -191,7 +231,7 @@ function el(id) {
 }
 
 function currentTierConfig() {
-  return TIER_CONFIG[session.profile.contentTier];
+  return tierConfigFor(session.profile.contentTier);
 }
 
 // Progress saved before the restructure is keyed by THEME id; the new lessons
@@ -204,7 +244,7 @@ function currentTierConfig() {
 // and throwing it away would make the history unauditable.
 function applyStructureMigration() {
   const tierName = session.profile.contentTier;
-  const config = TIER_CONFIG[tierName];
+  const config = tierConfigFor(tierName);
   if (!config) return; // adult profile — no lesson tier
 
   const bucket = session.state[config.stateKey];
@@ -322,7 +362,7 @@ export function flushLessonProgress() {
 // (completed + resume point) — points, streak, badges and word mastery stay.
 export async function applyPendingResets(session) {
   if (!session || !session.profile) return false;
-  const tier = TIER_CONFIG[session.profile.contentTier];
+  const tier = tierConfigFor(session.profile.contentTier);
   if (!tier) return false; // adult profile — no lesson tier
   const bucket = session.state[tier.stateKey];
   if (!bucket) return false;
@@ -522,6 +562,11 @@ export async function initLessons({ accessToken, userEmail, displayName, fileId,
   // menu render, resolving a lesson's items). Beginner/Intermediate skip this
   // and never download the ~91 KB of grammar content.
   if (GRAMMAR_TIERS.has(profile.contentTier)) await ensureGrammarExtras();
+  if (isSchoolTier(profile.contentTier)) {
+    await ensureSchoolGrade(profile.contentTier);
+    const key = schoolStateKey(profile.contentTier);
+    if (!state[key]) state[key] = { lastLessonId: null, completed: {} };
+  }
   applyStructureMigration();
   onJustChatCallback = onJustChat;
   onChatAboutItCallback = onChatAboutIt;
@@ -782,6 +827,7 @@ function findContinueLesson() {
   for (const category of cats) {
     for (const lesson of category.lessons) {
       if (!bucket.completed[lesson.id]) {
+        if (weekLocked(lesson)) return null; // this week's work is done
         if (!canStartLesson(bucket, lesson.id)) return null;
         return { lesson, category, pct: 0, resuming: false };
       }
@@ -977,7 +1023,8 @@ function showMenu() {
       row.type = "button";
       row.className = "lesson-row";
       const reviewDue = record && isReviewDue(record);
-      const locked = !record && !canStartLesson(bucket, lesson.id, { hasResume: !!resumableProgress(lesson.id) });
+      const notYet = !record && weekLocked(lesson);
+      const locked = notYet || (!record && !canStartLesson(bucket, lesson.id, { hasResume: !!resumableProgress(lesson.id) }));
       if (record) {
         row.classList.add("lesson-row--done");
         if (reviewDue) row.classList.add("lesson-row--review");
@@ -1006,7 +1053,7 @@ function showMenu() {
       } else if (locked) {
         status.className = "lesson-row-status lesson-row-lock";
         status.innerHTML = iconSvg("lock");
-        status.title = t("pace.lockedTitle");
+        status.title = notYet ? t("school.opensWeek", { n: lesson.week }) : t("pace.lockedTitle");
       } else if (record) {
         const starCount = starsForScore(record.bestScore, maxScore);
         status.className = "lesson-row-status lesson-row-stars";
@@ -1051,9 +1098,21 @@ function renderPaceNote(grid, bucket) {
   const reviews = cats.reduce((n, c) => n + dueReviews(bucket, c.lessons).length, 0);
   const left = newLessonsLeftToday(bucket);
   let text = left > 0 ? t("pace.newLeft", { n: left, max: NEW_PER_DAY }) : t("pace.newNone");
+  if (session.profile.school) {
+    text = t("school.weekNote", { n: currentWeek(session.profile.school.startDate) }) + " " + text;
+  }
   if (reviews > 0) text += " " + t(reviews === 1 ? "pace.reviewsOne" : "pace.reviewsMany", { n: reviews });
   note.textContent = text;
   note.hidden = false;
+}
+
+function showWeekBlocked(week) {
+  const note = el("lesson-pace-note");
+  if (!note) return;
+  note.textContent = t("school.blocked", { n: week });
+  note.classList.add("pace-note--alert");
+  note.hidden = false;
+  note.scrollIntoView({ block: "nearest", behavior: "smooth" });
 }
 
 function showPaceBlocked() {
@@ -1265,6 +1324,13 @@ function startLesson(lessonId) {
   const tier = currentTierConfig();
   const saved = resumableProgress(lessonId);
   const bucket = currentStateBucket();
+  const lessonMeta = getCategories(session.profile.contentTier)
+    .flatMap((c) => c.lessons)
+    .find((l) => l.id === lessonId);
+  if (weekLocked(lessonMeta)) {
+    showWeekBlocked(lessonMeta.week);
+    return;
+  }
   if (!canStartLesson(bucket, lessonId, { hasResume: !!saved })) {
     showPaceBlocked();
     return;
