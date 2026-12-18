@@ -4838,3 +4838,19 @@ body.mascot-theme .mascot-avatar.antic-flip,
 
 /* School year first, the earlier modules below as extra practice. */
 .module-extra-label { margin: 10px 0 -4px; font-weight: 600; }
+
+/* ---------- Contrast fixes (v117) ----------
+   The kid "ink" shades (--kid-purple-dark, --kid-coral) are near-black, so text
+   painted in them vanished on the dark theme: the EN = RO line under a lesson
+   answer, the mascot's name and a parent stat. On dark they take the normal
+   text colour. Two small labels also missed 4.5:1 on light. */
+:root[data-theme="dark"] .lesson-translation,
+:root[data-theme="dark"] body.mascot-theme .mascot-avatar-name,
+:root[data-theme="dark"] body.mascot-theme .mascot-name,
+:root[data-theme="dark"] .parent-stat-num--coral { color: var(--text); }
+:root:not([data-theme="dark"]) .gamification-streak,
+:root:not([data-theme="dark"]) .mod-reco { color: #A8461A; }
+.grp-label--kids { color: #BE185D; }
+/* A <button> does not inherit the text colour, so the reading story titles
+   stayed browser-black on the dark card. */
+.lesson-card { color: var(--text); }

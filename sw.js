@@ -229,7 +229,10 @@
 // v116: kids and teens enter through the school year: they say their grade, take a short
 // English test built from the school units, and start in that grade or a lower one (never higher).
 // The earlier modules stay below as extra practice.
-const CACHE_VERSION = "english4me-v116";
+// v117: contrast fixes found by a full light/dark scan: the EN = RO line under an answer,
+// the mascot's name, a parent stat and the reading story titles were near-black on the
+// dark theme; the streak chip and two labels were too faint on light.
+const CACHE_VERSION = "english4me-v117";
 
 // Critical, visible assets pre-cached on install (before `activate` deletes the
 // previous cache). Without this, a CACHE_VERSION bump left a window with no
