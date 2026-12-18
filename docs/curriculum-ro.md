@@ -81,3 +81,12 @@ Units 13–17: health and medicine, feelings (phrasal verbs), participle clauses
 Units 19–23: climate change (provided that, suppose + past), city life (the more …, the better …), gap year (be about to, be due to, on the point of), reporting verbs (admit, deny, refuse, suggest, warn, insist), relationships (phrasal verbs).
 Units 25–29: compound adjectives, risk and advice (had better, ought to, worth + -ing), inventions (relative clauses with prepositions, whom), agreeing (so do I, neither do I), fame (cleft sentences).
 Units 31–35: global issues (however, therefore, whereas, moreover), writing an essay, rights and rules (make/let, be allowed to), time clauses, looking ahead.
+
+### Clasa a XII-a (B2, v115)
+
+Units 1–5: the final year (present perfect simple and continuous), inversion (never have I, not only, no sooner … than, hardly … when), causatives and get-passive, future in the past (was going to, would, was supposed to), deduction (must have, can't have, might have).
+Units 7–11: exam skills, it's high time and wish … would, emphasis (cleft sentences, emphatic do), ellipsis and substitution (I hope so / not, one / ones, either / neither), media and misinformation.
+Units 13–17: AI and ethics (impersonal passive), money, formal conditionals (had I known, should you need, were I to, but for), make / do / take collocations, idioms.
+Units 19–23: concession (even though, nevertheless, albeit), purpose and result (so as not to, such … that, consequently), formal and informal register, phrasal verbs for study and work, wellbeing.
+Units 25–29: dependent prepositions, technology and privacy, tourism, literature, debating.
+Units 31–35: university applications, writing a report, global citizenship, leaving school (future perfect), looking back and ahead.

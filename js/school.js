@@ -26,6 +26,7 @@ const GRADE_LOADERS = {
   "9": () => import("./school-g9.js").then((m) => m.G9_UNITS),
   "10": () => import("./school-g10.js").then((m) => m.G10_UNITS),
   "11": () => import("./school-g11.js").then((m) => m.G11_UNITS),
+  "12": () => import("./school-g12.js").then((m) => m.G12_UNITS),
 };
 
 // English labels with the Romanian school name alongside, so a parent
@@ -56,7 +57,7 @@ export function bonusTierForGrade(tier) {
 // A grade is offered to parents only once its whole year (36 units) is
 // written: a family must never start a year that stops half-way. Add a grade
 // here when scripts/test-school.mjs shows it complete.
-const READY_GRADES = new Set(["cp", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11"]);
+const READY_GRADES = new Set(["cp", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"]);
 
 export function gradeHasContent(grade) {
   return READY_GRADES.has(String(grade)) && Object.prototype.hasOwnProperty.call(GRADE_LOADERS, String(grade));
