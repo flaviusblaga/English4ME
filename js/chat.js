@@ -31,10 +31,19 @@ const MAX_STORED_TURNS = 20; // messages kept in Drive before older ones are dro
 // second copy of the list drifting out of sync.
 export const MASCOT_NAMES = ["Bobo", "Fizz", "Sushi"];
 
+// Who a child can pick in chat: the three plus the four lesson teachers. A
+// guest (Maki, Otto, Rex, Spike) leads every reply; the Worker adds them to the
+// cast when they are chosen (mascotInstruction in the Worker).
+const CHAT_CAST = [...MASCOT_NAMES, "Maki", "Otto", "Rex", "Spike"];
+
 const MASCOT_AVATARS = {
   Bobo: { emoji: "🦫", img: "assets/socatei/bobo-face.png" },
   Fizz: { emoji: "🐿️", img: "assets/socatei/fizz-face.png" },
   Sushi: { emoji: "🐱", img: "assets/socatei/sushi-face.png" }, // the only cat among the two weasels
+  Maki: { emoji: "🐈‍⬛", img: "assets/mascot/maki-chip.webp" },
+  Otto: { emoji: "🦦", img: "assets/mascot/otto-chip.webp" },
+  Rex: { emoji: "🐰", img: "assets/mascot/rex-chip.webp" },
+  Spike: { emoji: "🦔", img: "assets/mascot/spike-chip.webp" },
 };
 
 // Which Socatei the child wants to see/hear talk. A reply is always two lines,
@@ -58,7 +67,7 @@ export function getMascotPreference() {
 // Rex, Spike) isn't in the chat cast, so chat then shows all three.
 function chatMascotPreference() {
   const pref = getMascotPreference();
-  return MASCOT_NAMES.includes(pref) ? pref : "both";
+  return CHAT_CAST.includes(pref) ? pref : "Bobo";
 }
 
 export function setMascotPreference(pref) {
@@ -90,12 +99,16 @@ export const MASCOT_VOICES = {
   Bobo: { pitch: 1.45, rate: 1.1, voice: "bobo" },
   Fizz: { pitch: 1.15, rate: 0.98, voice: "fizz" },
   Sushi: { pitch: 1.25, rate: 1.2, voice: "sushi" },
+  Maki: { pitch: 1.3, rate: 1.0, voice: "maki" },
+  Otto: { pitch: 1.05, rate: 0.95, voice: "otto" },
+  Rex: { pitch: 1.4, rate: 1.15, voice: "rex" },
+  Spike: { pitch: 1.1, rate: 1.05, voice: "spike" },
 };
 
 function parseMascotLines(text) {
   return text
     .split("\n")
-    .map((line) => line.match(/^(Bobo|Fizz|Sushi):\s*(.*)$/))
+    .map((line) => line.match(/^(Bobo|Fizz|Sushi|Maki|Otto|Rex|Spike):\s*(.*)$/))
     .filter(Boolean)
     .map((match) => ({ name: match[1], line: match[2] }));
 }
@@ -271,7 +284,7 @@ export function initChat({ accessToken, userEmail, displayName, fileId, state, p
     });
     initVoiceUi();
 
-    for (const pref of MASCOT_NAMES) {
+    for (const pref of CHAT_CAST) {
       el(`mascot-select-${pref.toLowerCase()}`).addEventListener("click", () => {
         setMascotPreference(pref);
         updateMascotSelectUi();
@@ -549,7 +562,7 @@ function updateTtsButtonLabel() {
 
 function updateMascotSelectUi() {
   const preference = chatMascotPreference();
-  for (const pref of MASCOT_NAMES) {
+  for (const pref of CHAT_CAST) {
     el(`mascot-select-${pref.toLowerCase()}`).classList.toggle("mascot-select-btn--active", pref === preference);
   }
 }

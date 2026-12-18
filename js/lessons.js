@@ -93,8 +93,8 @@ const MASCOT_AVATARS = {
   Spike: { emoji: "🦔", img: "assets/mascot/spike-chip.webp" },
 };
 
-// Lesson teachers: the three chat Socatei plus four who only teach lessons
-// (free chat keeps its cast of three — their personas live in the Worker).
+// Lesson teachers: the three Socatei plus four more. Since v119 all seven can
+// also be picked in chat (the guests' personas live in the Worker).
 const LESSON_MASCOT_NAMES = [...MASCOT_NAMES, "Maki", "Otto", "Rex", "Spike"];
 
 // Voices for the lesson-only teachers: each has its own Worker voice key

@@ -234,7 +234,9 @@
 // dark theme; the streak chip and two labels were too faint on light.
 // v118: the "All" choice is gone from both teacher pickers (lessons and chat); the child
 // picks one teacher, and an old "All" choice becomes Bobo.
-const CACHE_VERSION = "english4me-v118";
+// v119: chat lets a child pick any of the seven teachers (Maki, Otto, Rex and Spike join
+// Bobo, Fizz and Sushi), each with their own voice. The Worker adds the guest to the cast.
+const CACHE_VERSION = "english4me-v119";
 
 // Critical, visible assets pre-cached on install (before `activate` deletes the
 // previous cache). Without this, a CACHE_VERSION bump left a window with no
