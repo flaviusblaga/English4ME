@@ -232,7 +232,9 @@
 // v117: contrast fixes found by a full light/dark scan: the EN = RO line under an answer,
 // the mascot's name, a parent stat and the reading story titles were near-black on the
 // dark theme; the streak chip and two labels were too faint on light.
-const CACHE_VERSION = "english4me-v117";
+// v118: the "All" choice is gone from both teacher pickers (lessons and chat); the child
+// picks one teacher, and an old "All" choice becomes Bobo.
+const CACHE_VERSION = "english4me-v118";
 
 // Critical, visible assets pre-cached on install (before `activate` deletes the
 // previous cache). Without this, a CACHE_VERSION bump left a window with no

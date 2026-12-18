@@ -47,8 +47,11 @@ const MASCOT_PREFERENCE_KEY = "engleza-familie-mascot-preference"; // a name, or
 // either screen (chat or lessons) stays consistent across both.
 // "both" is kept as the all-of-them value rather than renamed to "all" so that
 // preferences already saved in a child's browser keep working.
+// The "All" choice is gone (v118): the child picks ONE teacher. A missing or
+// old "both" value falls back to Bobo, the first of the cast.
 export function getMascotPreference() {
-  return localStorage.getItem(MASCOT_PREFERENCE_KEY) || "both";
+  const pref = localStorage.getItem(MASCOT_PREFERENCE_KEY);
+  return pref && pref !== "both" ? pref : "Bobo";
 }
 
 // Chat's view of the shared preference: a lesson-only teacher (Maki, Otto,
@@ -268,7 +271,7 @@ export function initChat({ accessToken, userEmail, displayName, fileId, state, p
     });
     initVoiceUi();
 
-    for (const pref of [...MASCOT_NAMES, "both"]) {
+    for (const pref of MASCOT_NAMES) {
       el(`mascot-select-${pref.toLowerCase()}`).addEventListener("click", () => {
         setMascotPreference(pref);
         updateMascotSelectUi();
@@ -546,7 +549,7 @@ function updateTtsButtonLabel() {
 
 function updateMascotSelectUi() {
   const preference = chatMascotPreference();
-  for (const pref of [...MASCOT_NAMES, "both"]) {
+  for (const pref of MASCOT_NAMES) {
     el(`mascot-select-${pref.toLowerCase()}`).classList.toggle("mascot-select-btn--active", pref === preference);
   }
 }

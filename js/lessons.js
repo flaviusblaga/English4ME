@@ -549,7 +549,7 @@ function activeMascotForComplete() {
 
 function updateLessonMascotSelectUi() {
   const preference = getMascotPreference();
-  for (const pref of [...LESSON_MASCOT_NAMES, "both"]) {
+  for (const pref of LESSON_MASCOT_NAMES) {
     el(`lesson-mascot-select-${pref.toLowerCase()}`).classList.toggle("mascot-select-btn--active", pref === preference);
   }
 }
@@ -600,7 +600,7 @@ export async function initLessons({ accessToken, userEmail, displayName, fileId,
 
   if (!listenersInitialized) {
     listenersInitialized = true;
-    for (const pref of [...LESSON_MASCOT_NAMES, "both"]) {
+    for (const pref of LESSON_MASCOT_NAMES) {
       el(`lesson-mascot-select-${pref.toLowerCase()}`).addEventListener("click", () => {
         setMascotPreference(pref);
         updateLessonMascotSelectUi();
