@@ -81,6 +81,18 @@ const STRINGS = {
     resultSub: "You got {n} of {total} right. We've placed you at the right level — you can change it anytime by retaking the test.",
   },
 
+  schoolPlace: {
+    gradeLead: "Hi, {name}! First, tell us your grade at school.",
+    gradeQuestion: "Which grade are you in?",
+    testLead: "Now a short English test. Pick the word that fits. It's fine if you don't know them all!",
+    resultTitle: "You start in {grade}!",
+    resultSame: "That's your own grade at school. One new unit every week.",
+    resultBelow: "You're in {declared} at school. We'll start a little earlier so you can catch up, one new unit every week.",
+    extra: "Extra practice",
+    pickerSub: "Your school year comes first. The other modules are extra practice.",
+    levelSub: "You can take any level — the test just recommends one.",
+  },
+
   header: {
     badges: "Badges",
     exercises: "Exercises",

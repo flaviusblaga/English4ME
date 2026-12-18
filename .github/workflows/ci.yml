@@ -40,6 +40,8 @@ jobs:
         run: node --no-warnings scripts/test-pacing.mjs
       - name: School year (units and week calendar)
         run: node --no-warnings scripts/test-school.mjs
+      - name: School placement test
+        run: node --no-warnings scripts/test-school-placement.mjs
 
   smoke:
     name: Smoke (Playwright)

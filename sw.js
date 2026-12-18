@@ -226,7 +226,10 @@
 // v113: Grade 10 (clasa a X-a) complete, 36 units, offered to parents.
 // v114: Grade 11 (clasa a XI-a) complete, 36 units, offered to parents.
 // v115: Grade 12 (clasa a XII-a) complete, 36 units, offered to parents. Every grade, cp to XII, is now complete.
-const CACHE_VERSION = "english4me-v115";
+// v116: kids and teens enter through the school year: they say their grade, take a short
+// English test built from the school units, and start in that grade or a lower one (never higher).
+// The earlier modules stay below as extra practice.
+const CACHE_VERSION = "english4me-v116";
 
 // Critical, visible assets pre-cached on install (before `activate` deletes the
 // previous cache). Without this, a CACHE_VERSION bump left a window with no

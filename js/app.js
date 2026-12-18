@@ -10,6 +10,8 @@ import {
   getMember,
   getMemberPlacement,
   clearMemberPlacement,
+  getMemberSchoolPlacement,
+  clearMemberSchoolPlacement,
   getMemberAvatar,
   setMemberAvatar,
   avatarOptionsFor,
@@ -23,13 +25,15 @@ import { initParentView, setParentChildren, setAllFamiliesChildren } from "./par
 import { FAMILIES } from "./families.data.js";
 import { initPwa } from "./pwa.js";
 import { initPlacement } from "./placement.js";
+import { initSchoolPlacement } from "./school-placement.js";
 import { iconSvg, hydrateIcons } from "./icons.js";
 import { createMascot } from "./mascot.js";
 import { t, moduleName, profileTagLabel, hydrateStrings } from "./i18n.js";
 
 let currentUser = null; // { email, name } — set after sign-in, used once a profile is picked
 let currentSession = null; // { accessToken, userEmail, displayName, fileId, state, profile } — reused across lesson<->chat navigation
-let memberSchool = null; // { grade, startDate } a parent set for the current kid, or null
+let memberSchool = null; // { grade, startDate } of the current kid or teen's school year, or null
+let memberSchoolByParent = false; // true when a parent set it (then the child can't retake the test)
 let currentMember = null; // which family member is active — lets "Levels" return to this kid's level picker
 let currentFamilyMembers = []; // members shown in the picker (static OR admin-added via KV)
 // The super-admin lands on a sectioned hub (Adult / Teens / Kids / Admin) so
@@ -791,48 +795,57 @@ async function handleMemberPicked(member) {
   currentMember = member;
   rememberProfileId(member.id);
 
-  // Adults and teens map to one fixed profile — straight in, no level picker.
-  if (member.kind === "adult" || member.kind === "teen") {
+  // Adults map to one fixed profile: straight in.
+  if (member.kind === "adult") {
     loadSession(getProfile(member.profileId), member.name);
     return;
   }
 
-  // A kid whose parent set a school grade follows that school year instead of
-  // the level modules (no placement test needed).
+  // Kids and teens follow a school year. A grade a parent set wins; otherwise
+  // the one the school placement test gave (the child's grade is the ceiling).
   memberSchool = null;
+  memberSchoolByParent = false;
   try {
     const { school } = await fetchMemberSchool(member.id);
-    if (school && gradeHasContent(school.grade)) memberSchool = school;
+    if (school && gradeHasContent(school.grade)) {
+      memberSchool = school;
+      memberSchoolByParent = true;
+    }
   } catch {
-    /* best-effort: without it the kid simply gets the level modules */
+    /* best-effort: without it the child's own placement applies */
+  }
+  if (!memberSchool) {
+    const placed = getMemberSchoolPlacement(member.id);
+    if (placed && gradeHasContent(placed.grade)) memberSchool = { grade: placed.grade, startDate: placed.startDate };
   }
   if (memberSchool) {
     showLevelPicker(member, null);
-    return;
-  }
-
-  const placedProfileId = getMemberPlacement(member.id);
-  if (placedProfileId) {
-    showLevelPicker(member, placedProfileId);
   } else {
-    initPlacement({
-      member,
-      onDone: (recommendedProfileId) => showLevelPicker(member, recommendedProfileId),
-    });
-    showScreen("placement");
+    startSchoolPlacement(member);
   }
+}
+
+function startSchoolPlacement(member) {
+  initSchoolPlacement({
+    member,
+    onDone: (placement) => {
+      memberSchool = { grade: placement.grade, startDate: placement.startDate };
+      memberSchoolByParent = false;
+      showLevelPicker(member, null);
+    },
+  });
+  showScreen("placement");
 }
 
 // Clears the current kid's saved placement and runs the test again from the
 // start (reached via the "Reia testul" button on the level picker).
 function retakePlacement() {
-  if (!currentMember || currentMember.kind !== "kid") return;
+  if (!currentMember || (currentMember.kind !== "kid" && currentMember.kind !== "teen")) return;
+  if (memberSchoolByParent) return;
+  clearMemberSchoolPlacement(currentMember.id);
   clearMemberPlacement(currentMember.id);
-  initPlacement({
-    member: currentMember,
-    onDone: (recommendedProfileId) => showLevelPicker(currentMember, recommendedProfileId),
-  });
-  showScreen("placement");
+  memberSchool = null;
+  startSchoolPlacement(currentMember);
 }
 
 // The four kid levels, always all selectable. The test result only decides
@@ -853,15 +866,24 @@ const MODULES = {
 function showLevelPicker(member, recommendedProfileId) {
   currentMember = member;
   el("level-picker-title").textContent = t("picker.levelTitle", { name: member.name });
+  const sub = el("level-picker-sub");
+  if (sub) sub.textContent = t(memberSchool ? "schoolPlace.pickerSub" : "schoolPlace.levelSub");
 
   const list = el("level-picker-list");
   list.innerHTML = "";
   list.className = "module-list"; // switch the container off the old card grid
 
-  // School year set by a parent: one module only, the child's own grade.
+  // The school year comes first; the earlier modules stay below as extra practice.
   if (memberSchool) {
     const base = getProfile("kids-school");
-    const profile = { ...base, contentTier: tierForGrade(memberSchool.grade), school: memberSchool };
+    const isTeen = member.kind === "teen";
+    const profile = {
+      ...base,
+      contentTier: tierForGrade(memberSchool.grade),
+      school: memberSchool,
+      teenLook: isTeen,
+      features: isTeen ? { ...base.features, mascots: false } : base.features,
+    };
     const card = document.createElement("button");
     card.type = "button";
     card.className = "mod-card mod-card--playroom mod-card--school";
@@ -887,12 +909,41 @@ function showLevelPicker(member, recommendedProfileId) {
     card.addEventListener("click", () => loadSession(profile, member.name));
     list.appendChild(card);
     const retake = el("level-picker-retake-btn");
-    if (retake) retake.hidden = true;
-    showScreen("level-picker");
-    return;
+    if (retake) retake.hidden = memberSchoolByParent;
+
+    const extra = document.createElement("p");
+    extra.className = "hint module-extra-label";
+    extra.textContent = t("schoolPlace.extra");
+    list.appendChild(extra);
+    if (member.kind === "teen") {
+      const teen = getProfile("teen");
+      const tc = document.createElement("button");
+      tc.type = "button";
+      tc.className = "mod-card mod-card--mastery";
+      const tart = document.createElement("span");
+      tart.className = "mod-art mod-art--cup";
+      tart.textContent = "🎓";
+      const ttxt = document.createElement("span");
+      ttxt.className = "mod-txt";
+      const th = document.createElement("strong");
+      th.textContent = LEVEL_LABEL.teen;
+      const tp = document.createElement("span");
+      tp.className = "mod-sub";
+      tp.textContent = teen.description;
+      ttxt.append(th, tp);
+      const tchev = document.createElement("span");
+      tchev.className = "mod-chev";
+      tchev.innerHTML = PICKER_CHEVRON;
+      tc.append(tart, ttxt, tchev);
+      tc.addEventListener("click", () => loadSession(teen, member.name));
+      list.appendChild(tc);
+      showScreen("level-picker");
+      return;
+    }
+  } else {
+    const retakeBtn = el("level-picker-retake-btn");
+    if (retakeBtn) retakeBtn.hidden = false;
   }
-  const retakeBtn = el("level-picker-retake-btn");
-  if (retakeBtn) retakeBtn.hidden = false;
 
   for (const levelId of KID_LEVELS) {
     const profile = getProfile(levelId);
@@ -970,7 +1021,7 @@ async function loadSession(profile, displayName) {
   // Drives the whole visual theme, scoped in CSS to [data-usertype="…"]:
   //   adult → premium dark dashboard · teen → modern purple/teal · child → playful.
   const isAdult = profile.id === "business-conversational";
-  document.body.dataset.usertype = isAdult ? "adult" : profile.contentTier === "teen" ? "teen" : "child";
+  document.body.dataset.usertype = isAdult ? "adult" : profile.contentTier === "teen" || profile.teenLook ? "teen" : "child";
 
   el("current-user-name").textContent = displayName;
   el("current-profile-name").textContent = profileTagLabel(profile);
@@ -1086,8 +1137,8 @@ function goHome() {
   flushLessonProgress(); // save any half-finished lesson before leaving the tier
   document.body.className = "";
   document.body.dataset.usertype = "child";
-  if (currentMember && currentMember.kind === "kid") {
-    showLevelPicker(currentMember, getMemberPlacement(currentMember.id));
+  if (currentMember && (currentMember.kind === "kid" || currentMember.kind === "teen")) {
+    showLevelPicker(currentMember, memberSchool ? null : getMemberPlacement(currentMember.id));
   } else {
     goToMemberPicker();
   }

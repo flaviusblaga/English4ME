@@ -102,6 +102,11 @@ export async function ensureSchoolGrade(tier) {
   loaded[tier] = await loader();
 }
 
+// The units of a loaded grade (for the placement test).
+export function schoolUnits(tier) {
+  return units(tier);
+}
+
 function units(tier) {
   const u = loaded[tier];
   if (!u) throw new Error(`School grade ${tier} not loaded (call ensureSchoolGrade first)`);

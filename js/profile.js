@@ -233,3 +233,24 @@ export function setMemberPlacement(memberId, profileId) {
 export function clearMemberPlacement(memberId) {
   localStorage.removeItem(PLACEMENT_KEY_PREFIX + memberId);
 }
+
+// The school year a child or teen was placed in by the school placement test
+// (js/school-placement.js): { declared, grade, startDate }. Per device, like
+// the level placement above.
+const SCHOOL_PLACEMENT_KEY_PREFIX = "engleza-familie:school-placement:";
+
+export function getMemberSchoolPlacement(memberId) {
+  try {
+    return JSON.parse(localStorage.getItem(SCHOOL_PLACEMENT_KEY_PREFIX + memberId)) || null;
+  } catch {
+    return null;
+  }
+}
+
+export function setMemberSchoolPlacement(memberId, placement) {
+  localStorage.setItem(SCHOOL_PLACEMENT_KEY_PREFIX + memberId, JSON.stringify(placement));
+}
+
+export function clearMemberSchoolPlacement(memberId) {
+  localStorage.removeItem(SCHOOL_PLACEMENT_KEY_PREFIX + memberId);
+}
