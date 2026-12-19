@@ -236,7 +236,9 @@
 // picks one teacher, and an old "All" choice becomes Bobo.
 // v119: chat lets a child pick any of the seven teachers (Maki, Otto, Rex and Spike join
 // Bobo, Fizz and Sushi), each with their own voice. The Worker adds the guest to the cast.
-const CACHE_VERSION = "english4me-v120";
+// v121: terms of use page (terms.html), linked from login and the privacy page; the design
+// preview pages are removed from the public site.
+const CACHE_VERSION = "english4me-v121";
 
 // Critical, visible assets pre-cached on install (before `activate` deletes the
 // previous cache). Without this, a CACHE_VERSION bump left a window with no
