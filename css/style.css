@@ -5015,3 +5015,16 @@ body[data-usertype="adult"] #screen-chat[data-adult-view="scenarios"] > .chat-in
   body[data-usertype="adult"] #tools-menu:not([hidden]) { display: flex; }
   body[data-usertype="adult"] #rail-close:not([hidden]) { display: inline-flex; }
 }
+
+/* v125 — partner's voice choice inside the adult Tools menu. */
+.tools-voice { display: flex; align-items: center; gap: 8px; padding-top: 4px; border-top: 1px solid var(--line); margin-top: 2px; }
+.tools-voice[hidden] { display: none; }
+.tools-voice-label { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-sm); font-weight: 600; color: var(--text-muted); margin-right: auto; }
+.tools-voice-label svg { width: 16px; height: 16px; }
+.tools-voice-btn {
+  font: inherit; font-size: var(--fs-xs); font-weight: 600;
+  padding: 6px 14px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--surface-raised); color: var(--text-muted);
+  cursor: pointer;
+}
+.tools-voice-btn--active { background: var(--primary); border-color: var(--primary); color: #fff; }

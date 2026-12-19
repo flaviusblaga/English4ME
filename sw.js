@@ -250,7 +250,9 @@
 // scenarios as cards by category; in a conversation only a back arrow, the title, one
 // Tools menu and "Finish and get feedback"; Improve a text gets a tone choice and
 // "Copy polished version"; the monthly cost and the saved-data button are admin-only.
-const CACHE_VERSION = "english4me-v124";
+// v125: the partner's voice (Female / Male) can also be chosen in the adult Tools menu,
+// kept in step with Settings; tapping one plays a short sample.
+const CACHE_VERSION = "english4me-v125";
 
 // Critical, visible assets pre-cached on install (before `activate` deletes the
 // previous cache). Without this, a CACHE_VERSION bump left a window with no

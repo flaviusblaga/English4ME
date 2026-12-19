@@ -349,6 +349,7 @@ export function initChat({ accessToken, userEmail, displayName, fileId, state, p
   el("mascot-select-bar").hidden = !profile.features.mascots;
   if (profile.features.mascots) updateMascotSelectUi();
   el("voice-gender-select").hidden = !isSpeechSynthesisSupported() || profile.features.mascots;
+  elHidden("tools-voice", !isSpeechSynthesisSupported() || !profile.features.scenarios);
   // Kids don't need the technical debug button cluttering their header —
   // the parent still has it on their own (adult) profile.
   // Adults other than the admins don't need it either.
@@ -862,11 +863,34 @@ function initVoiceUi() {
     genderSelect.value = getVoiceGenderPreference();
     genderSelect.addEventListener("change", () => {
       setVoiceGenderPreference(genderSelect.value);
+      updateVoiceChoiceUi();
     });
+    // The same choice in the adult Tools menu; both controls stay in step.
+    document.querySelectorAll(".tools-voice-btn").forEach((b) =>
+      b.addEventListener("click", () => {
+        setVoiceGenderPreference(b.dataset.gender);
+        updateVoiceChoiceUi();
+        speak(b.dataset.gender === "male" ? "This is the male voice." : "This is the female voice.", {
+          voice: learnerVoiceKey(session.profile),
+        });
+      })
+    );
+    updateVoiceChoiceUi();
   } else {
     ttsBtn.hidden = true;
     genderSelect.hidden = true;
   }
+}
+
+function updateVoiceChoiceUi() {
+  const g = getVoiceGenderPreference();
+  const sel = el("voice-gender-select");
+  if (sel) sel.value = g;
+  document.querySelectorAll(".tools-voice-btn").forEach((b) => {
+    const on = b.dataset.gender === g;
+    b.classList.toggle("tools-voice-btn--active", on);
+    b.setAttribute("aria-pressed", String(on));
+  });
 }
 
 function updateTtsButtonLabel() {
