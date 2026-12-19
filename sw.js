@@ -242,7 +242,10 @@
 // pinned with Hear/Use on its phrases; a failed message is taken back out of the history
 // and returned to the box; switching scenario asks first; the chosen CEFR level reaches
 // the AI; documents are offered only for a scenario; adult wording for the monthly limit.
-const CACHE_VERSION = "english4me-v122";
+// v123: adult Debrief scores (fluency, professionalism, vocabulary) and the focus point are
+// saved to the member's Drive state; Progress shows them over time; the AI gets the last
+// three as notes and the next Debrief says whether the last focus improved.
+const CACHE_VERSION = "english4me-v123";
 
 // Critical, visible assets pre-cached on install (before `activate` deletes the
 // previous cache). Without this, a CACHE_VERSION bump left a window with no

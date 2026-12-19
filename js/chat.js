@@ -165,8 +165,12 @@ const OPENER_CUE =
 const ADULT_LIMIT_REACHED = "You've reached this month's practice limit. It resets at the start of next month.";
 const LIMIT_NEAR = "Heads up — you're close to this month's practice limit.";
 
-const DEBRIEF_PROMPT = (transcript) =>
-  `You are a supportive Business English coach. Below is a transcript of a role-play practice conversation between the learner ("You") and a practice partner ("Partner"). Assess ONLY the learner's English — the "You" lines — using the Partner lines just as context. This is a coaching scorecard, not a chat: be concise and specific.\n\nScore each 1-5 (5 = excellent) based only on this conversation. Reply in exactly this plain-text format, with no markdown symbols:\n\nSCORECARD\nFluency: X/5 — <4-6 word reason>\nProfessionalism: X/5 — <4-6 word reason>\nVocabulary: X/5 — <4-6 word reason>\n\nBETTER PHRASINGS\n- <something they said> -> <a more native, professional version>\n- <another> -> <better>\n- <another> -> <better>\n\nONE THING TO WORK ON\n- <a single, concrete focus for next time>\n\nTranscript:\n"""\n${transcript}\n"""`;
+const DEBRIEF_PROMPT = (transcript, lastFocus) =>
+  `You are a supportive Business English coach. Below is a transcript of a role-play practice conversation between the learner ("You") and a practice partner ("Partner"). Assess ONLY the learner's English — the "You" lines — using the Partner lines just as context. This is a coaching scorecard, not a chat: be concise and specific.\n\nScore each 1-5 (5 = excellent) based only on this conversation. Reply in exactly this plain-text format, with no markdown symbols:\n\nSCORECARD\nFluency: X/5 — <4-6 word reason>\nProfessionalism: X/5 — <4-6 word reason>\nVocabulary: X/5 — <4-6 word reason>\n\nBETTER PHRASINGS\n- <something they said> -> <a more native, professional version>\n- <another> -> <better>\n- <another> -> <better>\n\nONE THING TO WORK ON\n- <a single, concrete focus for next time>${
+    lastFocus
+      ? `\n\nSINCE LAST TIME\n- <one short line: did the learner improve on their previous focus, "${lastFocus.replace(/"/g, "'")}"? Judge only from this conversation; if it doesn't show, say so>`
+      : ""
+  }\n\nTranscript:\n"""\n${transcript}\n"""`;
 
 function el(id) {
   return document.getElementById(id);
@@ -1010,6 +1014,7 @@ function renderProgressPro() {
   // app's no-pressure philosophy). Just a few concrete, actionable ideas that
   // broaden the member's range, rotating each week.
   const plan = buildWeeklyPlan(practiced);
+  const scoresHtml = debriefScoresHtml();
 
   panel.innerHTML = `
     <div class="progress-pro-cefr">
@@ -1024,6 +1029,7 @@ function renderProgressPro() {
       ${tile(`$${spent.toFixed(2)}`, `used of $${budget.toFixed(0)} this month`)}
     </div>
     <p class="progress-pro-since">Practising since ${since} · ${activeDays.length} ${activeDays.length === 1 ? "day" : "days"} total</p>
+    ${scoresHtml}
     <div class="weekly-plan">
       <h4 class="progress-pro-head">This week</h4>
       <p class="weekly-plan-sub">A few ideas to keep momentum — no pressure, no streaks.</p>
@@ -1061,6 +1067,41 @@ function renderProgressPro() {
       }
     });
   });
+}
+
+// Coach scores over time, only from debriefs the member actually ran: the last
+// score per skill, the average of the last five, and up to the last eight
+// scores as small bars, plus the current focus.
+function debriefScoresHtml() {
+  const list = storedDebriefs();
+  if (!list.length) {
+    return `<h4 class="progress-pro-head">Coach scores</h4>
+      <p class="debrief-scores-empty">No scores yet. After a role-play, tap Debrief — your scores appear here, and your coach builds on them next time.</p>`;
+  }
+  const lastEight = list.slice(-8);
+  const rows = DEBRIEF_SKILLS.map((skill) => {
+    const key = skill.toLowerCase();
+    const vals = list.map((d) => (d.scores || {})[key]).filter((v) => typeof v === "number");
+    if (!vals.length) return "";
+    const last5 = vals.slice(-5);
+    const avg = last5.reduce((a, b) => a + b, 0) / last5.length;
+    const bars = lastEight
+      .map((d) => (d.scores || {})[key])
+      .filter((v) => typeof v === "number")
+      .map((v) => `<i style="height:${v * 20}%" title="${v}/5"></i>`)
+      .join("");
+    return (
+      `<li class="debrief-score"><span class="debrief-score-name">${skill}</span>` +
+      `<span class="debrief-score-bars" aria-hidden="true">${bars}</span>` +
+      `<span class="debrief-score-val">${vals[vals.length - 1]}/5</span>` +
+      `<span class="debrief-score-avg">avg ${avg.toFixed(1)}</span></li>`
+    );
+  }).join("");
+  const latest = list[list.length - 1];
+  return `<h4 class="progress-pro-head">Coach scores</h4>
+    <p class="debrief-scores-sub">${list.length} ${list.length === 1 ? "debrief" : "debriefs"} · latest ${escapeHtml(latest.date)} · average of your last five</p>
+    <ul class="debrief-scores">${rows}</ul>
+    ${latest.focus ? `<p class="debrief-focus"><strong>Working on:</strong> ${escapeHtml(latest.focus)}</p>` : ""}`;
 }
 
 // Close whatever adult tool panel is open (used by the weekly-plan buttons so
@@ -1340,6 +1381,20 @@ function progressNotesForWorker() {
       `The learner rates their own English as CEFR ${cefr}. Pitch your vocabulary, sentence length and the depth of your corrections to that level.`
     );
   }
+  const recent = storedDebriefs().slice(-3).reverse();
+  if (recent.length) {
+    notes.push("Recent coaching debriefs (newest first) — weave gentle practice of these focus points into the conversation when it fits naturally; never lecture:");
+    for (const d of recent) {
+      const label = d.scenarioId ? (SCENARIOS.find((x) => x.id === d.scenarioId) || {}).label || "Free conversation" : "Free conversation";
+      const sc = d.scores || {};
+      const fix = (d.phrasings || [])[0];
+      notes.push(
+        `- ${d.date}, ${label}: fluency ${sc.fluency}/5, professionalism ${sc.professionalism}/5, vocabulary ${sc.vocabulary}/5.` +
+          (d.focus ? ` Focus: ${d.focus}` : "") +
+          (fix ? ` (e.g. "${fix[0]}" -> "${fix[1]}")` : "")
+      );
+    }
+  }
   if (session.state.conversation.summary) notes.push(session.state.conversation.summary);
   return notes.length ? notes.join("\n") : null;
 }
@@ -1407,16 +1462,60 @@ function applyUsageSnapshot(result) {
   }
 }
 
+// Debrief scores kept in the member's own Drive state (progress.debriefs), so
+// Progress can show how they move and the AI can build on the last focus.
+const DEBRIEF_SKILLS = ["Fluency", "Professionalism", "Vocabulary"];
+const MAX_STORED_DEBRIEFS = 40;
+
+// Reads the coach's plain-text scorecard. Returns null unless all three scores
+// are there — a half-read card is never stored as if it were complete.
+function parseDebrief(reply) {
+  const text = String(reply || "");
+  const scores = {};
+  for (const skill of DEBRIEF_SKILLS) {
+    const m = text.match(new RegExp(`${skill}\\s*:\\s*([1-5])\\s*/\\s*5`, "i"));
+    if (!m) return null;
+    scores[skill.toLowerCase()] = Number(m[1]);
+  }
+  const section = (name) => {
+    const m = text.match(new RegExp(`${name}\\s*\\n([\\s\\S]*?)(?:\\n\\s*\\n[A-Z][A-Z ]+\\n|$)`));
+    return m ? m[1] : "";
+  };
+  const bullets = (block) =>
+    block
+      .split("\n")
+      .map((l) => l.trim())
+      .filter((l) => /^[-•]/.test(l))
+      .map((l) => l.replace(/^[-•]\s*/, "").trim())
+      .filter(Boolean);
+  const focus = bullets(section("ONE THING TO WORK ON"))[0] || "";
+  const phrasings = bullets(section("BETTER PHRASINGS"))
+    .map((l) => l.split(/\s*(?:->|→)\s*/))
+    .filter((pair) => pair.length === 2 && pair[0] && pair[1])
+    .slice(0, 3);
+  return { scores, focus: focus.slice(0, 200), phrasings };
+}
+
+function storedDebriefs() {
+  const p = session.state.progress || {};
+  return Array.isArray(p.debriefs) ? p.debriefs : [];
+}
+
 // Debrief the current role-play: send the transcript to the coach in one
-// stateless request and show the review. Nothing is written to history.
+// stateless request and show the review. The scorecard is saved to Progress.
 async function handleDebrief() {
+  // Only what was said since the last debrief, so the same lines are never
+  // scored twice and an old conversation doesn't colour today's card.
+  const since = (session.state.progress && session.state.progress.lastDebriefAt) || "";
   const turns = (session.state.conversation.recentTurns || []).filter(
-    (turn) => !turn.hidden && (turn.role === "user" || turn.role === "assistant")
+    (turn) => !turn.hidden && (turn.role === "user" || turn.role === "assistant") && (!since || (turn.ts || "") > since)
   );
   const learnerTurns = turns.filter((turn) => turn.role === "user");
   if (learnerTurns.length < 2) {
     appendSystemNotice(
-      "Have a short conversation first — a few of your own messages — then tap Debrief and I'll review your English."
+      since && (session.state.conversation.recentTurns || []).some((turn) => turn.role === "user" && !turn.hidden)
+        ? "This conversation is already reviewed. Keep going — a few more of your own messages — then tap Debrief again."
+        : "Have a short conversation first — a few of your own messages — then tap Debrief and I'll review your English."
     );
     return;
   }
@@ -1438,7 +1537,7 @@ async function handleDebrief() {
     const result = await sendChatMessage({
       userEmail: session.userEmail,
       profileId: session.profile.id,
-      messages: [{ role: "user", content: DEBRIEF_PROMPT(transcript) }],
+      messages: [{ role: "user", content: DEBRIEF_PROMPT(transcript, (storedDebriefs().slice(-1)[0] || {}).focus || "") }],
       conversationSummary: null,
       scenarioId: null,
       documentContext: null,
@@ -1453,6 +1552,18 @@ async function handleDebrief() {
 
     appendMessageToLog("assistant", result.reply, session.profile);
     applyUsageSnapshot(result);
+
+    const parsed = parseDebrief(result.reply);
+    const p = (session.state.progress = session.state.progress || {});
+    p.lastDebriefAt = turns[turns.length - 1].ts || new Date().toISOString();
+    if (parsed) {
+      p.debriefs = storedDebriefs()
+        .concat([{ date: todayLocalDateString(), scenarioId: currentScenarioId || null, ...parsed }])
+        .slice(-MAX_STORED_DEBRIEFS);
+      appendSystemNotice("Scores saved to Progress. Your coach will build on this next time.");
+      renderProgressPro();
+    }
+    await saveState(session.accessToken, session.fileId, session.state);
   } catch (err) {
     showBanner(`The review couldn't be loaded (${err.message}). Tap Debrief to try again.`);
   } finally {
