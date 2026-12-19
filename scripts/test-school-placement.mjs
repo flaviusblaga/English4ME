@@ -1,7 +1,10 @@
 // School placement test (js/school-placement.js): the grade the child says is
 // the ceiling, the bands are cut at it, and every question has one answer.
 // Run: node --no-warnings scripts/test-school-placement.mjs
-import { bandsFor, placedGrade, bandQuestions, gradeIndex, KID_GRADES, TEEN_GRADES, PER_BAND } from "../js/school-placement.js";
+import {
+  bandsFor, placedGrade, bandQuestions, gradeIndex, KID_GRADES, TEEN_GRADES, PER_BAND,
+  lowestGradeFor, placementBelowFloor, TEEN_FLOOR,
+} from "../js/school-placement.js";
 
 const files = {
   cp: "gcp", 1: "g1", 2: "g2", 3: "g3", 4: "g4", 5: "g5", 6: "g6",
@@ -33,7 +36,15 @@ for (const declared of ALL) {
     check(gradeIndex(placed) <= gradeIndex(declared), `${declared}: placed ${placed} above the grade`);
   }
   check(placedGrade(declared, bands.map(() => true)) === declared, `${declared}: all passed → own grade`);
-  check(placedGrade(declared, [false]) === "cp", `${declared}: first band failed → preparatory year`);
+  const floor = lowestGradeFor(declared);
+  check(placedGrade(declared, [false]) === floor, `${declared}: first band failed → ${floor}`);
+  check(bands.flat().every((g) => gradeIndex(g) >= gradeIndex(floor)), `${declared}: nothing below ${floor} tested`);
+  if (TEEN_GRADES.includes(declared)) {
+    for (let mask = 0; mask < 1 << bands.length; mask++) {
+      const results = bands.map((_, i) => Boolean(mask & (1 << i)));
+      check(gradeIndex(placedGrade(declared, results)) >= gradeIndex(TEEN_FLOOR), `${declared}: teen placed below grade 5`);
+    }
+  }
 
   // Questions: three a band, the answer among four different options.
   for (const band of bands) {
@@ -51,7 +62,16 @@ for (const declared of ALL) {
 }
 // Example from the spec: a grade 5 child who fails grades 3-4 starts in grade 3.
 check(placedGrade("5", [true, false]) === "3", "grade 5, fails band 3-4 → grade 3");
-check(placedGrade("12", [true, true, true, true, true, false]) === "11", "grade 12, fails band 11-12 → grade 11");
+check(placedGrade("12", [true, true, true, false]) === "11", "grade 12, fails band 11-12 → grade 11");
+check(placedGrade("9", [false]) === "5", "grade 9, fails the first band → grade 5");
+check(bandsFor("8")[0][0] === "cp", "a grade 8 child is still tested from the preparatory year");
+// Saved placements from the old test.
+check(placementBelowFloor({ declared: "9", grade: "cp" }, "teen") === true, "teen placed in cp → retake");
+check(placementBelowFloor({ declared: "10", grade: "4" }, "teen") === true, "teen placed in grade 4 → retake");
+check(placementBelowFloor({ declared: "9", grade: "5" }, "teen") === false, "teen in grade 5 stays");
+check(placementBelowFloor({ declared: "9", grade: "9" }, "teen") === false, "teen in grade 9 stays");
+check(placementBelowFloor({ declared: "3", grade: "cp" }, "kid") === false, "kid placement untouched");
+check(placementBelowFloor(null, "teen") === false, "no placement → nothing to do");
 
 console.log(`${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

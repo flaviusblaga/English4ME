@@ -252,7 +252,10 @@
 // "Copy polished version"; the monthly cost and the saved-data button are admin-only.
 // v125: the partner's voice (Female / Male) can also be chosen in the adult Tools menu,
 // kept in step with Settings; tapping one plays a short sample.
-const CACHE_VERSION = "english4me-v125";
+// v126: the school placement test never places a high-school student (grade 9-12) below
+// grade 5, and no longer asks them preparatory-year questions; a teen already placed
+// below grade 5 by the old test takes the test again on their next visit.
+const CACHE_VERSION = "english4me-v126";
 
 // Critical, visible assets pre-cached on install (before `activate` deletes the
 // previous cache). Without this, a CACHE_VERSION bump left a window with no

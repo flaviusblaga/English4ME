@@ -25,7 +25,7 @@ import { initParentView, setParentChildren, setAllFamiliesChildren } from "./par
 import { FAMILIES } from "./families.data.js";
 import { initPwa } from "./pwa.js";
 import { initPlacement } from "./placement.js";
-import { initSchoolPlacement } from "./school-placement.js";
+import { initSchoolPlacement, placementBelowFloor } from "./school-placement.js";
 import { iconSvg, hydrateIcons } from "./icons.js";
 import { createMascot } from "./mascot.js";
 import { t, moduleName, profileTagLabel, hydrateStrings } from "./i18n.js";
@@ -815,7 +815,13 @@ async function handleMemberPicked(member) {
     /* best-effort: without it the child's own placement applies */
   }
   if (!memberSchool) {
-    const placed = getMemberSchoolPlacement(member.id);
+    let placed = getMemberSchoolPlacement(member.id);
+    // An older test could place a high-school student as low as the
+    // preparatory year; such a result is dropped and the test taken again.
+    if (placementBelowFloor(placed, member.kind)) {
+      clearMemberSchoolPlacement(member.id);
+      placed = null;
+    }
     if (placed && gradeHasContent(placed.grade)) memberSchool = { grade: placed.grade, startDate: placed.startDate };
   }
   if (memberSchool) {

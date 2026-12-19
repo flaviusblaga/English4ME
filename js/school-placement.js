@@ -2,7 +2,9 @@
 // English test built from the app's own school years. The test can place them
 // in their own grade or a lower one, never higher: the grade they are in is the
 // ceiling. Kids (up to 14) choose from the preparatory year to grade 8, teens
-// (15-18) from grade 9 to 12; a teen may still be placed in a lower grade.
+// (15-18) from grade 9 to 12; a teen may still be placed in a lower grade,
+// but never below grade 5 (TEEN_FLOOR): a high-school student does not start
+// again from "hello" and "good morning", and is not tested on it.
 //
 // The test runs in bands of grades, easiest first, three gap-fill questions a
 // band. A band is passed with 2 of 3 right. At the first band failed the test
@@ -19,6 +21,8 @@ export const TEEN_GRADES = ["9", "10", "11", "12"];
 const ORDER = [...KID_GRADES, ...TEEN_GRADES];
 export const BANDS = [["cp", "1", "2"], ["3", "4"], ["5", "6"], ["7", "8"], ["9", "10"], ["11", "12"]];
 export const PER_BAND = 3;
+// The lowest grade a high-school student (grade 9-12) can be placed in.
+export const TEEN_FLOOR = "5";
 
 export function gradeIndex(grade) {
   return ORDER.indexOf(String(grade));
@@ -28,7 +32,24 @@ export function gradeIndex(grade) {
 // own grade, cut at that grade.
 export function bandsFor(declared) {
   const top = gradeIndex(declared);
-  return BANDS.map((b) => b.filter((g) => gradeIndex(g) <= top)).filter((b) => b.length);
+  const bottom = lowestGradeFor(declared);
+  return BANDS.map((b) => b.filter((g) => gradeIndex(g) <= top && gradeIndex(g) >= gradeIndex(bottom))).filter(
+    (b) => b.length
+  );
+}
+
+// The lowest grade the test can place a child in: the preparatory year, or
+// grade 5 for a high-school student.
+export function lowestGradeFor(declared) {
+  return TEEN_GRADES.includes(String(declared)) ? TEEN_FLOOR : "cp";
+}
+
+// A saved placement made before the floor existed: a high-school student
+// placed below grade 5. Such a placement is dropped and the test taken again.
+export function placementBelowFloor(placement, memberKind) {
+  if (!placement) return false;
+  const teen = memberKind === "teen" || TEEN_GRADES.includes(String(placement.declared));
+  return teen && gradeIndex(placement.grade) < gradeIndex(TEEN_FLOOR);
 }
 
 export function bandPassed(correct) {
