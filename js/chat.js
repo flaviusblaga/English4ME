@@ -154,6 +154,17 @@ const WRITING_EDITOR_PROMPT = (draft) =>
 // Debrief: a coaching review of the learner's English across a finished
 // role-play. Sent the same stateless way — the transcript is embedded in one
 // message; the Worker needs no awareness of the feature.
+// The cue that lets the practice partner speak FIRST when a role-play starts.
+// Every scenario prompt in the Worker says "open the scene in character", but a
+// conversation has to begin with a user message, so this hidden one is sent and
+// kept in history (role: user, hidden: true) without ever being shown.
+const OPENER_CUE =
+  "[The learner has read the scenario brief and is ready. Start the role-play now: open the scene in character with your first line, exactly as the scenario describes. Do not mention this note.]";
+
+// Adult wording for the monthly limit (the Worker's own text talks to children).
+const ADULT_LIMIT_REACHED = "You've reached this month's practice limit. It resets at the start of next month.";
+const LIMIT_NEAR = "Heads up — you're close to this month's practice limit.";
+
 const DEBRIEF_PROMPT = (transcript) =>
   `You are a supportive Business English coach. Below is a transcript of a role-play practice conversation between the learner ("You") and a practice partner ("Partner"). Assess ONLY the learner's English — the "You" lines — using the Partner lines just as context. This is a coaching scorecard, not a chat: be concise and specific.\n\nScore each 1-5 (5 = excellent) based only on this conversation. Reply in exactly this plain-text format, with no markdown symbols:\n\nSCORECARD\nFluency: X/5 — <4-6 word reason>\nProfessionalism: X/5 — <4-6 word reason>\nVocabulary: X/5 — <4-6 word reason>\n\nBETTER PHRASINGS\n- <something they said> -> <a more native, professional version>\n- <another> -> <better>\n- <another> -> <better>\n\nONE THING TO WORK ON\n- <a single, concrete focus for next time>\n\nTranscript:\n"""\n${transcript}\n"""`;
 
@@ -198,7 +209,7 @@ function setActivePanel(name) {
   if (activePanel === "documents") {
     const dp = el("scenario-documents-panel");
     const manage = el("scenario-documents-manage-btn");
-    if (dp && dp.hidden && manage) manage.click();
+    if (dp && dp.hidden && manage && !manage.hidden) manage.click();
   }
 
   for (const [key, btnId] of Object.entries(ADULT_TAB_BTNS)) {
@@ -320,6 +331,7 @@ export function initChat({ accessToken, userEmail, displayName, fileId, state, p
     elHidden("tools-btn", false); // mobile: collapses the tool buttons
     elHidden("scenario-select-wrap", false);
     initScenarioSelect();
+    ensurePinnedBrief();
     // Always start a (re)entered chat in role-play mode, never stuck in a
     // leftover writing session from a previous visit. (setWritingMode also
     // sets the Debrief button's visibility.)
@@ -425,6 +437,19 @@ function initScenarioSelect() {
 }
 
 function handleScenarioChange(scenarioId) {
+  // Switching clears the conversation, so ask first when there is one — and
+  // point at Debrief, which can't review it afterwards.
+  if ((scenarioId || null) !== (currentScenarioId || null) && learnerTurnCount() > 0) {
+    const nextLabel = scenarioId ? SCENARIOS.find((s) => s.id === scenarioId).label : "Free conversation";
+    const ok = window.confirm(
+      `Switch to "${nextLabel}"?\n\nThis clears your current conversation. To get feedback on it first, tap Cancel, then Debrief.`
+    );
+    if (!ok) {
+      const sel = el("scenario-select");
+      if (sel) sel.value = currentScenarioId || "";
+      return false;
+    }
+  }
   currentScenarioId = scenarioId;
 
   // New role-play context — clear the visible log and the rolling-window
@@ -449,29 +474,51 @@ function handleScenarioChange(scenarioId) {
   const lesson = scenarioId ? getScenarioLesson(scenarioId) : null;
   if (lesson) {
     renderScenarioLesson(label, lesson);
+  } else if (!scenarioId) {
+    // Free conversation: the welcome card, not an empty screen.
+    maybeShowChatWelcome();
   } else {
     appendSystemNotice(`Starting: ${label}`);
+    requestPartnerOpener();
   }
 
   refreshDocumentsSummary((session.state.documentContext || {})[scenarioId]);
+  return true;
 }
 
 // The pre-role-play brief for a scenario. Rendered into the chat log so it reads
 // as the opening of the scene; replaced by the normal conversation on the first
 // message (see removeScenarioLesson, called from handleSend).
+// Key-phrase rows with Hear / Use, shared by the full brief and the pinned one.
+function scenarioPhrasesHtml(lesson) {
+  return (lesson.phrases || [])
+    .map(
+      (p, i) =>
+        `<li><span class="scenario-lesson-phrase">${escapeHtml(p.text)}</span>` +
+        `<span class="phrase-reg phrase-reg--${escapeHtml(p.register || "neutral")}">${escapeHtml(p.register || "neutral")}</span>` +
+        `<span class="phrase-actions"><button type="button" class="phrase-act" data-hear="${i}">${iconSvg("volume-2")} Hear</button>` +
+        `<button type="button" class="phrase-act phrase-act--primary" data-use="${i}">${iconSvg("send")} Use</button></span></li>`
+    )
+    .join("");
+}
+
+function wireScenarioPhrases(card, lesson) {
+  const list = lesson.phrases || [];
+  card.querySelectorAll("[data-hear]").forEach((b) =>
+    b.addEventListener("click", () => speak(list[Number(b.dataset.hear)].text))
+  );
+  card.querySelectorAll("[data-use]").forEach((b) =>
+    b.addEventListener("click", () => usePhraseInChat(list[Number(b.dataset.use)].text))
+  );
+}
+
 function renderScenarioLesson(label, lesson) {
   const log = el("chat-log");
   if (!log) return;
   const card = document.createElement("div");
   card.className = "scenario-lesson";
 
-  const phrases = (lesson.phrases || [])
-    .map(
-      (p) =>
-        `<li><span class="scenario-lesson-phrase">${escapeHtml(p.text)}</span>` +
-        `<span class="phrase-reg phrase-reg--${escapeHtml(p.register || "neutral")}">${escapeHtml(p.register || "neutral")}</span></li>`
-    )
-    .join("");
+  const phrases = scenarioPhrasesHtml(lesson);
 
   card.innerHTML =
     `<div class="scenario-lesson-head">${iconSvg("graduation-cap")}<h3 class="scenario-lesson-title"></h3></div>` +
@@ -488,9 +535,12 @@ function renderScenarioLesson(label, lesson) {
   card.querySelector(".scenario-lesson-tip-text").textContent = lesson.tip || "";
   card.querySelector(".scenario-lesson-warmup-text").textContent = lesson.warmup || "";
 
+  wireScenarioPhrases(card, lesson);
   card.querySelector(".scenario-lesson-start").addEventListener("click", () => {
     removeScenarioLesson();
+    ensurePinnedBrief(true);
     appendSystemNotice(`Starting: ${label}`);
+    requestPartnerOpener();
     const input = el("chat-input");
     if (input) input.focus();
   });
@@ -499,9 +549,39 @@ function renderScenarioLesson(label, lesson) {
   log.scrollTop = 0;
 }
 
+// Removes the full (not yet started) brief; the pinned one stays.
 function removeScenarioLesson() {
-  const c = el("chat-log") && el("chat-log").querySelector(".scenario-lesson");
+  const c = el("chat-log") && el("chat-log").querySelector(".scenario-lesson:not(.scenario-lesson--pinned)");
   if (c) c.remove();
+}
+
+// Once a role-play is under way, its brief stays at the top of the chat as a
+// collapsible card, so the key phrases and the tip are there while speaking.
+// `opening`: the scene is just starting, so the brief shows expanded; otherwise
+// it's only pinned when there is a conversation to sit above, and starts folded.
+function ensurePinnedBrief(opening = false) {
+  if (!session || !session.profile.features.scenarios || writingMode || !currentScenarioId) return;
+  const log = el("chat-log");
+  if (!log || log.querySelector(".scenario-lesson")) return; // a brief is already shown
+  const visibleTurns = (session.state.conversation.recentTurns || []).filter((turn) => !turn.hidden).length;
+  if (!opening && visibleTurns === 0) return;
+  const lesson = getScenarioLesson(currentScenarioId);
+  if (!lesson) return;
+  const scenario = SCENARIOS.find((s) => s.id === currentScenarioId);
+  const box = document.createElement("details");
+  box.className = "scenario-lesson scenario-lesson--pinned";
+  if (opening) box.open = true;
+  box.innerHTML =
+    `<summary class="scenario-lesson-head">${iconSvg("graduation-cap")}<h3 class="scenario-lesson-title"></h3>` +
+    `<span class="scenario-lesson-toggle">Brief ${iconSvg("chevron-down")}</span></summary>` +
+    `<p class="scenario-lesson-goal"></p>` +
+    `<div class="scenario-lesson-block"><h4>${iconSvg("message-circle")} Key phrases</h4><ul class="scenario-lesson-phrases">${scenarioPhrasesHtml(lesson)}</ul></div>` +
+    `<div class="scenario-lesson-block scenario-lesson-tip"><h4>${iconSvg("target")} Tip</h4><p class="scenario-lesson-tip-text"></p></div>`;
+  box.querySelector(".scenario-lesson-title").textContent = scenario ? scenario.label : "";
+  box.querySelector(".scenario-lesson-goal").textContent = lesson.goal || "";
+  box.querySelector(".scenario-lesson-tip-text").textContent = lesson.tip || "";
+  wireScenarioPhrases(box, lesson);
+  log.prepend(box);
 }
 
 function initVoiceUi() {
@@ -572,8 +652,16 @@ function updateMascotSelectUi() {
 function rerenderChatLog() {
   el("chat-log").innerHTML = "";
   for (const turn of session.state.conversation.recentTurns) {
+    if (turn.hidden) continue; // the role-play opener cue is never shown
     appendMessageToLog(turn.role, turn.text, session.profile);
   }
+  ensurePinnedBrief();
+}
+
+// Learner turns only: the hidden opener cue is a user message but not the learner's.
+function learnerTurnCount() {
+  const turns = (session && session.state.conversation && session.state.conversation.recentTurns) || [];
+  return turns.filter((turn) => turn.role === "user" && !turn.hidden).length;
 }
 
 function appendMessageToLog(role, text, profile) {
@@ -589,6 +677,7 @@ function appendMessageToLog(role, text, profile) {
 
   log.appendChild(bubble);
   log.scrollTop = log.scrollHeight;
+  return bubble;
 }
 
 function renderMascotLines(text) {
@@ -677,7 +766,9 @@ function renderChatWelcome() {
   // Set the member's name as TEXT, never HTML, so a name with special
   // characters can't inject markup (graphify finding).
   card.querySelector(".chat-welcome-title").textContent =
-    (name ? `Welcome back, ${name}. ` : "Welcome back. ") + "Let's practise Business English.";
+    (((session.state.progress && session.state.progress.totalTurns) || 0) > 0
+      ? name ? `Welcome back, ${name}. ` : "Welcome back. "
+      : name ? `Welcome, ${name}. ` : "Welcome. ") + "Let's practise Business English.";
   const chipsWrap = card.querySelector(".chat-welcome-chips");
   for (const id of ["status-meeting", "salary-negotiation", "give-feedback", "networking-smalltalk", "pitch-leadership"]) {
     const sc = SCENARIOS.find((s) => s.id === id);
@@ -1085,7 +1176,11 @@ async function handleSend() {
   if (!text) return;
 
   removeChatWelcome();
-  removeScenarioLesson();
+  if (el("chat-log") && el("chat-log").querySelector(".scenario-lesson:not(.scenario-lesson--pinned)")) {
+    // The learner started typing instead of tapping "Start role-play".
+    removeScenarioLesson();
+    ensurePinnedBrief(true);
+  }
 
   if (writingMode) {
     await handleWritingSend(text);
@@ -1093,16 +1188,42 @@ async function handleSend() {
   }
 
   input.value = "";
-  el("chat-send").disabled = true;
-
-  appendMessageToLog("user", text);
+  const bubble = appendMessageToLog("user", text);
   const userTurn = { role: "user", text, ts: new Date().toISOString() };
-  session.state.conversation.recentTurns.push(userTurn);
-  recordTurnForParentSync(session.state, userTurn);
+  await runChatTurn(userTurn, {
+    onFail: (reason) => {
+      // Nothing half-sent stays behind: the bubble goes, the text comes back.
+      if (bubble) bubble.remove();
+      if (!input.value.trim()) input.value = text;
+      showBanner(`Your message wasn't sent${reason ? ` (${reason})` : ""}. It's back in the box — tap Send to try again.`);
+    },
+  });
+}
 
-  const rollingWindow = session.state.conversation.recentTurns
-    .slice(-ROLLING_WINDOW_SIZE)
-    .map((turn) => ({ role: turn.role, content: turn.text }));
+// The practice partner opens the scene. Sent as a hidden user turn (see
+// OPENER_CUE); if it fails the learner simply starts the scene themselves.
+async function requestPartnerOpener() {
+  if (!session || !currentScenarioId || learnerTurnCount() > 0) return;
+  const cue = { role: "user", text: OPENER_CUE, ts: new Date().toISOString(), hidden: true };
+  await runChatTurn(cue, {
+    practice: false,
+    onFail: () => appendSystemNotice("Type your first line to begin the scene."),
+  });
+}
+
+// One round-trip of the role-play / free conversation. The turn is added to
+// history only for the request; if no reply comes back it is taken out again,
+// so a failed message is never re-sent twice later.
+async function runChatTurn(turn, { practice = true, onFail } = {}) {
+  el("chat-send").disabled = true;
+  const turns = session.state.conversation.recentTurns;
+  turns.push(turn);
+  const dropTurn = () => {
+    const i = turns.lastIndexOf(turn);
+    if (i !== -1) turns.splice(i, 1);
+  };
+
+  const rollingWindow = turns.slice(-ROLLING_WINDOW_SIZE).map((t) => ({ role: t.role, content: t.text }));
 
   try {
     const documentEntry = (session.state.documentContext || {})[currentScenarioId];
@@ -1110,7 +1231,7 @@ async function handleSend() {
       userEmail: session.userEmail,
       profileId: session.profile.id,
       messages: rollingWindow,
-      conversationSummary: session.state.conversation.summary,
+      conversationSummary: progressNotesForWorker(),
       scenarioId: currentScenarioId,
       documentContext: documentEntry ? documentEntry.text : null,
       lessonWordList: session.lessonWordList,
@@ -1118,17 +1239,31 @@ async function handleSend() {
     });
 
     if (result.budgetStatus === "soft_block") {
-      showBanner(result.message);
-    } else {
-      appendMessageToLog("assistant", result.reply, session.profile);
-      if (session.profile.features.mascots) {
-        speakLines(buildSpokenSegments(result.reply));
+      dropTurn();
+      if (session.profile.features.scenarios) {
+        showBanner(ADULT_LIMIT_REACHED);
+        if (practice && turn.text && !el("chat-input").value.trim()) el("chat-input").value = turn.text;
+        // remove the learner's bubble: nothing was answered
+        const bubbles = el("chat-log").querySelectorAll(".chat-bubble--user");
+        if (practice && bubbles.length) bubbles[bubbles.length - 1].remove();
       } else {
-        speak(result.reply, { voice: learnerVoiceKey(session.profile) });
+        showBanner(result.message);
       }
-      const assistantTurn = { role: "assistant", text: result.reply, ts: new Date().toISOString() };
-      session.state.conversation.recentTurns.push(assistantTurn);
-      recordTurnForParentSync(session.state, assistantTurn);
+      return;
+    }
+
+    if (!turn.hidden) recordTurnForParentSync(session.state, turn);
+    appendMessageToLog("assistant", result.reply, session.profile);
+    if (session.profile.features.mascots) {
+      speakLines(buildSpokenSegments(result.reply));
+    } else {
+      speak(result.reply, { voice: learnerVoiceKey(session.profile) });
+    }
+    const assistantTurn = { role: "assistant", text: result.reply, ts: new Date().toISOString() };
+    turns.push(assistantTurn);
+    recordTurnForParentSync(session.state, assistantTurn);
+
+    if (practice) {
       session.state.progress.totalTurns += 1;
 
       // Adult "Progress" metrics — real counters only (no fabricated numbers):
@@ -1155,33 +1290,12 @@ async function handleSend() {
           appendSystemNotice(t("chat.newBadge", { label: badgeLabel(badge.id) }));
         }
       }
-
-      // Guard the cost read: if the Worker omits costUsd, keep the previous
-      // estimate instead of throwing — a throw here is caught by the outer catch,
-      // shows a scary banner, and (because saveState runs after) silently drops
-      // the reply + turn increments that are already on screen.
-      const prevCost = (session.state.usageSnapshot && session.state.usageSnapshot.estimatedCostUsd) || 0;
-      const freshCost =
-        result.costUsd && typeof result.costUsd.monthToDateForUser === "number"
-          ? result.costUsd.monthToDateForUser
-          : prevCost;
-      session.state.usageSnapshot = {
-        ...session.state.usageSnapshot,
-        monthKey: new Date().toISOString().slice(0, 7),
-        estimatedCostUsd: freshCost,
-        lastSyncedAt: new Date().toISOString(),
-      };
-      renderBudgetIndicator();
-
-      if (result.budgetStatus === "warn") {
-        showBanner("Heads up — you're close to your $10 practice budget for this month.");
-      } else {
-        hideBanner();
-      }
     }
 
-    if (session.state.conversation.recentTurns.length > MAX_STORED_TURNS) {
-      session.state.conversation.recentTurns = session.state.conversation.recentTurns.slice(-MAX_STORED_TURNS);
+    applyUsageSnapshot(result);
+
+    if (turns.length > MAX_STORED_TURNS) {
+      session.state.conversation.recentTurns = turns.slice(-MAX_STORED_TURNS);
     }
 
     await saveState(session.accessToken, session.fileId, session.state);
@@ -1201,10 +1315,33 @@ async function handleSend() {
       }).catch((err) => console.warn("Parent-progress sync failed (non-fatal):", err));
     }
   } catch (err) {
-    showBanner(`Something went wrong: ${err.message}`);
+    // Only a failure BEFORE the reply arrived drops the turn; a save failure
+    // after it leaves the (already shown) reply in place.
+    const answered = turns.length && turns[turns.length - 1].role === "assistant" && turns.includes(turn);
+    if (!answered) {
+      dropTurn();
+      if (onFail) onFail(err && err.message);
+      else showBanner(`Something went wrong: ${err.message}`);
+    } else {
+      showBanner(`Your progress couldn't be saved just now: ${err.message}`);
+    }
   } finally {
     el("chat-send").disabled = false;
   }
+}
+
+// What the Worker hands the model as "User progress notes": the self-assessed
+// level (so it pitches its English right) plus any saved notes.
+function progressNotesForWorker() {
+  const notes = [];
+  const cefr = session.state.progress && session.state.progress.cefrLevel;
+  if (cefr) {
+    notes.push(
+      `The learner rates their own English as CEFR ${cefr}. Pitch your vocabulary, sentence length and the depth of your corrections to that level.`
+    );
+  }
+  if (session.state.conversation.summary) notes.push(session.state.conversation.summary);
+  return notes.length ? notes.join("\n") : null;
 }
 
 // Writing mode: one stateless round-trip through the same Worker /chat. We send
@@ -1232,14 +1369,16 @@ async function handleWritingSend(draft) {
     });
 
     if (result.budgetStatus === "soft_block") {
-      showBanner(result.message);
+      showBanner(session.profile.features.scenarios ? ADULT_LIMIT_REACHED : result.message);
+      if (!input.value.trim()) input.value = draft;
       return;
     }
 
     appendMessageToLog("assistant", result.reply, session.profile);
     applyUsageSnapshot(result);
   } catch (err) {
-    showBanner(`Something went wrong: ${err.message}`);
+    if (!input.value.trim()) input.value = draft;
+    showBanner(`Your text wasn't sent (${err.message}). It's back in the box — tap Send to try again.`);
   } finally {
     el("chat-send").disabled = false;
   }
@@ -1249,15 +1388,20 @@ async function handleWritingSend(draft) {
 // roll the month-to-date cost from the Worker into the snapshot, refresh the
 // indicator, and surface the budget-warning banner.
 function applyUsageSnapshot(result) {
+  // Guarded: if the Worker omits costUsd, keep the previous estimate rather
+  // than throwing after the reply is already on screen.
+  const prevCost = (session.state.usageSnapshot && session.state.usageSnapshot.estimatedCostUsd) || 0;
+  const freshCost =
+    result.costUsd && typeof result.costUsd.monthToDateForUser === "number" ? result.costUsd.monthToDateForUser : prevCost;
   session.state.usageSnapshot = {
     ...session.state.usageSnapshot,
     monthKey: new Date().toISOString().slice(0, 7),
-    estimatedCostUsd: result.costUsd.monthToDateForUser,
+    estimatedCostUsd: freshCost,
     lastSyncedAt: new Date().toISOString(),
   };
   renderBudgetIndicator();
   if (result.budgetStatus === "warn") {
-    showBanner("Heads up — you're close to your $10 practice budget for this month.");
+    showBanner(LIMIT_NEAR);
   } else {
     hideBanner();
   }
@@ -1267,7 +1411,7 @@ function applyUsageSnapshot(result) {
 // stateless request and show the review. Nothing is written to history.
 async function handleDebrief() {
   const turns = (session.state.conversation.recentTurns || []).filter(
-    (turn) => turn.role === "user" || turn.role === "assistant"
+    (turn) => !turn.hidden && (turn.role === "user" || turn.role === "assistant")
   );
   const learnerTurns = turns.filter((turn) => turn.role === "user");
   if (learnerTurns.length < 2) {
@@ -1303,14 +1447,14 @@ async function handleDebrief() {
     });
 
     if (result.budgetStatus === "soft_block") {
-      showBanner(result.message);
+      showBanner(session.profile.features.scenarios ? ADULT_LIMIT_REACHED : result.message);
       return;
     }
 
     appendMessageToLog("assistant", result.reply, session.profile);
     applyUsageSnapshot(result);
   } catch (err) {
-    showBanner(`Something went wrong: ${err.message}`);
+    showBanner(`The review couldn't be loaded (${err.message}). Tap Debrief to try again.`);
   } finally {
     debriefInFlight = false;
     el("debrief-btn").disabled = false;

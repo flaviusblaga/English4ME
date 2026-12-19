@@ -4861,3 +4861,22 @@ body.mascot-theme .mascot-avatar.antic-flip,
 /* A <button> does not inherit the text colour, so the reading story titles
    stayed browser-black on the dark card. */
 .lesson-card { color: var(--text); }
+
+/* v122 — adult role-play: the scenario brief stays pinned (collapsible) above
+   the conversation, and its key phrases have Hear / Use like the phrasebank. */
+.scenario-lesson-phrases li { flex-wrap: wrap; }
+.scenario-lesson-phrases .phrase-actions { margin-left: 0; flex-basis: 100%; justify-content: flex-end; }
+.scenario-lesson--pinned { margin-top: 0; }
+.scenario-lesson--pinned > summary { list-style: none; cursor: pointer; }
+.scenario-lesson--pinned > summary::-webkit-details-marker { display: none; }
+.scenario-lesson--pinned > summary h3 { font-size: var(--fs-sm); }
+.scenario-lesson-toggle {
+  margin-left: auto;
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: var(--fs-xs); font-weight: 600;
+  color: var(--text-muted);
+}
+.scenario-lesson-head .scenario-lesson-toggle svg { width: 14px; height: 14px; color: var(--text-muted); transition: transform 0.15s ease; }
+.scenario-lesson--pinned[open] .scenario-lesson-toggle svg { transform: rotate(180deg); }
+/* Brief section labels: --text-faint fell under 4.5:1 in both themes. */
+.scenario-lesson-block h4 { color: var(--text-muted); }

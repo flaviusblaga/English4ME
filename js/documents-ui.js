@@ -48,8 +48,13 @@ export function refreshDocumentsSummary(entry) {
 
   closePanel();
 
+  // Documents belong to a scenario: in free conversation there is nothing to
+  // attach them to, so the uploader isn't offered at all.
+  const manage = el("scenario-documents-manage-btn");
+  if (manage) manage.hidden = !scenarioId;
+
   if (!scenarioId) {
-    label.textContent = "Pick a scenario first, then attach documents for it.";
+    label.textContent = "Documents belong to a scenario. Pick one in Practice, then add your agenda, proposal or notes for it.";
     return;
   }
   if (entry && entry.files && entry.files.length > 0) {

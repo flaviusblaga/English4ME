@@ -238,7 +238,11 @@
 // Bobo, Fizz and Sushi), each with their own voice. The Worker adds the guest to the cast.
 // v121: terms of use page (terms.html), linked from login and the privacy page; the design
 // preview pages are removed from the public site.
-const CACHE_VERSION = "english4me-v121";
+// v122: adult role-play — the practice partner opens the scene; the scenario brief stays
+// pinned with Hear/Use on its phrases; a failed message is taken back out of the history
+// and returned to the box; switching scenario asks first; the chosen CEFR level reaches
+// the AI; documents are offered only for a scenario; adult wording for the monthly limit.
+const CACHE_VERSION = "english4me-v122";
 
 // Critical, visible assets pre-cached on install (before `activate` deletes the
 // previous cache). Without this, a CACHE_VERSION bump left a window with no
