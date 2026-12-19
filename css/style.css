@@ -4898,3 +4898,120 @@ body[data-usertype="adult"] .debrief-score-bars i { background: var(--primary-br
 .debrief-score-val { font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; }
 .debrief-score-avg { font-size: var(--fs-xs); color: var(--text-muted); font-variant-numeric: tabular-nums; }
 .debrief-focus { margin: var(--sp-2) 0 0; font-size: var(--fs-sm); color: var(--text); line-height: 1.45; }
+
+/* =============================================================
+   v124 — adult (Business) screens: Home · Scenarios · Conversation · Improve a text.
+   One clear choice per screen; the old header controls are replaced by a back
+   arrow + title and a single Tools menu. Scoped to the adult profile.
+   ============================================================= */
+body[data-usertype="adult"] #chat-mode-toggle,
+body[data-usertype="adult"] #scenario-select-wrap,
+body[data-usertype="adult"] #phrasebank-btn,
+body[data-usertype="adult"] #progress-pro-btn,
+body[data-usertype="adult"] #documents-btn,
+body[data-usertype="adult"] #debrief-btn,
+body[data-usertype="adult"] #tools-debrief { display: none !important; }
+
+body[data-usertype="adult"] .app-header-actions { flex-wrap: nowrap; align-items: center; }
+.adult-nav { display: flex; align-items: center; gap: 10px; flex: 1 1 auto; min-width: 0; }
+.adult-nav[hidden] { display: none; }
+.adult-nav-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--fs-md);
+  color: var(--text);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+body[data-usertype="adult"] #tools-btn { margin-left: auto; }
+
+/* Home and the scenario library have no input box. */
+body[data-usertype="adult"] #screen-chat[data-adult-view="home"] > .chat-input-row,
+body[data-usertype="adult"] #screen-chat[data-adult-view="scenarios"] > .chat-input-row { display: none; }
+
+.adult-home, .scenario-library { max-width: 640px; margin: 0 auto; padding: var(--sp-4) 0 var(--sp-5, 24px); }
+.adult-home-title { margin: 0; font-family: var(--font-display); font-size: var(--fs-lg); color: var(--text); }
+.adult-home-sub { margin: 4px 0 var(--sp-3); color: var(--text-muted); font-size: var(--fs-sm); }
+.adult-home-cards { display: grid; gap: var(--sp-2); }
+.adult-home-label { margin: var(--sp-4) 0 var(--sp-2); font-size: var(--fs-xs); font-weight: 600; color: var(--text-muted); }
+
+.adult-card {
+  display: flex; align-items: flex-start; gap: 12px;
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg, 12px);
+  background: var(--surface-raised);
+  color: var(--text);
+  font: inherit; text-align: left;
+  cursor: pointer;
+  transition: border-color 0.12s ease, transform 0.12s ease;
+}
+.adult-card:hover { border-color: var(--primary-bright); }
+.adult-card:active { transform: scale(0.99); }
+.adult-card:focus-visible { outline: 2px solid var(--primary-bright); outline-offset: 2px; }
+.adult-card > svg { width: 22px; height: 22px; flex-shrink: 0; margin-top: 1px; color: var(--primary-text, var(--primary)); }
+.adult-card-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.adult-card-title { font-family: var(--font-display); font-weight: 700; font-size: var(--fs-md); color: var(--text); }
+.adult-card-sub { font-size: var(--fs-sm); color: var(--text-muted); line-height: 1.4; }
+.adult-card--row { padding: 12px 16px; }
+.adult-card--row .adult-card-title { font-size: var(--fs-sm); }
+
+.scenario-library-cat { margin: var(--sp-4) 0 var(--sp-2); font-size: var(--fs-sm); font-weight: 700; color: var(--text); }
+.scenario-library-cat:first-child { margin-top: 0; }
+.scenario-library-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: var(--sp-2); }
+.scenario-card { padding: 12px 14px; }
+.scenario-card .adult-card-title { font-size: var(--fs-sm); }
+.scenario-card > svg { width: 18px; height: 18px; }
+
+/* Finish-and-feedback and the tone choice sit just above the input. */
+.adult-finish-row, .writing-tone {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  padding: var(--sp-2) var(--sp-4) 0;
+}
+.adult-finish-row[hidden], .writing-tone[hidden] { display: none; }
+.adult-finish-row { justify-content: flex-end; }
+#adult-finish-btn { display: inline-flex; align-items: center; gap: 6px; }
+#adult-finish-btn svg { width: 16px; height: 16px; }
+.writing-tone-label { font-size: var(--fs-xs); font-weight: 600; color: var(--text-muted); }
+.writing-tone-btn {
+  font: inherit; font-size: var(--fs-xs); font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface-raised);
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.writing-tone-btn--active { background: var(--primary); border-color: var(--primary); color: #fff; }
+.writing-copy-row { display: flex; justify-content: flex-start; margin: -2px 0 10px; }
+
+@media (min-width: 900px) {
+  /* The rail appears only while a tool is open; otherwise one centred column. */
+  body[data-usertype="adult"] #screen-chat {
+    grid-template-rows: auto auto auto auto 1fr auto auto auto;
+    grid-template-areas:
+      "header   header"
+      "tools    rail"
+      "settings rail"
+      "warn     rail"
+      "log      rail"
+      "tone     rail"
+      "finish   rail"
+      "input    rail";
+  }
+  body[data-usertype="adult"] #screen-chat:not(.adult-panel-open) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "header" "tools" "settings" "warn" "log" "tone" "finish" "input";
+  }
+  body[data-usertype="adult"] #screen-chat:not(.adult-panel-open) > #adult-rail { display: none; }
+  body[data-usertype="adult"] #screen-chat > #tools-menu { grid-area: tools; }
+  body[data-usertype="adult"] #screen-chat > #writing-tone { grid-area: tone; }
+  body[data-usertype="adult"] #screen-chat > #adult-finish-row { grid-area: finish; }
+  body[data-usertype="adult"] #screen-chat > #mascot-select-bar,
+  body[data-usertype="adult"] #screen-chat > #gamification-badges-panel { display: none; }
+  body[data-usertype="adult"] #screen-chat > #debug-data-output { grid-column: 1 / -1; }
+  /* Tools is one menu on every width now. */
+  body[data-usertype="adult"] #tools-btn:not([hidden]) { display: inline-flex; }
+  body[data-usertype="adult"] #tools-menu:not([hidden]) { display: flex; }
+  body[data-usertype="adult"] #rail-close:not([hidden]) { display: inline-flex; }
+}

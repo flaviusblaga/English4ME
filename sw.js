@@ -245,7 +245,12 @@
 // v123: adult Debrief scores (fluency, professionalism, vocabulary) and the focus point are
 // saved to the member's Drive state; Progress shows them over time; the AI gets the last
 // three as notes and the next Debrief says whether the last focus improved.
-const CACHE_VERSION = "english4me-v123";
+// v124: adult screens simplified — a home screen with three choices (Practise a
+// conversation, Improve a text, My progress) plus Continue and Free conversation; the
+// scenarios as cards by category; in a conversation only a back arrow, the title, one
+// Tools menu and "Finish and get feedback"; Improve a text gets a tone choice and
+// "Copy polished version"; the monthly cost and the saved-data button are admin-only.
+const CACHE_VERSION = "english4me-v124";
 
 // Critical, visible assets pre-cached on install (before `activate` deletes the
 // previous cache). Without this, a CACHE_VERSION bump left a window with no

@@ -154,6 +154,12 @@
            only), not on the learning header — the parent's own learning zone
            stays free of admin clutter. See #screen-control-panel. -->
       <div class="app-header-actions">
+        <!-- Adult (Business) navigation: a back arrow and the name of the current
+             view (scenario, "Improve a text"...). Hidden for kids/teen. -->
+        <div id="adult-nav" class="adult-nav" hidden>
+          <button id="adult-back-btn" type="button" class="btn btn-small btn-icon" aria-label="Back"><span class="icon-slot" data-icon="arrow-left"></span></button>
+          <span id="adult-nav-title" class="adult-nav-title"></span>
+        </div>
         <div id="chat-mode-toggle" class="chat-mode-toggle" hidden role="group" aria-label="Chat mode">
           <button id="chat-mode-roleplay" type="button" class="chat-mode-btn chat-mode-btn--active" aria-pressed="true">Role-play</button>
           <button id="chat-mode-writing" type="button" class="chat-mode-btn" aria-pressed="false">Writing</button>
@@ -277,6 +283,18 @@
     <p id="budget-warning" class="banner banner-warn" hidden></p>
 
     <div id="chat-log" class="chat-log"></div>
+
+    <!-- Adult: tone choice for "Improve a text", and the end-of-role-play
+         feedback button. Hidden for kids/teen. -->
+    <div id="writing-tone" class="writing-tone" role="group" aria-label="Tone" hidden>
+      <span class="writing-tone-label">Tone</span>
+      <button type="button" class="writing-tone-btn writing-tone-btn--active" data-tone="" aria-pressed="true">Keep it</button>
+      <button type="button" class="writing-tone-btn" data-tone="formal" aria-pressed="false">More formal</button>
+      <button type="button" class="writing-tone-btn" data-tone="friendly" aria-pressed="false">Friendlier</button>
+    </div>
+    <div id="adult-finish-row" class="adult-finish-row" hidden>
+      <button id="adult-finish-btn" type="button" class="btn btn-small"><span class="icon-slot" data-icon="clipboard-list"></span> Finish and get feedback</button>
+    </div>
 
     <footer class="chat-input-row">
       <button id="mic-btn" class="btn btn-small btn-icon" hidden aria-label="Speak"><span class="icon-slot" data-icon="mic"></span></button>

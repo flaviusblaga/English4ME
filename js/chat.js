@@ -23,6 +23,7 @@ import {
   speakLines,
 } from "./voice.js";
 import { buildWeeklyPlan, weeklyPlanItemHtml } from "./weekly-plan.js";
+import { isSuperAdmin } from "./profile.js";
 
 const ROLLING_WINDOW_SIZE = 10; // messages (not turns) sent to the Worker each request
 const MAX_STORED_TURNS = 20; // messages kept in Drive before older ones are dropped
@@ -137,6 +138,11 @@ let listenersInitialized = false; // guards one-time listener attachment across 
 let writingMode = false;
 let defaultChatPlaceholder = ""; // captured from the i18n'd input so toggling back restores it
 let debriefInFlight = false; // guards against a second Debrief while one is running
+// Adult (Business) screens inside the chat screen: "home" (three choices),
+// "scenarios" (the library), "chat" (a role-play or free conversation) and
+// "writing" (Improve a text). Kids/teen never use it (stays null).
+let adultView = null;
+let writingTone = ""; // "" keep the tone | "formal" | "friendly"
 
 // Adult toolkit: exactly ONE panel is open at a time (phrases / progress /
 // documents), never several stacked over the chat. On desktop it shows in the
@@ -148,8 +154,12 @@ const ADULT_TAB_BTNS = { phrases: "phrasebank-btn", progress: "progress-pro-btn"
 
 // Keep this as a single user message (the Worker takes no system override from
 // the client). Explicit output shape so the reply is consistent and copyable.
-const WRITING_EDITOR_PROMPT = (draft) =>
-  `You are a professional Business English editor. Improve the text below for a work context: fix grammar and spelling, make the tone professional and natural, and keep it concise. Do not invent facts or add content the writer did not imply.\n\nReply in exactly this plain-text format, with no markdown symbols:\n\nPOLISHED VERSION\n<the improved text, ready to paste>\n\nNOTES\n- <one short note on a key change>\n- <another>\n- <another, only if useful>\n\nText to improve:\n"""\n${draft}\n"""`;
+const WRITING_TONE_LINES = {
+  formal: " Make the tone more formal and polished than the original.",
+  friendly: " Make the tone warmer and friendlier than the original, while staying professional.",
+};
+const WRITING_EDITOR_PROMPT = (draft, tone = "") =>
+  `You are a professional Business English editor. Improve the text below for a work context: fix grammar and spelling, make the tone professional and natural, and keep it concise.${WRITING_TONE_LINES[tone] || " Keep the writer's own tone."} Do not invent facts or add content the writer did not imply.\n\nReply in exactly this plain-text format, with no markdown symbols:\n\nPOLISHED VERSION\n<the improved text, ready to paste>\n\nNOTES\n- <one short note on a key change>\n- <another>\n- <another, only if useful>\n\nText to improve:\n"""\n${draft}\n"""`;
 
 // Debrief: a coaching review of the learner's English across a finished
 // role-play. Sent the same stateless way — the transcript is embedded in one
@@ -262,6 +272,21 @@ export function initChat({ accessToken, userEmail, displayName, fileId, state, p
     el("chat-mode-roleplay").addEventListener("click", () => setWritingMode(false));
     el("chat-mode-writing").addEventListener("click", () => setWritingMode(true));
     el("debrief-btn").addEventListener("click", handleDebrief);
+    el("adult-finish-btn").addEventListener("click", handleDebrief);
+    el("adult-back-btn").addEventListener("click", () => {
+      if (adultView === "writing") setWritingMode(false);
+      showAdultView("home");
+    });
+    document.querySelectorAll(".writing-tone-btn").forEach((b) =>
+      b.addEventListener("click", () => {
+        writingTone = b.dataset.tone || "";
+        document.querySelectorAll(".writing-tone-btn").forEach((x) => {
+          const on = x === b;
+          x.classList.toggle("writing-tone-btn--active", on);
+          x.setAttribute("aria-pressed", String(on));
+        });
+      })
+    );
     renderPhrasebank();
     // Header tab buttons (desktop) and the mobile Tools items all open the SAME
     // single panel through setActivePanel — one open at a time, no overlap.
@@ -326,7 +351,8 @@ export function initChat({ accessToken, userEmail, displayName, fileId, state, p
   el("voice-gender-select").hidden = !isSpeechSynthesisSupported() || profile.features.mascots;
   // Kids don't need the technical debug button cluttering their header —
   // the parent still has it on their own (adult) profile.
-  el("debug-data-btn").hidden = profile.features.mascots;
+  // Adults other than the admins don't need it either.
+  el("debug-data-btn").hidden = profile.features.mascots || (profile.features.scenarios && !isSuperAdmin(userEmail));
 
   if (profile.features.scenarios) {
     elHidden("chat-mode-toggle", false);
@@ -343,9 +369,9 @@ export function initChat({ accessToken, userEmail, displayName, fileId, state, p
     renderProgressPro();
     // One panel at a time. On desktop the rail shows Phrases by default (so it
     // isn't empty); on phones nothing opens until the member taps a tool.
+    // Nothing open until the member picks a tool (the rail only appears then).
     activePanel = null;
-    const wideLayout = window.matchMedia && window.matchMedia("(min-width: 900px)").matches;
-    setActivePanel(wideLayout ? "phrases" : null);
+    setActivePanel(null);
   } else {
     elHidden("chat-mode-toggle", true);
     elHidden("scenario-select-wrap", true);
@@ -406,8 +432,213 @@ export function initChat({ accessToken, userEmail, displayName, fileId, state, p
     el("gamification-badges-panel").hidden = true;
   }
 
-  // A warm welcome instead of a blank chat (adult only, empty conversation).
-  maybeShowChatWelcome();
+  if (profile.features.scenarios) {
+    showAdultView("home");
+  } else {
+    adultView = null;
+    el("screen-chat").removeAttribute("data-adult-view");
+    elHidden("adult-nav", true);
+    elHidden("adult-finish-row", true);
+    elHidden("writing-tone", true);
+    elHidden("home-btn", false); // the adult screens hide it; kids/teen always have it
+  }
+}
+
+// ---------- Adult screens ----------
+
+function showAdultView(view) {
+  adultView = view;
+  const screen = el("screen-chat");
+  screen.setAttribute("data-adult-view", view);
+  if (activePanel) setActivePanel(activePanel); // a tool panel never outlives its screen
+  hideBanner();
+
+  const inConversation = view === "chat" || view === "writing";
+  elHidden("adult-nav", view === "home");
+  elHidden("tools-btn", !inConversation);
+  elHidden("tools-menu", true);
+  elHidden("home-btn", view !== "home");
+  elHidden("adult-finish-row", view !== "chat");
+  elHidden("writing-tone", view !== "writing");
+  el("tools-btn").setAttribute("aria-expanded", "false");
+
+  const title = el("adult-nav-title");
+  if (view === "scenarios") title.textContent = "Practise a conversation";
+  else if (view === "writing") title.textContent = "Improve a text";
+  else if (view === "chat") {
+    const sc = currentScenarioId && SCENARIOS.find((s) => s.id === currentScenarioId);
+    title.textContent = sc ? sc.label : "Free conversation";
+  }
+
+  if (view === "home") renderAdultHome();
+  else if (view === "scenarios") renderScenarioLibrary();
+}
+
+function adultCard({ icon, title, sub, onClick, extraClass = "" }) {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = `adult-card ${extraClass}`.trim();
+  b.innerHTML = `${icon ? iconSvg(icon) : ""}<span class="adult-card-text"><span class="adult-card-title"></span><span class="adult-card-sub"></span></span>`;
+  b.querySelector(".adult-card-title").textContent = title;
+  b.querySelector(".adult-card-sub").textContent = sub;
+  b.addEventListener("click", onClick);
+  return b;
+}
+
+function renderAdultHome() {
+  const log = el("chat-log");
+  log.innerHTML = "";
+  const name = (session.displayName || "").split(" ")[0];
+  const returning = ((session.state.progress && session.state.progress.totalTurns) || 0) > 0;
+  const wrap = document.createElement("div");
+  wrap.className = "adult-home";
+  const h = document.createElement("h2");
+  h.className = "adult-home-title";
+  h.textContent = `${returning ? "Welcome back" : "Welcome"}${name ? `, ${name}` : ""}`;
+  const sub = document.createElement("p");
+  sub.className = "adult-home-sub";
+  sub.textContent = "What would you like to do?";
+  wrap.append(h, sub);
+
+  const main = document.createElement("div");
+  main.className = "adult-home-cards";
+  main.append(
+    adultCard({
+      icon: "message-circle",
+      title: "Practise a conversation",
+      sub: `${SCENARIOS.length} work situations, with a coach`,
+      onClick: () => showAdultView("scenarios"),
+    }),
+    adultCard({ icon: "pencil", title: "Improve a text", sub: "Polish an email or a message", onClick: openWriting }),
+    adultCard({
+      icon: "chart-column",
+      title: "My progress",
+      sub: "Coach scores and what to work on",
+      onClick: () => setActivePanel("progress"),
+    })
+  );
+  wrap.append(main);
+
+  // Continue: the scenario the member was last in, with their current focus.
+  const lastId = session.state.lastScenarioId;
+  const last = lastId && SCENARIOS.find((s) => s.id === lastId);
+  if (last) {
+    const focus = (storedDebriefs().slice(-1)[0] || {}).focus;
+    const label = document.createElement("p");
+    label.className = "adult-home-label";
+    label.textContent = "Continue";
+    wrap.append(
+      label,
+      adultCard({
+        icon: "play",
+        title: last.label,
+        sub: focus ? `Working on: ${focus}` : "Pick up where you left off",
+        onClick: () => enterScenario(last.id),
+        extraClass: "adult-card--row",
+      })
+    );
+  }
+
+  const freeLabel = document.createElement("p");
+  freeLabel.className = "adult-home-label";
+  freeLabel.textContent = "Or just talk";
+  wrap.append(
+    freeLabel,
+    adultCard({
+      icon: "mic",
+      title: "Free conversation",
+      sub: "Any topic, with light corrections",
+      onClick: () => enterScenario(null),
+      extraClass: "adult-card--row",
+    })
+  );
+  log.append(wrap);
+  log.scrollTop = 0;
+}
+
+function renderScenarioLibrary() {
+  const log = el("chat-log");
+  log.innerHTML = "";
+  const practiced = new Set((session.state.progress && session.state.progress.scenariosPracticed) || []);
+  const wrap = document.createElement("div");
+  wrap.className = "scenario-library";
+  const byCategory = new Map();
+  for (const s of SCENARIOS) {
+    const cat = s.category || "Other";
+    if (!byCategory.has(cat)) byCategory.set(cat, []);
+    byCategory.get(cat).push(s);
+  }
+  for (const [cat, list] of byCategory) {
+    const h = document.createElement("h3");
+    h.className = "scenario-library-cat";
+    h.textContent = cat;
+    const grid = document.createElement("div");
+    grid.className = "scenario-library-grid";
+    for (const s of list) {
+      const lesson = getScenarioLesson(s.id);
+      const done = practiced.has(s.id);
+      const card = adultCard({
+        icon: done ? "circle-check" : null,
+        title: s.label,
+        sub: (lesson && lesson.goal) || "",
+        onClick: () => enterScenario(s.id),
+        extraClass: `scenario-card${done ? " scenario-card--done" : ""}`,
+      });
+      if (done) card.setAttribute("aria-label", `${s.label} (practised)`);
+      grid.append(card);
+    }
+    wrap.append(h, grid);
+  }
+  log.append(wrap);
+  log.scrollTop = 0;
+}
+
+// Open a scenario (or free conversation, id null) in the conversation screen.
+// The same scenario keeps its conversation; another one asks first if there
+// is a conversation to lose (handleScenarioChange).
+function enterScenario(id) {
+  const same = (id || null) === (currentScenarioId || null);
+  if (writingMode) setWritingMode(false);
+  if (same && learnerTurnCount() > 0) {
+    showAdultView("chat");
+    rerenderChatLog();
+    const log = el("chat-log");
+    log.scrollTop = log.scrollHeight;
+    return;
+  }
+  const sel = el("scenario-select");
+  if (sel) sel.value = id || "";
+  const prevView = adultView;
+  adultView = "chat"; // so handleScenarioChange renders for the conversation screen
+  if (handleScenarioChange(id || null) === false) {
+    adultView = prevView;
+    return;
+  }
+  showAdultView("chat");
+}
+
+function openWriting() {
+  setWritingMode(true);
+  showAdultView("writing");
+  el("chat-input").focus();
+}
+
+// "Copy polished version" under an Improve-a-text reply: copies just the text
+// between POLISHED VERSION and NOTES (the whole reply if that shape is missing).
+function addCopyPolishedButton(bubble, reply) {
+  if (!bubble || !session.profile.features.scenarios) return;
+  const m = String(reply).match(/POLISHED VERSION\s*\n([\s\S]*?)(?:\n\s*NOTES\b|$)/);
+  const polished = (m ? m[1] : String(reply)).trim();
+  if (!polished) return;
+  const row = document.createElement("div");
+  row.className = "writing-copy-row";
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "phrase-act phrase-act--primary";
+  btn.innerHTML = `${iconSvg("clipboard-list")} Copy polished version`;
+  btn.addEventListener("click", () => copyPhrase(polished, btn));
+  row.append(btn);
+  bubble.after(row);
 }
 
 function initScenarioSelect() {
@@ -800,10 +1031,15 @@ function removeChatWelcome() {
 // in writing mode.
 function maybeShowChatWelcome() {
   if (!session || !session.profile.features.scenarios || writingMode) return;
+  if (adultView !== "chat" || currentScenarioId) return; // the home screen is the welcome now
   const log = el("chat-log");
-  if (!log || log.querySelector(".chat-welcome")) return; // already shown
-  const turns = (session.state.conversation && session.state.conversation.recentTurns) || [];
-  if (turns.length === 0) renderChatWelcome();
+  if (!log || log.querySelector(".free-conversation-hint")) return;
+  const turns = ((session.state.conversation && session.state.conversation.recentTurns) || []).filter((t) => !t.hidden);
+  if (turns.length > 0) return;
+  const p = document.createElement("div");
+  p.className = "chat-notice free-conversation-hint";
+  p.textContent = "Free conversation — talk about anything: work, plans, your week. Type or use the mic to start; I'll correct lightly as we go.";
+  log.appendChild(p);
 }
 
 function renderBudgetIndicator() {
@@ -1026,7 +1262,11 @@ function renderProgressPro() {
       ${tile(turns, "Practice turns")}
       ${tile(`${practiced.size}/${scenariosTotal}`, "Scenarios practised")}
       ${tile(weekSessions, weekSessions === 1 ? "Session this week" : "Sessions this week")}
-      ${tile(`$${spent.toFixed(2)}`, `used of $${budget.toFixed(0)} this month`)}
+      ${
+        isSuperAdmin(session.userEmail)
+          ? tile(`$${spent.toFixed(2)}`, `used of $${budget.toFixed(0)} this month`)
+          : tile(storedDebriefs().length, storedDebriefs().length === 1 ? "Debrief" : "Debriefs")
+      }
     </div>
     <p class="progress-pro-since">Practising since ${since} · ${activeDays.length} ${activeDays.length === 1 ? "day" : "days"} total</p>
     ${scoresHtml}
@@ -1056,12 +1296,10 @@ function renderProgressPro() {
       if (kind === "scenario") {
         const id = btn.dataset.scenario;
         closeActivePanel();
-        const sel = el("scenario-select");
-        if (sel) sel.value = id;
-        handleScenarioChange(id);
+        enterScenario(id);
       } else if (kind === "writing") {
         closeActivePanel();
-        setWritingMode(true);
+        openWriting();
       } else if (kind === "phrases") {
         setActivePanel("phrases"); // switches the open panel from progress to phrases
       }
@@ -1203,7 +1441,7 @@ function setWritingMode(on) {
   if (on) {
     el("chat-log").innerHTML = "";
     appendSystemNotice(
-      "Writing mode — paste any text and I'll return a polished version plus a few notes. This is separate from your role-play and isn't saved to history."
+      "Paste an email, message or paragraph. You'll get a polished version you can copy, plus a few notes. Pick a tone below if you want it changed. Texts aren't saved."
     );
   } else if (session) {
     rerenderChatLog();
@@ -1415,7 +1653,7 @@ async function handleWritingSend(draft) {
     const result = await sendChatMessage({
       userEmail: session.userEmail,
       profileId: session.profile.id,
-      messages: [{ role: "user", content: WRITING_EDITOR_PROMPT(draft) }],
+      messages: [{ role: "user", content: WRITING_EDITOR_PROMPT(draft, writingTone) }],
       conversationSummary: null,
       scenarioId: null,
       documentContext: null,
@@ -1429,7 +1667,8 @@ async function handleWritingSend(draft) {
       return;
     }
 
-    appendMessageToLog("assistant", result.reply, session.profile);
+    const replyBubble = appendMessageToLog("assistant", result.reply, session.profile);
+    addCopyPolishedButton(replyBubble, result.reply);
     applyUsageSnapshot(result);
   } catch (err) {
     if (!input.value.trim()) input.value = draft;
