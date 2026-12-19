@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy policy · english4Me</title>
+<meta name="description" content="How english4Me handles your family's data.">
+<link rel="icon" href="favicon.ico">
+<style>
+:root{--orange:#FF6B1A;--orange-deep:#C24A08;--cyan:#14B8D4;--ink:#111111;--paper:#FFFFFF;--warm:#FAF8F5;--line:#E3E0DB;--muted:#55524D}
+*{box-sizing:border-box}
+body{margin:0;background:var(--warm);color:var(--ink);font:16px/1.65 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--orange-deep)}
+a:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.w{max-width:760px;margin:0 auto;padding:0 22px}
+header{background:var(--paper);border-bottom:1px solid var(--line)}
+header .w{display:flex;justify-content:space-between;align-items:center;height:60px}
+.wm{font-family:"Plus Jakarta Sans",Inter,system-ui,sans-serif;font-weight:500;text-decoration:none;color:var(--ink);font-size:20px}
+.wm b{font-weight:800}.wm .four{color:var(--orange-deep);font-weight:800}
+nav a{font-size:14px;font-weight:600;margin-left:14px}
+main{padding:40px 0 64px}
+h1{font-family:"Plus Jakarta Sans",Inter,system-ui,sans-serif;font-size:clamp(26px,5vw,36px);line-height:1.2;margin:0 0 6px}
+h2{font-family:"Plus Jakarta Sans",Inter,system-ui,sans-serif;font-size:19px;margin:32px 0 8px}
+.upd{color:var(--muted);font-size:14px;margin:0 0 24px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 20px}
+.card dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 18px;margin:0}
+.card dt{color:var(--muted)}.card dd{margin:0}
+table{width:100%;border-collapse:collapse;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{background:var(--warm);font-weight:600}
+ul{padding-left:20px}li{margin:4px 0}
+hr{border:0;border-top:1px solid var(--line);margin:56px 0 8px}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px;padding:20px 0 40px}
+</style>
+</head>
+<body>
+<header><div class="w">
+  <a class="wm" href="./">english<span class="four">4</span><b>Me</b></a>
+  <nav aria-label="Language"><a href="#en">English</a><a href="#ro">Română</a></nav>
+</div></header>
+
+<main class="w">
+<section id="en" lang="en">
+<h1>Privacy policy</h1>
+<p class="upd">Last updated: 19 December 2026</p>
+
+<h2>Who we are</h2>
+<div class="card"><dl>
+  <dt>Operator</dt><dd>Soulvibes SRL</dd>
+  <dt>Tax ID (CUI)</dt><dd>38467683</dd>
+  <dt>Trade Register</dt><dd>J26/1974/2017</dd>
+  <dt>Registered office</dt><dd>Târgu Mureș, Romania</dd>
+  <dt>Contact</dt><dd><a href="mailto:contact@networth.ro">contact@networth.ro</a></dd>
+</dl></div>
+<p>english4Me is a free, invite-only English-learning app for families. There are no ads, no payments and no selling of data.</p>
+
+<h2>Children</h2>
+<p>Children use english4Me only after a parent or guardian asks us to add them. Adding a child's Google account is done with the parent's agreement, who also chooses the child's school grade and start date. In Romania, a child under 16 can only use an online service like this with a parent's consent (Art. 8 GDPR). A parent can ask us at any time to remove the child.</p>
+
+<h2>What data we process and where it is kept</h2>
+<table>
+<tr><th>Data</th><th>Where</th><th>Why</th></tr>
+<tr><td>Google account email and name, profile picture</td><td>Shown by Google at sign-in; the email is checked against the family allowlist on our server (Cloudflare Worker)</td><td>To let only invited family members in</td></tr>
+<tr><td>Lesson progress, points, level, streaks</td><td>In the user's own Google Drive, in a hidden app folder (appDataFolder). For families who cannot use Drive (e.g. Family Link accounts), on our server in Cloudflare KV</td><td>To continue where you left off, on any device</td></tr>
+<tr><td>Family settings: rewards, child's school grade and start date</td><td>Cloudflare KV, per family</td><td>So every device in the family sees the same settings</td></tr>
+<tr><td>Usage cost counter per user (number of AI requests and their cost)</td><td>Cloudflare KV</td><td>To keep a fair monthly limit per person</td></tr>
+<tr><td>Chat messages with the characters</td><td>Sent to Anthropic (Claude) to get a reply; not stored by us, unless the family has asked for the parent dashboard copy, which is then kept in Cloudflare KV</td><td>To run the conversation practice</td></tr>
+<tr><td>Text read aloud</td><td>Sent to Google Cloud Text-to-Speech through our server</td><td>To play the British voices</td></tr>
+<tr><td>Voice when you press the microphone</td><td>Handled by your browser's speech recognition (in Chrome this is processed by Google)</td><td>To check speaking exercises</td></tr>
+<tr><td>Sign-in token, theme, placement result, sound settings</td><td>Your browser (localStorage), on your device only</td><td>To keep you signed in and remember preferences</td></tr>
+<tr><td>Optional progress report for parents</td><td>A Google Doc created in the child's Drive and shared only with the parents of that family</td><td>So parents can follow progress</td></tr>
+</table>
+<p>We do not ask for and do not store passwords (Google handles sign-in), payment data, addresses or phone numbers.</p>
+
+<h2>Legal basis</h2>
+<ul>
+  <li>Providing the app to invited family members: performance of the service you asked for (Art. 6(1)(b) GDPR); for children, together with the parent's consent (Art. 8 GDPR).</li>
+  <li>Usage limits, security and preventing abuse: legitimate interest (Art. 6(1)(f) GDPR).</li>
+</ul>
+
+<h2>Service providers</h2>
+<ul>
+  <li><strong>Google</strong> – sign-in, Google Drive storage, Text-to-Speech, fonts (fonts.googleapis.com receives your IP address when the app loads).</li>
+  <li><strong>Cloudflare</strong> – our server (Worker) and its key-value storage.</li>
+  <li><strong>Anthropic</strong> – the Claude model that answers in the chat.</li>
+  <li><strong>GitHub Pages</strong> – hosts the app files.</li>
+</ul>
+<p>Some of these providers are in the United States; transfers rely on the EU–US Data Privacy Framework or standard contractual clauses offered by each provider.</p>
+
+<h2>How long we keep data</h2>
+<p>Data in your Google Drive stays under your control; you can delete it at any time from Drive. Data in Cloudflare KV is kept while the family uses the app and deleted when the family asks to leave. Chat messages sent to Anthropic are kept by Anthropic according to its own policy.</p>
+
+<h2>Your rights</h2>
+<p>You can ask for access, correction, deletion, restriction, portability or object to processing, and a parent can exercise these rights for a child. Write to <a href="mailto:contact@networth.ro">contact@networth.ro</a>. You can also complain to the Romanian data protection authority (ANSPDCP, <a href="https://www.dataprotection.ro" target="_blank" rel="noopener">dataprotection.ro</a>).</p>
+</section>
+
+<hr>
+
+<section id="ro" lang="ro">
+<h1>Politica de confidențialitate</h1>
+<p class="upd">Ultima actualizare: 19 decembrie 2026</p>
+
+<h2>Cine suntem</h2>
+<div class="card"><dl>
+  <dt>Operator</dt><dd>Soulvibes SRL</dd>
+  <dt>CUI</dt><dd>38467683</dd>
+  <dt>Nr. Reg. Com.</dt><dd>J26/1974/2017</dd>
+  <dt>Sediu</dt><dd>Târgu Mureș, România</dd>
+  <dt>Contact</dt><dd><a href="mailto:contact@networth.ro">contact@networth.ro</a></dd>
+</dl></div>
+<p>english4Me este o aplicație gratuită de învățat engleza, pentru familii, accesibilă doar pe invitație. Fără reclame, fără plăți, fără vânzare de date.</p>
+
+<h2>Copiii</h2>
+<p>Copiii folosesc english4Me doar după ce un părinte sau tutore ne cere să îi adăugăm. Contul Google al copilului se adaugă cu acordul părintelui, care alege și clasa copilului și data de început. În România, un copil sub 16 ani poate folosi un astfel de serviciu online doar cu acordul părintelui (art. 8 GDPR). Părintele ne poate cere oricând să scoatem copilul.</p>
+
+<h2>Ce date prelucrăm și unde stau</h2>
+<table>
+<tr><th>Date</th><th>Unde</th><th>De ce</th></tr>
+<tr><td>Emailul și numele contului Google, poza de profil</td><td>Afișate de Google la autentificare; emailul e verificat pe serverul nostru (Cloudflare Worker) în lista familiilor invitate</td><td>Ca să intre doar membrii invitați</td></tr>
+<tr><td>Progresul lecțiilor, punctele, nivelul, seriile de zile</td><td>În Google Drive-ul utilizatorului, într-un folder ascuns al aplicației (appDataFolder). Pentru familiile care nu pot folosi Drive (de ex. conturi Family Link), pe serverul nostru, în Cloudflare KV</td><td>Ca să continui de unde ai rămas, pe orice dispozitiv</td></tr>
+<tr><td>Setările familiei: recompense, clasa copilului și data de început</td><td>Cloudflare KV, per familie</td><td>Ca toate dispozitivele familiei să vadă aceleași setări</td></tr>
+<tr><td>Contorul de utilizare per persoană (câte cereri AI și costul lor)</td><td>Cloudflare KV</td><td>Ca să păstrăm o limită lunară corectă</td></tr>
+<tr><td>Mesajele din conversațiile cu personajele</td><td>Trimise la Anthropic (Claude) ca să primească răspuns; nu le stocăm, cu excepția familiilor care au cerut copia pentru tabloul părintelui, păstrată atunci în Cloudflare KV</td><td>Pentru exersarea conversației</td></tr>
+<tr><td>Textul citit cu voce</td><td>Trimis la Google Cloud Text-to-Speech prin serverul nostru</td><td>Pentru vocile britanice</td></tr>
+<tr><td>Vocea, când apeși microfonul</td><td>Procesată de recunoașterea vocală a browserului (în Chrome, de Google)</td><td>Pentru exercițiile de vorbit</td></tr>
+<tr><td>Tokenul de autentificare, tema, rezultatul testului de plasare, setările de sunet</td><td>Browserul tău (localStorage), doar pe dispozitiv</td><td>Ca să rămâi conectat și să-ți păstrăm preferințele</td></tr>
+<tr><td>Raportul opțional de progres pentru părinți</td><td>Un document Google creat în Drive-ul copilului și partajat doar cu părinții din acea familie</td><td>Ca părinții să urmărească progresul</td></tr>
+</table>
+<p>Nu cerem și nu stocăm parole (autentificarea o face Google), date de plată, adrese sau numere de telefon.</p>
+
+<h2>Temeiul legal</h2>
+<ul>
+  <li>Furnizarea aplicației către membrii invitați: executarea serviciului cerut (art. 6(1)(b) GDPR); pentru copii, împreună cu acordul părintelui (art. 8 GDPR).</li>
+  <li>Limitele de utilizare, securitatea și prevenirea abuzului: interes legitim (art. 6(1)(f) GDPR).</li>
+</ul>
+
+<h2>Furnizori</h2>
+<ul>
+  <li><strong>Google</strong> – autentificare, stocare în Google Drive, Text-to-Speech, fonturi (fonts.googleapis.com primește adresa IP la încărcarea aplicației).</li>
+  <li><strong>Cloudflare</strong> – serverul nostru (Worker) și stocarea lui.</li>
+  <li><strong>Anthropic</strong> – modelul Claude care răspunde în conversații.</li>
+  <li><strong>GitHub Pages</strong> – găzduiește fișierele aplicației.</li>
+</ul>
+<p>Unii furnizori sunt în SUA; transferurile se bazează pe Cadrul UE–SUA privind protecția datelor sau pe clauzele contractuale standard oferite de fiecare furnizor.</p>
+
+<h2>Cât păstrăm datele</h2>
+<p>Datele din Google Drive-ul tău rămân sub controlul tău; le poți șterge oricând din Drive. Datele din Cloudflare KV se păstrează cât timp familia folosește aplicația și se șterg când familia cere să se retragă. Mesajele trimise la Anthropic sunt păstrate de Anthropic conform politicii lor.</p>
+
+<h2>Drepturile tale</h2>
+<p>Poți cere acces, rectificare, ștergere, restricționare, portabilitate sau te poți opune prelucrării; părintele poate exercita aceste drepturi pentru copil. Scrie-ne la <a href="mailto:contact@networth.ro">contact@networth.ro</a>. Poți depune și plângere la ANSPDCP (<a href="https://www.dataprotection.ro" target="_blank" rel="noopener">dataprotection.ro</a>).</p>
+</section>
+</main>
+
+<footer><div class="w">english4Me · Soulvibes SRL · <a href="./">Back to the app</a></div></footer>
+</body>
+</html>
