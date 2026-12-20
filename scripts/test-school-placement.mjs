@@ -42,7 +42,7 @@ for (const declared of ALL) {
   if (TEEN_GRADES.includes(declared)) {
     for (let mask = 0; mask < 1 << bands.length; mask++) {
       const results = bands.map((_, i) => Boolean(mask & (1 << i)));
-      check(gradeIndex(placedGrade(declared, results)) >= gradeIndex(TEEN_FLOOR), `${declared}: teen placed below grade 5`);
+      check(gradeIndex(placedGrade(declared, results)) >= gradeIndex(TEEN_FLOOR), `${declared}: teen placed below grade 8`);
     }
   }
 
@@ -62,13 +62,17 @@ for (const declared of ALL) {
 }
 // Example from the spec: a grade 5 child who fails grades 3-4 starts in grade 3.
 check(placedGrade("5", [true, false]) === "3", "grade 5, fails band 3-4 → grade 3");
-check(placedGrade("12", [true, true, true, false]) === "11", "grade 12, fails band 11-12 → grade 11");
-check(placedGrade("9", [false]) === "5", "grade 9, fails the first band → grade 5");
+check(placedGrade("12", [true, true, false]) === "11", "grade 12, fails band 11-12 → grade 11");
+check(placedGrade("9", [false]) === "8", "grade 9, fails the first band → grade 8");
+check(placedGrade("9", [true, false]) === "9", "grade 9, passes grade 8 → grade 9");
+check(JSON.stringify(bandsFor("9")) === '[["8"],["9"]]', "grade 9 is tested on grade 8 and 9");
 check(bandsFor("8")[0][0] === "cp", "a grade 8 child is still tested from the preparatory year");
 // Saved placements from the old test.
 check(placementBelowFloor({ declared: "9", grade: "cp" }, "teen") === true, "teen placed in cp → retake");
 check(placementBelowFloor({ declared: "10", grade: "4" }, "teen") === true, "teen placed in grade 4 → retake");
-check(placementBelowFloor({ declared: "9", grade: "5" }, "teen") === false, "teen in grade 5 stays");
+check(placementBelowFloor({ declared: "9", grade: "5" }, "teen") === true, "teen in grade 5 (v126 test) → retake");
+check(placementBelowFloor({ declared: "9", grade: "7" }, "teen") === true, "teen in grade 7 → retake");
+check(placementBelowFloor({ declared: "9", grade: "8" }, "teen") === false, "teen in grade 8 stays");
 check(placementBelowFloor({ declared: "9", grade: "9" }, "teen") === false, "teen in grade 9 stays");
 check(placementBelowFloor({ declared: "3", grade: "cp" }, "kid") === false, "kid placement untouched");
 check(placementBelowFloor(null, "teen") === false, "no placement → nothing to do");

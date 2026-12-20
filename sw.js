@@ -255,7 +255,9 @@
 // v126: the school placement test never places a high-school student (grade 9-12) below
 // grade 5, and no longer asks them preparatory-year questions; a teen already placed
 // below grade 5 by the old test takes the test again on their next visit.
-const CACHE_VERSION = "english4me-v126";
+// v127: the high-school floor moves from grade 5 to grade 8: a teen who fails the
+// placement test restarts in grade 8; one placed below grade 8 takes the test again.
+const CACHE_VERSION = "english4me-v127";
 
 // Critical, visible assets pre-cached on install (before `activate` deletes the
 // previous cache). Without this, a CACHE_VERSION bump left a window with no

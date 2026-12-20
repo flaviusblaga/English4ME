@@ -816,8 +816,8 @@ async function handleMemberPicked(member) {
   }
   if (!memberSchool) {
     let placed = getMemberSchoolPlacement(member.id);
-    // An older test could place a high-school student as low as the
-    // preparatory year; such a result is dropped and the test taken again.
+    // An older test could place a high-school student below grade 8 (as low
+    // as the preparatory year); such a result is dropped and the test taken again.
     if (placementBelowFloor(placed, member.kind)) {
       clearMemberSchoolPlacement(member.id);
       placed = null;
