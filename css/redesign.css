@@ -13,7 +13,7 @@
 /* ---------- 1. Tokens ---------- */
 :root {
   --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
-  --font-body: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;  /* brand kit v3: Inter for body */
   --r-sm: 12px; --r-md: 14px; --r-lg: 20px; --r-xl: 20px;
   --shadow-sm: 0 1px 0 rgba(13, 38, 41, 0.04), 0 4px 14px -8px rgba(13, 38, 41, 0.12);
   --shadow-md: 0 1px 0 rgba(13, 38, 41, 0.04), 0 10px 30px -12px rgba(13, 38, 41, 0.16);
@@ -295,3 +295,18 @@ body[data-usertype="adult"] .identity-avatar img {
   /* ---- Reading: comfortable measure ---- */
   .reading-body { max-width: 760px; margin-inline: auto; }
 }
+
+/* ---------- Logo v3 (brand kit 22.12.2026) ---------- */
+.login-logo-v3 { display: block; width: min(220px, 60vw); height: auto; }
+.only-dark { display: none !important; }
+:root[data-theme="dark"] .only-dark { display: block !important; }
+:root[data-theme="dark"] .only-light { display: none !important; }
+.app-header-mark { width: 30px; height: 30px; }
+/* Animated login logo (js/logo-anim-v3.js). Static <img>s stay as fallback. */
+.login-logo-anim-v3 { display: none; aspect-ratio: 3020 / 2090; }
+:root .login-brand.logo-anim-pending > img.login-logo-v3 { display: none !important; }
+.logo-anim-pending .login-logo-anim-v3 { display: block; }
+.login-logo-anim-v3 svg { display: block; width: 100%; height: auto; overflow: visible;
+  --lg-text: #0D2629; --lg-sil: transparent; }
+:root[data-theme="dark"] .login-logo-anim-v3 svg { --lg-text: #FFFFFF; --lg-sil: #FFFFFF; }
+.login-logo-anim-v3 svg g { transform-box: fill-box; transform-origin: center; }

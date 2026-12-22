@@ -257,7 +257,7 @@
 // below grade 5 by the old test takes the test again on their next visit.
 // v127: the high-school floor moves from grade 5 to grade 8: a teen who fails the
 // placement test restarts in grade 8; one placed below grade 8 takes the test again.
-const CACHE_VERSION = "english4me-v127";
+const CACHE_VERSION = "english4me-v128";
 
 // Critical, visible assets pre-cached on install (before `activate` deletes the
 // previous cache). Without this, a CACHE_VERSION bump left a window with no
@@ -270,12 +270,15 @@ const PRECACHE = [
   "css/style.css",
   "css/redesign.css",
   "js/app.js",
-  "js/logo-geo.js",
-  "js/logo-anim.js",
   "manifest.webmanifest",
   "assets/brand/mark.svg",
   "assets/brand/logo.svg",
   "assets/brand/logo-white.svg",
+  "assets/brand/logo-stacked.svg",
+  "assets/brand/logo-stacked-white.svg",
+  "assets/brand/favicon.svg",
+  "assets/brand/logo-anim.svg",
+  "js/logo-anim-v3.js",
   "assets/brand/icon-192.png",
   "assets/socatei/bobo-sticker.png",
   "assets/socatei/sushi-sticker.png",
