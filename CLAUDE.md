@@ -37,19 +37,21 @@ phrasebank, scenarios). Invite-only.
   values passed through `escapeHtml(...)`. Chat messages, member names and
   child data already use `textContent` — keep it that way.
 
-## Brand (brand book v1)
-- Colours: **Signal Orange `#FF6B1A`** = action/primary; **Clear Cyan
-  `#14B8D4`** = progress/accent; **Ink `#111111`**, **Paper `#FFFFFF`**, Warm
-  Paper `#FAF8F5`, Line `#E3E0DB`. Orange TEXT on light uses Orange Deep
-  `#C24A08` (AA); primary buttons use **Ink text on Signal Orange** (AA).
-- Tokens live on `:root` in `css/style.css` (semantic `--primary` etc., plus
-  raw `--e4m-*`). Dark mode under `:root[data-theme="dark"]`. Keep token NAMES
+## Brand (five netWORTH ecosystem colours, 26.12.2026)
+- **Bone white `#EDEBE6`** = canvas, it dominates; **navy `#14213D`** = text, logo
+  and a few cards, never a whole screen; **midnight `#10151C`** = dark canvas and
+  text on the blue; **impact blue `#7CC8EA`** = THE action colour (primary buttons,
+  progress, selection); **grey blue `#8492A8`** = english4Me's own shade: borders.
+- Impact blue is never TEXT on bone (no contrast): use `--primary-text` for accent
+  text and icons, `--on-primary` for text on the blue. No orange, no violet.
+  Green / red only signal a right / wrong answer.
+- Tokens live on `:root` in `css/style.css` (semantic `--primary` etc.). Dark mode under `:root[data-theme="dark"]`. Keep token NAMES
   stable. Profile scoping via `body[data-usertype="adult"|"teen"|"child"]`.
 - Fonts: **Plus Jakarta Sans** (display/wordmark/buttons), **Inter** (body),
   JetBrains Mono (small mono labels).
 - Logo assets in `assets/brand/` (mark, logo, logo-white, app-icon, favicon,
   PWA PNG icons). Wordmark is always **english4Me** (lowercase e, bold `4` in
-  orange, bold `Me` in Ink) — never "English4ME".
+  impact blue, bold `Me` in navy) — never "English4ME".
 - Mascots (Bobo/Fizz/Sushi) are kept as illustrations for kids/teen.
 
 ## Language

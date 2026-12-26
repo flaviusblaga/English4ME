@@ -2165,7 +2165,7 @@ function playMascotAntic(avatarEl) {
 // motion.
 function launchConfetti() {
   if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const colors = ["#58cc02", "#1cb0f6", "#ffc800", "#ff4b4b", "#ce82ff", "#ff9600"];
+  const colors = ["#7CC8EA", "#EDEBE6", "#8492A8", "#14213D", "#7CC8EA", "#B9E1F3"];
   for (let i = 0; i < 40; i++) {
     const piece = document.createElement("div");
     piece.className = "confetti-piece";

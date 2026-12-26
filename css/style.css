@@ -23,136 +23,122 @@
   --fs-xs: 0.75rem; --fs-sm: 0.875rem; --fs-base: 1rem; --fs-md: 1.15rem;
   --fs-lg: 1.35rem; --fs-xl: 1.75rem; --fs-2xl: 2.2rem;
   /* shadows — very subtle, slate-tinted (mockup: no heavy shadows) */
-  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
-  --shadow-md: 0 4px 14px rgba(15, 23, 42, 0.06);
-  --shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.08);
+  --shadow-sm: 0 1px 2px rgba(20, 33, 61, 0.04);
+  --shadow-md: 0 4px 14px rgba(20, 33, 61, 0.06);
+  --shadow-lg: 0 12px 32px rgba(20, 33, 61, 0.08);
   /* motion */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 
-  /* 13.12.2026: paleta Peers v4 (în ton cu logo-ul e-Socatel) — apricot ars #0D2629 =
-     acțiune, Raven Teal #0D2629 = cerneală, seagrass = progres. Numele vechi rămân.
-     colour system — english4Me brand (brand book v1): Signal Orange is the
-     action/primary, Clear Cyan is progress/accent, on Ink + Paper neutrals.
-     Variable NAMES are unchanged (--primary now carries orange) so no selector
-     or JS reference breaks. The raw brand tokens are mirrored as --e4m-* below. */
-  --backdrop: #E4E9E6;        /* Canvas — behind the phone column */
-  --surface: #F2F5F3;         /* Warm Paper — screen canvas */
-  --surface-raised: #FFFFFF;  /* Paper — cards */
-  --surface-tint: #FFFFFF;    /* panels */
-  --line: #DCE3E0;            /* Line — borders, separators */
-  --line-strong: #C3CEC9;
-  --text: #0D2629;            /* Raven Teal ink (Peers v4) */
-  --text-muted: #4D615C;      /* readable secondary text */
-  --text-faint: #7E918C;      /* Muted — inactive nav / labels */
+  /* Colour system, 26.12.2026: the five netWORTH ecosystem colours.
+       bone white  #EDEBE6  canvas (dominates)
+       navy blue   #14213D  text, logo and a few cards, never a whole screen
+       midnight    #10151C  dark theme canvas, text on the blue
+       impact blue #7CC8EA  THE action colour: primary buttons, progress, "you"
+       grey blue   #8492A8  english4Me's own shade: borders, lines
+     Impact blue has no contrast as TEXT on bone: text on light is navy, text on
+     the blue is --on-primary (midnight). Green and red stay only as the
+     right / wrong answer signal. Older token NAMES are kept on purpose. */
+  --backdrop: #E0DDD6;        /* behind the phone column */
+  --surface: #EDEBE6;         /* bone: screen canvas */
+  --surface-raised: #FAF9F7;  /* cards: lighter bone */
+  --surface-tint: #FAF9F7;    /* panels */
+  --line: #D3D5D9;            /* hairlines (grey blue, thinned) */
+  --line-strong: #8492A8;     /* grey blue: visible borders */
+  --text: #14213D;            /* navy ink */
+  --text-muted: #4F5868;
+  --text-faint: #5C6577;      /* inactive nav / small notes, still 4.5:1 on bone */
 
-  --primary: #0D2629;         /* Signal Orange — action: primary buttons, logo */
-  --primary-dark: #071618;    /* Orange Deep — hover/pressed, orange text on light */
-  --primary-bright: #5E7A73;  /* lighter orange — gradient ends, warm accents */
-  --primary-soft: #DCE6E3;    /* Orange Tint — chip / card bg */
-  --primary-tint: #EEF3F1;    /* subtle orange panel wash */
-  --secondary: #5E7A73;       /* Clear Cyan — progress, active states, "Me" */
-  --highlight: #9DB2A9;       /* light orange — featured borders, warm highlights */
-  --star-gold: #f4b400;       /* filled reward stars */
+  --primary: #7CC8EA;         /* impact blue: action */
+  --on-primary: #10151C;      /* text and icons on the blue */
+  --primary-dark: #14213D;    /* accent text on a soft blue chip */
+  --primary-bright: #8492A8;  /* quiet accents, hover borders */
+  --primary-soft: #D5E8F1;    /* soft blue: chips, selected */
+  --primary-tint: #E6EEF1;    /* faint blue panel wash */
+  --secondary: #8492A8;
+  --highlight: #8492A8;       /* featured borders */
+  --star-gold: #7CC8EA;       /* filled reward stars */
+  --star-line: #14213D;       /* their outline */
+  --navy: #14213D;            /* the navy card (daily practice), both themes */
+  --on-navy: #EDEBE6;
 
-  /* raw brand tokens, verbatim from the brand book (mirror of the semantic set) */
-  --e4m-orange: #0D2629; --e4m-orange-deep: #071618; --e4m-orange-tint: #DCE6E3;
-  --e4m-cyan: #5E7A73;   --e4m-cyan-deep: #4D615C;   --e4m-cyan-tint: #E1E9E5;
-  --e4m-ink: #0D2629;    --e4m-paper: #FFFFFF;       --e4m-warm: #F2F5F3;
-  --e4m-line: #E3E0DB;   --e4m-muted: #8A8580;
+  --success: #1F7F58;
+  --success-soft: #D5EADF;
+  --success-text: #17603F;
+  --danger: #C53B3B;
+  --danger-soft: #F5DEDC;
+  --danger-text: #9C2424;
 
-  --success: #10b981;
-  --success-soft: #d1fae5;
-  --success-text: #047857;
-  --danger: #ef4444;
-  --danger-soft: #fee2e2;
-  --danger-text: #b91c1c;
+  /* status chips: points + streak */
+  --chip-warm-bg: #D5E8F1;    /* points */
+  --chip-warm-text: #14213D;
+  --chip-hot-bg: #D5E8F1;     /* streak */
+  --chip-hot-text: #14213D;
 
-  /* warm status chips — points (amber) + streak (orange) */
-  --chip-warm-bg: #E1E9E5;    /* points */
-  --chip-warm-text: #0D2629;
-  --chip-hot-bg: #FDE6D6;     /* streak — singurul accent apricot mic */
-  --chip-hot-text: #A8461A;
-
-  /* accents — profile-card tints, confetti, lesson nodes. --kid-purple keeps its
-     NAME but now carries the brand Signal Orange primary, so every
-     "current/primary" accent that referenced it turns orange; --kid-teal carries
-     Clear Cyan. The yellow/pink/blue stay as playful accents for the kid screens. */
-  --kid-purple: #0D2629; --kid-purple-dark: #071618;
-  --kid-coral: #0D2629;  --kid-coral-dark: #071618;
-  --kid-teal: #5E7A73;   --kid-teal-dark: #4D615C;
-  --kid-yellow: #fbbf24; --kid-yellow-dark: #f59e0b;
-  --kid-pink: #f472b6;   --kid-pink-dark: #ec4899;
-  --kid-blue: #38bdf8;   --kid-blue-dark: #0ea5e9;
+  /* accents used by the kid screens (names are historical) */
+  --kid-purple: #7CC8EA; --kid-purple-dark: #14213D;
+  --kid-coral: #14213D;  --kid-coral-dark: #14213D;
+  --kid-teal: #4F5868;   --kid-teal-dark: #14213D;
+  --kid-yellow: #7CC8EA; --kid-yellow-dark: #8492A8;
+  --kid-pink: #8492A8;   --kid-pink-dark: #14213D;
+  --kid-blue: #7CC8EA;   --kid-blue-dark: #8492A8;
 
   /* tint backgrounds for the round icon tiles */
-  --tile-coral: #DCE6E3; --tile-blue: #E1E9E5; --tile-green: #d1fae5; --tile-yellow: #fef3c7;
+  --tile-coral: #D5E8F1; --tile-blue: #DEE2E8; --tile-green: #D5E8F1; --tile-yellow: #DEE2E8;
 }
 
 /* ---------- Dark mode ----------
-   Follows the viewer's system setting (no toggle, no JS). The UI is almost
-   entirely token-driven, so overriding the semantic tokens flips the whole
-   app; only a handful of literal whites (now → --surface-raised) and a few
-   accent-text-on-soft-chip pairs (redefined below as dark-bg + light-text)
-   need care. --primary stays teal-600 so white button text keeps its contrast;
-   for teal ACCENT TEXT that would be too dark on a dark surface, --primary-text
-   gives a brighter teal used by the small pills.
-   NOTE: authored without a live render — verify on a real device and iterate. */
+   Overriding the semantic tokens flips the whole app; accent text and icons use
+   --primary-text (navy on light, impact blue on dark). */
 :root {
-  /* orange ACCENT TEXT on a light surface uses Orange Deep so it passes AA
-     (Signal Orange on white is only 2.9:1). Buttons keep Signal Orange. */
-  --primary-text: #2F5A55;
-  --accent-text: #5E7A73;      /* seagrass — headline accent word */
+  --primary-text: #14213D;
+  --accent-text: #556279;      /* grey blue, deepened for text: headline accent word */
 }
 /* Dark palette. Keyed off <html data-theme="dark">, which an inline <head>
    script sets before first paint from the saved preference or, when there is
    none, the system setting (prefers-color-scheme) — so the app follows the
    phone by default but a manual toggle can override it. */
 :root[data-theme="dark"] {
-  --backdrop: #000000;         /* behind the phone column */
-  --surface: #07090A;          /* screen canvas — warm near-black (Ink family) */
-  --surface-raised: #111A1C;   /* cards */
-  --surface-tint: #111A1C;     /* panels */
-  --line: #1F2D2F;
-  --line-strong: #2E4144;
-  --text: #EEF3F1;             /* near-Paper on Ink */
-  --text-muted: #9DB2A9;       /* brighter than light's muted, for dark bg */
-  --text-faint: #6E8580;       /* inactive nav / labels */
+  --backdrop: #0A0D12;
+  --surface: #10151C;          /* midnight */
+  --surface-raised: #19212D;   /* cards */
+  --surface-tint: #19212D;
+  --line: #2B3545;
+  --line-strong: #5C6A80;      /* grey blue, lowered */
+  --text: #EDEBE6;             /* bone */
+  --text-muted: #B4B9C6;
+  --text-faint: #98A1B1;
 
-  /* Orange accents on dark: buttons keep Signal Orange; orange TEXT on a dark
-     surface uses a lighter orange for contrast → --primary-text. */
-  --primary-text: #9DB2A9;
-  --accent-text: #9DB2A9;
-  --primary: #357A75;          /* teal luminos — butoane pe fundal negru (alb 5:1) */
-  --primary-dark: #2C6A66;
-  --primary-bright: #9DB2A9;     /* light orange, for accent text on dark */
-  --primary-soft: #16302F;     /* dark orange chip bg */
-  --primary-tint: #0F2122;     /* subtler dark orange panel */
+  --primary-text: #7CC8EA;
+  --accent-text: #7CC8EA;
+  --primary: #7CC8EA;
+  --primary-dark: #7CC8EA;
+  --primary-bright: #8492A8;
+  --primary-soft: #1D3546;
+  --primary-tint: #18232F;
+  --star-line: #7CC8EA;
 
-  --success-soft: #0b3b30;
-  --success-text: #6ee7b7;     /* green-300 */
-  --danger-soft: #45211f;
-  --danger-text: #fca5a5;      /* red-300 */
+  --success-soft: #12352A;
+  --success-text: #7FDCB5;
+  --danger-soft: #402023;
+  --danger-text: #F6AFAB;
 
-  /* warm status chips → dark bg + light text */
-  --chip-warm-bg: #16302F;  --chip-warm-text: #C9D8D2;   /* points  */
-  --chip-hot-bg: #16302F;   --chip-hot-text: #C9D8D2;    /* streak  */
+  --chip-warm-bg: #1D3546;  --chip-warm-text: #D9EAF3;   /* points  */
+  --chip-hot-bg: #1D3546;   --chip-hot-text: #D9EAF3;    /* streak  */
 
-  /* round icon-tile tints, darkened */
-  --tile-coral: #16302F; --tile-blue: #13292B; --tile-green: #0e3b2e; --tile-yellow: #3a2f10;
+  --kid-purple-dark: #EDEBE6;
+  --kid-coral: #EDEBE6;
+  --kid-teal: #B4B9C6;
 
-  /* shadows: slate-tinted ones vanish on dark — use deeper black */
+  --tile-coral: #1D3546; --tile-blue: #242F3F; --tile-green: #1D3546; --tile-yellow: #242F3F;
+
+  /* shadows: navy-tinted ones vanish on dark, use deeper black */
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.45);
   --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.55);
   --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.65);
 }
 
-/* A few cards use literal light gradients rather than tokens, so they need an
-   explicit dark counterpart to avoid staying bright. */
-:root[data-theme="dark"] .streak-card {
-  background: linear-gradient(135deg, #33280f, #331f14);
-  border-color: #4a3a1a;
-}
-:root[data-theme="dark"] .streak-dot { background: #ffffff1f; border-color: #7a5a30; }
+/* The tinted cards sit on the plain card colour in dark. */
+:root[data-theme="dark"] .streak-card { background: var(--surface-raised); border-color: var(--line); }
 :root[data-theme="dark"] .dyk-card--featured { background: var(--surface-raised); }
 
 /* The shared entry screens (login, profile picker, placement, level-picker) use
@@ -161,7 +147,7 @@
 :root[data-theme="dark"] body[data-usertype="teen"] #screen-parent-view,
 :root[data-theme="dark"] body[data-usertype="teen"] #screen-reading {
   background:
-    linear-gradient(rgba(7, 9, 10, 0.88), rgba(7, 9, 10, 0.95)),
+    linear-gradient(rgba(16, 21, 28, 0.88), rgba(16, 21, 28, 0.95)),
     url("../assets/socatei/login-scene.svg") center top / cover no-repeat fixed,
     var(--surface);
 }
@@ -203,7 +189,7 @@ h1, h2, h3, h4 {
    keyboard and switch-access users always do. Elements that set their own
    focus style (e.g. #chat-input) override this via higher specificity. */
 :focus-visible {
-  outline: 3px solid var(--primary);
+  outline: 3px solid var(--primary-text);
   outline-offset: 2px;
 }
 
@@ -280,13 +266,13 @@ h1, h2, h3, h4 {
 
 .btn-primary {
   background: var(--primary);
-  color: #fff; /* white on the teal primary (light #0D2629, dark #357A75) */
-  box-shadow: 0 6px 16px rgba(94, 122, 115, 0.34);
+  color: var(--on-primary);
+  box-shadow: 0 6px 16px rgba(132, 146, 168, 0.34);
 }
 
 .btn-primary:not(:disabled):active {
   transform: translateY(1px) scale(0.98);
-  box-shadow: 0 3px 10px rgba(94, 122, 115, 0.30);
+  box-shadow: 0 3px 10px rgba(132, 146, 168, 0.30);
 }
 
 .btn-primary:disabled {
@@ -366,7 +352,7 @@ body.mascot-theme .btn-primary {
   gap: 2px;
   background: var(--surface-raised);
   border-top: 1px solid var(--line);
-  box-shadow: 0 -4px 20px rgba(16, 74, 88, 0.08);
+  box-shadow: 0 -4px 20px rgba(20, 33, 61, 0.08);
   padding: 8px 8px calc(10px + env(safe-area-inset-bottom, 0px));
 }
 
@@ -589,7 +575,7 @@ body.mascot-theme .btn-primary {
 .admin-panel {
   position: fixed; inset: 0; z-index: 60;
   display: flex; align-items: center; justify-content: center;
-  padding: var(--sp-4); background: rgba(8, 32, 44, 0.55);
+  padding: var(--sp-4); background: rgba(16, 21, 28, 0.55);
 }
 .admin-panel[hidden] { display: none; }
 
@@ -597,7 +583,7 @@ body.mascot-theme .btn-primary {
 .session-error {
   position: fixed; inset: 0; z-index: 80;
   display: flex; align-items: center; justify-content: center;
-  padding: var(--sp-4); background: rgba(8, 32, 44, 0.55);
+  padding: var(--sp-4); background: rgba(16, 21, 28, 0.55);
 }
 .session-error[hidden] { display: none; }
 .session-error-box {
@@ -624,7 +610,7 @@ body.mascot-theme .btn-primary {
 .admin-panel-box {
   width: min(460px, 100%); max-height: 88vh; overflow-y: auto;
   padding: var(--sp-4); border-radius: var(--r-lg);
-  background: var(--surface-raised); box-shadow: 0 18px 40px rgba(8, 32, 44, 0.35);
+  background: var(--surface-raised); box-shadow: 0 18px 40px rgba(16, 21, 28, 0.35);
 }
 .admin-panel-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--sp-3); }
 .admin-panel-head h2 { font-size: 1.2rem; }
@@ -657,7 +643,7 @@ body.mascot-theme .btn-primary {
   align-items: center;
   justify-content: center;
   padding: var(--sp-4);
-  background: rgba(8, 32, 44, 0.55);
+  background: rgba(16, 21, 28, 0.55);
 }
 .avatar-picker[hidden] {
   display: none; /* [hidden] alone loses to display:flex */
@@ -670,7 +656,7 @@ body.mascot-theme .btn-primary {
   padding: var(--sp-4);
   border-radius: var(--r-lg);
   background: var(--surface-raised);
-  box-shadow: 0 18px 40px rgba(8, 32, 44, 0.35);
+  box-shadow: 0 18px 40px rgba(16, 21, 28, 0.35);
   text-align: center;
 }
 .avatar-picker-panel h2 {
@@ -701,7 +687,7 @@ body.mascot-theme .btn-primary {
   width: auto;
   height: 92px;
   object-fit: contain;
-  filter: drop-shadow(0 4px 6px rgba(16, 74, 88, 0.28));
+  filter: drop-shadow(0 4px 6px rgba(20, 33, 61, 0.28));
 }
 .avatar-choice span {
   font-family: var(--font-display);
@@ -813,7 +799,7 @@ body.mascot-theme .btn-primary {
    hidden via font-size:0; the tick is the ::after grid item, centred). */
 .lesson-node--done .lesson-node-circle {
   background: var(--success);
-  outline-color: #bbf7d0;
+  outline-color: var(--success-soft);
   border-color: #fff;
   font-size: 0;
 }
@@ -824,15 +810,15 @@ body.mascot-theme .btn-primary {
 
 .lesson-node--current .lesson-node-circle {
   background: var(--primary);
-  color: #fff;
+  color: var(--on-primary);
   outline-color: var(--primary-soft);
-  box-shadow: 0 0 0 6px rgba(94, 122, 115, 0.18), var(--shadow-md);
+  box-shadow: 0 0 0 6px rgba(132, 146, 168, 0.18), var(--shadow-md);
   animation: node-pulse 1.8s var(--ease-out) infinite;
 }
 
 @keyframes node-pulse {
-  0%, 100% { box-shadow: 0 0 0 6px rgba(94, 122, 115, 0.18), var(--shadow-md); }
-  50%      { box-shadow: 0 0 0 13px rgba(94, 122, 115, 0.07), var(--shadow-md); }
+  0%, 100% { box-shadow: 0 0 0 6px rgba(132, 146, 168, 0.18), var(--shadow-md); }
+  50%      { box-shadow: 0 0 0 13px rgba(132, 146, 168, 0.07), var(--shadow-md); }
 }
 
 .lesson-node-label {
@@ -924,7 +910,7 @@ body.mascot-theme .app-header {
   border-radius: 50%;
   flex-shrink: 0;
   background: var(--primary);
-  color: #fff;
+  color: var(--on-primary);
   display: grid;
   place-items: center;
   font-weight: 800;
@@ -1031,7 +1017,7 @@ body.mascot-theme .identity-avatar {
 }
 .chat-mode-btn--active {
   background: var(--primary);
-  color: #fff;
+  color: var(--on-primary);
 }
 
 /* ===================== Adult "premium dashboard" theme =====================
@@ -1048,8 +1034,8 @@ body[data-usertype="adult"] .app-header-top { padding-top: 40px; }
 body[data-usertype="adult"] .app-identity { gap: var(--sp-3); }
 body[data-usertype="adult"] .identity-avatar {
   width: 54px; height: 54px; overflow: hidden;
-  background: radial-gradient(circle at 50% 35%, #d5f2ee, #b9e8e1);
-  box-shadow: 0 0 0 2px rgba(94, 122, 115, 0.35), var(--shadow-sm);
+  background: var(--primary-soft);
+  box-shadow: 0 0 0 2px rgba(132, 146, 168, 0.35), var(--shadow-sm);
 }
 body[data-usertype="adult"] .identity-avatar img {
   width: 100%; height: 100%; object-fit: cover; object-position: top center;
@@ -1060,8 +1046,8 @@ body[data-usertype="adult"] .profile-tag { color: var(--text-muted); }
 /* usage read-out as a soft teal pill */
 body[data-usertype="adult"] .budget-indicator {
   color: var(--primary-dark);
-  background: rgba(94, 122, 115, 0.08);
-  border: 1px solid rgba(94, 122, 115, 0.25);
+  background: rgba(132, 146, 168, 0.08);
+  border: 1px solid rgba(132, 146, 168, 0.25);
   border-radius: 999px;
   padding: 6px 12px;
   font-weight: 600;
@@ -1099,7 +1085,7 @@ body[data-usertype="adult"] .chat-mode-toggle {
 }
 body[data-usertype="adult"] .chat-mode-btn--active {
   background: var(--primary);
-  color: #fff;
+  color: var(--on-primary);
 }
 
 /* ---- Adult header tidy-up: from a "morman" to clear sections ----
@@ -1204,7 +1190,7 @@ body[data-usertype="adult"] .budget-indicator { display: none; }
 .usage-card .usage-val b { font-family: var(--font-display); font-weight: 700; font-size: 1.5rem; color: var(--text); }
 .usage-card .usage-val small { color: var(--text-muted); font-weight: 500; font-size: 0.95rem; }
 .usage-card .usage-bar { height: 6px; background: var(--line); border-radius: 6px; overflow: hidden; }
-.usage-card .usage-bar > i { display: block; height: 100%; width: 0%; background: linear-gradient(90deg, var(--primary), var(--primary-bright)); transition: width 400ms var(--ease-out); }
+.usage-card .usage-bar > i { display: block; height: 100%; width: 0%; background: var(--primary); transition: width 400ms var(--ease-out); }
 /* the percent ring — conic fill driven by --pct set in JS */
 .usage-card .usage-ring {
   width: 66px; height: 66px; border-radius: 50%; flex-shrink: 0;
@@ -1268,7 +1254,7 @@ body[data-usertype="adult"] .budget-indicator { display: none; }
 .admin-entry-btn {
   display: flex; align-items: center; gap: var(--sp-3);
   width: 100%; margin-top: var(--sp-4); padding: 12px 16px;
-  background: var(--surface-raised); border: 1.5px dashed var(--primary);
+  background: var(--surface-raised); border: 1.5px dashed var(--line-strong);
   border-radius: var(--r-xl); box-shadow: var(--shadow-sm);
   cursor: pointer; font: inherit; color: var(--text); text-align: left;
   transition: transform 120ms var(--ease-out);
@@ -1307,8 +1293,8 @@ body[data-usertype="adult"] .budget-indicator { display: none; }
 .gamification-badge-chip {
   padding: 0.35rem 0.75rem;
   border-radius: var(--r-pill);
-  background: rgba(94, 122, 115, 0.08);
-  border: 1px solid rgba(94, 122, 115, 0.28);
+  background: rgba(132, 146, 168, 0.08);
+  border: 1px solid rgba(132, 146, 168, 0.28);
   color: var(--text);
   font-size: var(--fs-xs);
   font-weight: 700;
@@ -1383,7 +1369,7 @@ body[data-usertype="adult"] .budget-indicator { display: none; }
   line-height: 1.45;
   color: var(--text-muted);
 }
-.phrasebank-intro svg { width: 16px; height: 16px; vertical-align: -3px; color: var(--primary); }
+.phrasebank-intro svg { width: 16px; height: 16px; vertical-align: -3px; color: var(--primary-text); }
 .phrasebank-group-name { display: inline-flex; align-items: center; gap: 8px; }
 .phrasebank-group-emoji { font-size: 1.05rem; }
 
@@ -1422,10 +1408,10 @@ body[data-usertype="adult"] .budget-indicator { display: none; }
   letter-spacing: 0.03em;
   padding: 3px 9px;
   border-radius: 999px;
-  border: 1px solid var(--primary);
+  border: 1px solid var(--line-strong);
   color: var(--primary-text, var(--primary-dark));
 }
-.phrase-reg--direct { border-color: var(--secondary); color: var(--secondary); }
+.phrase-reg--direct { border-color: var(--line-strong); color: var(--text-muted); }
 .phrase-actions { display: flex; gap: 6px; margin-left: auto; }
 .phrase-act {
   display: inline-flex;
@@ -1447,14 +1433,14 @@ body[data-usertype="adult"] .budget-indicator { display: none; }
 .phrase-act--primary {
   background: var(--primary);
   border-color: var(--primary);
-  color: #fff;
+  color: var(--on-primary);
 }
 body[data-usertype="adult"] .phrase-act--primary {
   background: var(--primary);
   border-color: var(--primary);
-  color: #fff;
+  color: var(--on-primary);
 }
-.phrase-act--copied { background: var(--primary); border-color: var(--primary); color: #fff; }
+.phrase-act--copied { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
 
 /* ===================== Adult chat welcome / empty-state ===================== */
 .chat-welcome {
@@ -1531,7 +1517,7 @@ body[data-usertype="adult"] .chat-welcome-chip:hover { background: var(--primary
 body[data-usertype="adult"] .scenario-lesson-start {
   background: var(--primary);
   border-color: var(--primary);
-  color: #fff;
+  color: var(--on-primary);
 }
 
 /* ===================== Progress panel (adult) ===================== */
@@ -1595,9 +1581,9 @@ body[data-usertype="adult"] .scenario-lesson-start {
   border-bottom: 1px solid var(--line);
 }
 .progress-pro-cov:last-child { border-bottom: none; }
-.progress-pro-cov svg { width: 18px; height: 18px; color: var(--primary); flex-shrink: 0; }
+.progress-pro-cov svg { width: 18px; height: 18px; color: var(--primary-text); flex-shrink: 0; }
 .progress-pro-cov--done { color: var(--text); font-weight: 600; }
-body[data-usertype="adult"] .progress-pro-cov--done svg { color: var(--primary-bright); }
+body[data-usertype="adult"] .progress-pro-cov--done svg { color: var(--primary-text); }
 
 /* CEFR self-assessment row */
 .progress-pro-cefr {
@@ -1641,7 +1627,7 @@ body[data-usertype="adult"] .progress-pro-cov--done svg { color: var(--primary-b
 body[data-usertype="adult"] .weekly-plan-action {
   background: var(--primary);
   border-color: var(--primary);
-  color: #fff;
+  color: var(--on-primary);
 }
 
 /* Competency snapshot — scenario coverage by professional area */
@@ -1675,7 +1661,6 @@ body[data-usertype="adult"] .weekly-plan-action {
   border-radius: 999px;
   background: var(--primary);
 }
-body[data-usertype="adult"] .progress-pro-comp-bar i { background: var(--primary-bright); }
 
 /* The adult toolkit wrapper is a layout no-op everywhere EXCEPT the desktop
    adult layout below. display:contents means the <aside> box isn't rendered —
@@ -1705,7 +1690,7 @@ body[data-usertype="adult"] .progress-pro-comp-bar i { background: var(--primary
    the rail is currently displaying. */
 body[data-usertype="adult"] .tool-tab--active {
   background: var(--primary);
-  color: #fff;
+  color: var(--on-primary);
   border-color: var(--primary);
 }
 
@@ -1820,8 +1805,8 @@ body[data-usertype="adult"] .tool-tab--active {
 #screen-level-picker,
 #screen-placement {
   background:
-    radial-gradient(1100px 620px at 15% -12%, rgba(94, 122, 115, 0.10), transparent 60%),
-    radial-gradient(900px 520px at 95% 112%, rgba(157, 178, 169, 0.10), transparent 58%),
+    radial-gradient(1100px 620px at 15% -12%, rgba(132, 146, 168, 0.10), transparent 60%),
+    radial-gradient(900px 520px at 95% 112%, rgba(124, 200, 234, 0.10), transparent 58%),
     var(--surface);
 }
 :root[data-theme="dark"] #screen-login,
@@ -1829,13 +1814,13 @@ body[data-usertype="adult"] .tool-tab--active {
 :root[data-theme="dark"] #screen-level-picker,
 :root[data-theme="dark"] #screen-placement {
   background:
-    radial-gradient(1100px 620px at 15% -12%, rgba(94, 122, 115, 0.20), transparent 60%),
-    radial-gradient(900px 520px at 95% 112%, rgba(157, 178, 169, 0.16), transparent 58%),
-    linear-gradient(165deg, #0D2629 0%, #07090A 100%);
+    radial-gradient(1100px 620px at 15% -12%, rgba(132, 146, 168, 0.20), transparent 60%),
+    radial-gradient(900px 520px at 95% 112%, rgba(124, 200, 234, 0.10), transparent 58%),
+    linear-gradient(165deg, #18212E 0%, #10151C 100%);
 }
 /* A soft orange glow so the app logo reads as a premium mark in either theme. */
 #screen-login .login-logo {
-  filter: drop-shadow(0 6px 22px rgba(94, 122, 115, 0.40));
+  filter: drop-shadow(0 6px 22px rgba(132, 146, 168, 0.40));
 }
 
 .login-card {
@@ -1891,8 +1876,7 @@ body[data-usertype="adult"] .tool-tab--active {
   margin: 0;
 }
 .wordmark .wm-en { color: var(--text); font-weight: 500; }
-.wordmark .wm-4 { color: #C2551F; font-weight: 800; }   /* apricot doar ca în logo */
-:root[data-theme="dark"] .wordmark .wm-4 { color: #F7934C; }
+.wordmark .wm-4 { color: var(--accent-text); font-weight: 800; }
 .wordmark .wm-me { color: var(--text); font-weight: 800; }
 
 /* Small uppercase mono eyebrow above the headline — the premium "product line"
@@ -1951,7 +1935,7 @@ body[data-usertype="adult"] .tool-tab--active {
   margin-top: var(--sp-3);
   background: transparent;
   color: var(--primary-text);
-  border: 1.5px solid var(--primary);
+  border: 1.5px solid var(--line-strong);
   border-radius: var(--r-lg);
   box-shadow: none;
   font-weight: 600;
@@ -2048,9 +2032,8 @@ body[data-usertype="adult"] .tool-tab--active {
   background: var(--primary-soft); color: var(--primary-text);
 }
 .section-ico .icon { width: 26px; height: 26px; }
-.section-card--teen .section-ico { background: var(--tile-blue); color: var(--secondary); }
-.section-card--kid .section-ico { background: #ffe6f2; color: var(--kid-pink-dark); }
-:root[data-theme="dark"] .section-card--kid .section-ico { background: #3a1f30; color: #f9a8d4; }
+.section-card--teen .section-ico { background: var(--tile-blue); color: var(--primary-text); }
+.section-card--kid .section-ico { background: var(--primary-soft); color: var(--primary-text); }
 .section-card--admin .section-ico { background: var(--surface-tint); color: var(--text-muted); border: 1px solid var(--line); }
 .section-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .section-text strong { font-family: var(--font-display); font-weight: 700; font-size: 1.1rem; }
@@ -2071,7 +2054,7 @@ body[data-usertype="adult"] .tool-tab--active {
   aspect-ratio: 396 / 250;
   margin: 2px 0 14px;
   border-radius: var(--r-lg);
-  background: radial-gradient(130% 84% at 50% 100%, rgba(157, 178, 169, 0.26) 0%, rgba(157, 178, 169, 0.10) 48%, transparent 74%);
+  background: radial-gradient(130% 84% at 50% 100%, rgba(124, 200, 234, 0.26) 0%, rgba(124, 200, 234, 0.10) 48%, transparent 74%);
 }
 .kids-stage .kids-stage-slot { position: absolute; } /* beats .mascot{position:relative} */
 .kids-stage .kids-stage-slot--back { bottom: 30%; z-index: 1; }
@@ -2086,7 +2069,7 @@ body[data-usertype="adult"] .tool-tab--active {
 }
 .grp-label .grp-emoji { font-size: 1rem; }
 .grp-label--adults { color: var(--primary-text); background: var(--primary-soft); }
-.grp-label--kids { color: var(--kid-pink-dark); background: #ffe6f2; }
+.grp-label--kids { color: var(--primary-text); background: var(--primary-soft); }
 
 .picker-section + .picker-section { margin-top: 22px; }
 .adult-wrap { display: flex; flex-direction: column; gap: 12px; }
@@ -2101,10 +2084,10 @@ body[data-usertype="adult"] .tool-tab--active {
   transition: transform 120ms var(--ease-out), box-shadow 120ms var(--ease-out);
 }
 .adult-card:active { transform: scale(0.98); }
-.adult-card.is-remembered { box-shadow: 0 0 0 2px var(--primary), var(--shadow-sm); }
+.adult-card.is-remembered { box-shadow: 0 0 0 2px var(--primary-text), var(--shadow-sm); }
 .adult-card .av {
   width: 76px; height: 76px; border-radius: 50%; flex-shrink: 0; overflow: hidden;
-  background: radial-gradient(circle at 50% 35%, #eaf3ff, #d7e9ff);
+  background: var(--primary-soft);
   display: grid; place-items: end center; font-size: 1.8rem;
 }
 .adult-card .av img { width: 96%; }
@@ -2112,7 +2095,7 @@ body[data-usertype="adult"] .tool-tab--active {
    centred in a rounded tile so the round crop never clips the head or feet. */
 .adult-card .av--mascot {
   border-radius: 18px; place-items: center;
-  background: radial-gradient(circle at 50% 30%, #f3fbff, #e3f4ff);
+  background: var(--primary-soft);
 }
 .adult-card .av--mascot img { width: auto; max-width: 100%; max-height: 100%; object-fit: contain; }
 .adult-card .who { flex: 1; min-width: 0; display: flex; flex-direction: column; }
@@ -2137,13 +2120,9 @@ body[data-usertype="adult"] .tool-tab--active {
   box-shadow: var(--shadow-sm); cursor: pointer; font: inherit; color: var(--text);
   display: flex; flex-direction: column; align-items: center;
   transition: transform 120ms var(--ease-out);
-  --kc: var(--kid-blue); --kc-soft: #e4f4fb;
+  --kc: var(--primary); --kc-soft: var(--primary-soft);
 }
 .kid-card:active { transform: scale(0.97); }
-.kid-card--bobo  { --kc: var(--kid-blue); --kc-soft: #d9f0fb; }
-.kid-card--fizz  { --kc: var(--kid-teal); --kc-soft: #d4f1fb; }
-.kid-card--sushi { --kc: var(--kid-pink); --kc-soft: #ffe0f0; }
-.kid-card--maki  { --kc: var(--kid-coral); --kc-soft: #ffe8d6; }
 .kid-card.is-remembered { box-shadow: 0 0 0 2px var(--kc), var(--shadow-sm); }
 .kid-card::after {
   content:""; position: absolute; top: -18px; right: -18px; width: 58px; height: 58px;
@@ -2152,7 +2131,7 @@ body[data-usertype="adult"] .tool-tab--active {
 .kid-card .stick { height: 140px; display: flex; align-items: flex-end; justify-content: center; position: relative; z-index: 1; }
 .kid-card .stick img {
   max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain;
-  filter: drop-shadow(0 6px 8px rgba(16, 74, 88, 0.24));
+  filter: drop-shadow(0 6px 8px rgba(20, 33, 61, 0.24));
 }
 .kid-card .kname { font-family: var(--font-display); font-weight: 800; font-size: 1.15rem; margin-top: 6px; }
 .kid-badge {
@@ -2161,7 +2140,7 @@ body[data-usertype="adult"] .tool-tab--active {
 }
 .kid-card .klvl { font-size: 0.7rem; font-weight: 800; text-transform: uppercase; color: var(--text-faint); letter-spacing: 0.03em; }
 .kid-card .kgo {
-  width: 40px; height: 40px; border-radius: 50%; background: var(--kc); color: #fff;
+  width: 40px; height: 40px; border-radius: 50%; background: var(--kc); color: var(--on-primary);
   display: grid; place-items: center; margin: 10px auto 0; box-shadow: 0 6px 14px var(--kc-soft);
 }
 
@@ -2177,13 +2156,13 @@ body[data-usertype="adult"] .tool-tab--active {
   transition: transform 120ms var(--ease-out);
 }
 .teen-card:active { transform: scale(0.98); }
-.teen-card.is-remembered { box-shadow: 0 0 0 2px var(--primary), var(--shadow-sm); }
+.teen-card.is-remembered { box-shadow: 0 0 0 2px var(--primary-text), var(--shadow-sm); }
 .teen-card .teen-av {
   width: 64px; height: 64px; border-radius: 18px; flex-shrink: 0;
-  display: grid; place-items: center; color: #fff;
+  display: grid; place-items: center; color: var(--on-primary);
   font-family: var(--font-display); font-weight: 800; font-size: 1.6rem;
   background: linear-gradient(135deg, var(--primary), var(--primary-bright));
-  box-shadow: 0 6px 16px rgba(94, 122, 115, 0.3);
+  box-shadow: 0 6px 16px rgba(132, 146, 168, 0.3);
   overflow: hidden;
 }
 /* when a teen sticker is chosen, it fills the tile (head-and-shoulders crop) */
@@ -2193,7 +2172,7 @@ body[data-usertype="adult"] .tool-tab--active {
    (the purple/teal gradient would fight the character's own colours). */
 .teen-card .teen-av--mascot {
   align-items: center; justify-content: center;
-  background: radial-gradient(circle at 50% 30%, #f3fbff, #e6f7f2);
+  background: var(--primary-soft);
 }
 .teen-card .teen-av--mascot img { width: auto; max-width: 100%; max-height: 100%; object-fit: contain; }
 .teen-card .who { flex: 1; min-width: 0; display: flex; flex-direction: column; }
@@ -2227,10 +2206,7 @@ body[data-usertype="teen"] .identity-avatar { border-radius: 14px; background: l
 }
 .mod-card:active { transform: scale(0.98); }
 .mod-card--recommended { outline: 3px solid #fff; outline-offset: -3px; }
-.mod-card--playroom  { --mod-1:#93c5fd; --mod-2:#dbeafe; --mod-ink:#1e40af; --mod-sh:rgba(59,130,246,0.30); }
-.mod-card--adventure { --mod-1:#86efac; --mod-2:#dcfce7; --mod-ink:#166534; --mod-sh:rgba(34,197,94,0.28); }
-.mod-card--storytime { --mod-1:#f9a8d4; --mod-2:#fce7f3; --mod-ink:#9d174d; --mod-sh:rgba(236,72,153,0.26); }
-.mod-card--mastery   { --mod-1:#fcd34d; --mod-2:#fef3c7; --mod-ink:#92400e; --mod-sh:rgba(245,158,11,0.26); }
+.mod-card { --mod-1: var(--primary-soft); --mod-2: var(--surface-raised); --mod-ink: var(--text); --mod-sh: rgba(20, 33, 61, 0.12); }
 .mod-art { width: 92px; align-self: stretch; min-height: 100px; flex-shrink: 0; display: flex; align-items: flex-end; justify-content: center; }
 .mod-art img { max-width: 100%; max-height: 114px; width: auto; height: auto; object-fit: contain; filter: drop-shadow(0 6px 8px rgba(0,0,0,0.26)); }
 .mod-art--cup { font-size: 3.6rem; align-items: center; filter: drop-shadow(0 6px 8px rgba(0,0,0,0.2)); }
@@ -2276,7 +2252,7 @@ body[data-usertype="teen"] .identity-avatar { border-radius: 14px; background: l
 }
 
 .profile-card--remembered {
-  box-shadow: 0 0 0 2px var(--primary), var(--shadow-sm);
+  box-shadow: 0 0 0 2px var(--primary-text), var(--shadow-sm);
 }
 
 .profile-card-icon {
@@ -2360,7 +2336,7 @@ body[data-usertype="teen"] .identity-avatar { border-radius: 14px; background: l
   width: auto;
   height: 150px;
   object-fit: contain;
-  filter: drop-shadow(0 5px 7px rgba(16, 74, 88, 0.3));
+  filter: drop-shadow(0 5px 7px rgba(20, 33, 61, 0.3));
 }
 .profile-card--kid .profile-card-portrait {
   animation: kid-bob 3.4s ease-in-out infinite;
@@ -2442,7 +2418,7 @@ body[data-usertype="teen"] .identity-avatar { border-radius: 14px; background: l
   flex-shrink: 0;
   object-fit: contain;
   object-position: center;
-  filter: drop-shadow(0 3px 4px rgba(16, 74, 88, 0.28));
+  filter: drop-shadow(0 3px 4px rgba(20, 33, 61, 0.28));
 }
 
 /* The emoji fallback (only shown if a sticker PNG fails to load) keeps the
@@ -2711,7 +2687,7 @@ body.mascot-theme .mascot-name {
 .chat-bubble--user {
   align-self: flex-end;
   background: var(--primary);
-  color: #fff;
+  color: var(--on-primary);
   border-bottom-right-radius: 6px;
 }
 
@@ -2777,8 +2753,8 @@ body.mascot-theme .chat-bubble--assistant {
 .debug-output {
   margin: 0 var(--sp-4) var(--sp-4);
   padding: var(--sp-3);
-  background: #1e293b;
-  color: #a7f3d0;
+  background: var(--navy);
+  color: #7CC8EA;
   font-size: var(--fs-xs);
   overflow-x: auto;
   max-height: 200px;
@@ -2930,7 +2906,7 @@ body.mascot-theme .chat-bubble--assistant {
   height: 100%;
   width: 0;
   border-radius: var(--r-pill);
-  background: linear-gradient(90deg, var(--primary), var(--primary-bright));
+  background: var(--primary);
   transition: width 240ms var(--ease-out);
 }
 
@@ -3152,7 +3128,7 @@ body.mascot-theme .chat-bubble--assistant {
 /* Empty vs earned: the Lucide star is an outline, so "earned" fills it gold
    (both fill and stroke) while the base stays a faint outline. */
 .star .icon { color: var(--text-faint); }
-.star--filled .icon { color: var(--star-gold); fill: var(--star-gold); }
+.star--filled .icon { color: var(--star-line); fill: var(--star-gold); }
 
 .star--filled {
   filter: none;
@@ -3657,9 +3633,9 @@ body.mascot-theme .chat-bubble--assistant {
   font-size: 46px;
   line-height: 1;
   cursor: pointer;
-  color: #fff;
+  color: var(--on-primary);
   background: var(--primary);
-  box-shadow: 0 6px 16px rgba(94, 122, 115, 0.34);
+  box-shadow: 0 6px 16px rgba(132, 146, 168, 0.34);
   transition: transform 120ms var(--ease-out);
 }
 
@@ -3699,8 +3675,8 @@ body.mascot-theme .chat-bubble--assistant {
    the stats moved to their own screen. */
 .daily-card {
   margin: var(--sp-3) var(--sp-4) var(--sp-4);
-  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-  color: #fff;
+  background: var(--navy);
+  color: var(--on-navy);
   border-radius: var(--r-xl);
   padding: var(--sp-5) var(--sp-4) var(--sp-4);
   box-shadow: var(--shadow-lg);
@@ -3749,8 +3725,8 @@ body.mascot-theme .chat-bubble--assistant {
 /* Locked / finished state: the daily job is done, so the card stops competing
    for attention — softer background, no big number, no button. */
 .daily-card--done {
-  background: linear-gradient(135deg, #dff1e6, #cfe9e2);
-  color: #1d5b45;
+  background: var(--primary-soft);
+  color: var(--text);
   box-shadow: var(--shadow-sm);
   padding: var(--sp-4);
 }
@@ -3759,8 +3735,8 @@ body.mascot-theme .chat-bubble--assistant {
 .daily-card-btn {
   margin-top: var(--sp-2);
   width: 100%;
-  background: var(--surface-raised);
-  color: var(--primary-dark);
+  background: var(--primary);
+  color: var(--on-primary);
   box-shadow: none;
   font-size: var(--fs-md);
   padding: 0.9rem 1.3rem;
@@ -3901,7 +3877,7 @@ body.mascot-theme .chat-bubble--assistant {
   display: block;
   height: 100%;
   border-radius: var(--r-pill);
-  background: linear-gradient(90deg, var(--primary), var(--primary-bright));
+  background: var(--primary);
 }
 .continue-foot {
   display: flex;
@@ -3921,7 +3897,7 @@ body.mascot-theme .chat-bubble--assistant {
   padding: 0.42rem 0.9rem;
   border-radius: var(--r-pill);
   background: var(--primary);
-  color: #fff;
+  color: var(--on-primary);
   font-family: var(--font-display);
   font-weight: 700;
   font-size: var(--fs-sm);
@@ -3933,7 +3909,7 @@ body.mascot-theme .chat-bubble--assistant {
   top: -4px;
   width: 92px;
   height: auto;
-  filter: drop-shadow(0 6px 10px rgba(15, 23, 42, 0.15));
+  filter: drop-shadow(0 6px 10px rgba(20, 33, 61, 0.15));
   pointer-events: none;
 }
 
@@ -4027,7 +4003,7 @@ body.mascot-theme .chat-bubble--assistant {
   display: block;
   height: 100%;
   border-radius: var(--r-pill);
-  background: linear-gradient(90deg, var(--primary), var(--primary-bright));
+  background: var(--primary);
 }
 .lesson-cat--done .lesson-cat-bar > i { background: var(--primary); }
 .lesson-cat-chevron {
@@ -4084,12 +4060,12 @@ body.mascot-theme .chat-bubble--assistant {
   justify-content: center;
   border-radius: 50%;
   background: var(--primary);
-  color: #fff;
+  color: var(--on-primary);
 }
 .lesson-row-play .icon { width: 0.95em; height: 0.95em; fill: currentColor; stroke: currentColor; }
 .lesson-row-stars { gap: 1px; color: var(--star-gold); }
-.lesson-row-stars .icon { width: 1em; height: 1em; fill: var(--star-gold); color: var(--star-gold); }
-.lesson-row--current { border-color: var(--primary-text); box-shadow: 0 0 0 2px rgba(94, 122, 115, 0.15); }
+.lesson-row-stars .icon { width: 1em; height: 1em; fill: var(--star-gold); color: var(--star-line); }
+.lesson-row--current { border-color: var(--primary-text); box-shadow: 0 0 0 2px rgba(132, 146, 168, 0.15); }
 .lesson-row--current .lesson-row-icon { border-color: var(--primary-text); }
 .lesson-row--done .lesson-row-label { color: var(--text-muted); }
 
@@ -4101,7 +4077,7 @@ body.mascot-theme .chat-bubble--assistant {
   justify-content: center;
   border-radius: 50%;
   background: var(--secondary);
-  color: #fff;
+  color: var(--on-primary);
 }
 .lesson-row-review .icon { width: 0.95em; height: 0.95em; }
 .lesson-row--review { border-color: var(--secondary); }
@@ -4132,7 +4108,7 @@ body[data-usertype="child"] #screen-parent-view,
 body[data-usertype="teen"] #screen-lesson,
 body[data-usertype="teen"] #screen-parent-view {
   background:
-    linear-gradient(rgba(248, 250, 252, 0.38), rgba(248, 250, 252, 0.60)),
+    linear-gradient(rgba(237, 235, 230, 0.66), rgba(237, 235, 230, 0.58)),
     url("../assets/socatei/login-scene.svg") center top / cover no-repeat fixed,
     var(--surface);
 }
@@ -4141,7 +4117,7 @@ body[data-usertype="child"] #screen-reading,
 body[data-usertype="teen"] #screen-chat,
 body[data-usertype="teen"] #screen-reading {
   background:
-    linear-gradient(rgba(248, 250, 252, 0.62), rgba(248, 250, 252, 0.80)),
+    linear-gradient(rgba(237, 235, 230, 0.78), rgba(237, 235, 230, 0.82)),
     url("../assets/socatei/login-scene.svg") center top / cover no-repeat fixed,
     var(--surface);
 }
@@ -4158,7 +4134,7 @@ body[data-usertype="teen"] #screen-reading {
 :root[data-theme="dark"] body[data-usertype="teen"] #screen-lesson,
 :root[data-theme="dark"] body[data-usertype="teen"] #screen-chat {
   background:
-    linear-gradient(rgba(7, 9, 10, 0.90), rgba(7, 9, 10, 0.96)),
+    linear-gradient(rgba(16, 21, 28, 0.90), rgba(16, 21, 28, 0.96)),
     url("../assets/socatei/login-scene.svg") center top / cover no-repeat fixed,
     var(--surface);
 }
@@ -4204,7 +4180,7 @@ body[data-usertype="teen"] #screen-reading {
 .stats-fig b { font-family: var(--font-display); font-weight: 800; font-size: var(--fs-xl); line-height: 1; }
 .stats-fig span { font-size: var(--fs-xs); color: var(--text-muted); margin-top: 2px; }
 .stats-fig--good b { color: var(--primary-text); }
-.stats-fig--learn b { color: #e08a2b; }
+.stats-fig--learn b { color: var(--accent-text); }
 .stats-fig--muted b { color: var(--text-faint); }
 /* "Lessons per module" — a stack of premium mini-cards (same language as the
    lesson accordion), not a flat list with divider lines. */
@@ -4229,7 +4205,7 @@ body[data-usertype="teen"] #screen-reading {
   border-radius: var(--r-lg);
   box-shadow: var(--shadow-sm);
 }
-.stats-mod-card--done { border-color: rgba(94, 122, 115, 0.35); }
+.stats-mod-card--done { border-color: rgba(132, 146, 168, 0.35); }
 .stats-mod-emoji {
   flex-shrink: 0;
   width: 44px;
@@ -4269,7 +4245,7 @@ body[data-usertype="teen"] #screen-reading {
   display: block;
   height: 100%;
   border-radius: var(--r-pill);
-  background: linear-gradient(90deg, var(--primary), var(--primary-bright));
+  background: var(--primary);
 }
 .stats-mod-card--done .stats-mod-bar > i { background: var(--primary); }
 
@@ -4294,7 +4270,7 @@ body[data-usertype="teen"] #screen-reading {
 .activity-nowlabel { fill: var(--primary-text); font-weight: 700; }
 /* The single data series — one hue, on the brand orange. */
 .activity-track { fill: var(--line); opacity: 0.5; }
-.activity-bar { fill: var(--primary); transition: fill 0.12s ease; }
+.activity-bar { fill: var(--primary); stroke: var(--line-strong); stroke-width: 1; transition: fill 0.12s ease; }
 .activity-col { cursor: default; }
 .activity-col:hover .activity-bar { fill: var(--primary-bright); }
 .activity-col:focus { outline: none; }
@@ -4328,8 +4304,8 @@ body[data-usertype="teen"] #screen-reading {
 /* ---------- Days-practised (streak) zone ---------- */
 .streak-card {
   margin: 0 var(--sp-4) var(--sp-3);
-  background: linear-gradient(135deg, #fff4d6, #ffe0d0);
-  border: 1px solid #ffd9a8;
+  background: var(--primary-soft);
+  border: 1px solid var(--line-strong);
   border-radius: var(--r-xl);
   padding: var(--sp-4);
   box-shadow: var(--shadow-md);
@@ -4344,20 +4320,20 @@ body[data-usertype="teen"] #screen-reading {
 .streak-flame {
   font-size: 2rem;
   line-height: 1;
-  filter: drop-shadow(0 2px 3px rgba(196, 59, 59, 0.25));
+  filter: drop-shadow(0 2px 3px rgba(20, 33, 61, 0.25));
 }
 
 .streak-count {
   font-family: var(--font-display);
   font-weight: 800;
   font-size: var(--fs-md);
-  color: #b3541e;
+  color: var(--text);
 }
 
 .streak-sub {
   font-size: var(--fs-xs);
   font-weight: 700;
-  color: #8a6a00;
+  color: var(--text-muted);
   margin-top: 1px;
 }
 
@@ -4380,25 +4356,25 @@ body[data-usertype="teen"] #screen-reading {
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  background: #ffffff8c;
-  border: 2px solid #ffcf9e;
+  background: var(--surface-raised);
+  border: 2px solid var(--line-strong);
 }
 
 .streak-day--done .streak-dot {
-  background: radial-gradient(circle at 50% 35%, #ffb347, #ff7b1c);
-  border-color: #ff7b1c;
-  box-shadow: 0 2px 5px rgba(255, 123, 28, 0.4);
+  background: var(--primary);
+  border-color: var(--navy);
+  box-shadow: 0 2px 5px rgba(20, 33, 61, 0.2);
 }
 
 .streak-day--today .streak-dot {
-  outline: 2px solid #b3541e;
+  outline: 2px solid var(--primary-text);
   outline-offset: 1px;
 }
 
 .streak-day-label {
   font-size: 0.62rem;
   font-weight: 800;
-  color: #8a6a00;
+  color: var(--text-muted);
 }
 
 .rewards-card-heading {
@@ -4440,7 +4416,7 @@ body[data-usertype="teen"] #screen-reading {
   display: block;
   height: 100%;
   border-radius: var(--r-pill);
-  background: linear-gradient(90deg, var(--primary), var(--primary-bright));
+  background: var(--primary);
 }
 .rewards-items { display: flex; flex-direction: column; gap: var(--sp-2); }
 .rewards-item {
@@ -4596,9 +4572,9 @@ body.mascot-theme .mascot-avatar.antic-flip,
   padding: 1.25rem 1rem;
   text-align: center;
   line-height: 1.5;
-  color: var(--text-muted, #5b6b7a);
-  background: var(--surface-alt, rgba(5, 135, 189, 0.06));
-  border: 1px dashed var(--border, rgba(5, 135, 189, 0.35));
+  color: var(--text-muted);
+  background: var(--primary-tint);
+  border: 1px dashed var(--line-strong);
   border-radius: 14px;
 }
 
@@ -4706,7 +4682,7 @@ body.mascot-theme .mascot-avatar.antic-flip,
 /* Featured card at the top — bigger, tinted, sits above the shuffle button. */
 .dyk-card--featured {
   border: 2px solid var(--highlight);
-  background: linear-gradient(180deg, #fffdf5, var(--surface-raised));
+  background: var(--surface-raised);
 }
 .dyk-card--featured .dyk-card-en { font-size: var(--fs-lg); }
 .dyk-featured { margin-bottom: var(--sp-2); }
@@ -4743,7 +4719,7 @@ body.mascot-theme .mascot-avatar.antic-flip,
   -webkit-tap-highlight-color: transparent;
 }
 .dyk-chip.is-active {
-  color: #fff;
+  color: var(--on-primary);
   background: var(--primary);
   border-color: var(--primary-text);
 }
@@ -4799,7 +4775,7 @@ body.mascot-theme .mascot-avatar.antic-flip,
   border: none;
   border-radius: 999px;
   background: var(--primary);
-  color: #fff;
+  color: var(--on-primary);
   cursor: pointer;
   flex: none;
 }
@@ -4855,9 +4831,6 @@ body.mascot-theme .mascot-avatar.antic-flip,
 :root[data-theme="dark"] body.mascot-theme .mascot-avatar-name,
 :root[data-theme="dark"] body.mascot-theme .mascot-name,
 :root[data-theme="dark"] .parent-stat-num--coral { color: var(--text); }
-:root:not([data-theme="dark"]) .gamification-streak,
-:root:not([data-theme="dark"]) .mod-reco { color: #A8461A; }
-.grp-label--kids { color: #BE185D; }
 /* A <button> does not inherit the text colour, so the reading story titles
    stayed browser-black on the dark card. */
 .lesson-card { color: var(--text); }
@@ -4894,7 +4867,6 @@ body.mascot-theme .mascot-avatar.antic-flip,
 .debrief-score-name { color: var(--text); font-weight: 600; }
 .debrief-score-bars { display: inline-flex; align-items: flex-end; gap: 3px; height: 22px; }
 .debrief-score-bars i { display: block; width: 6px; border-radius: 2px; background: var(--primary); }
-body[data-usertype="adult"] .debrief-score-bars i { background: var(--primary-bright); }
 .debrief-score-val { font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; }
 .debrief-score-avg { font-size: var(--fs-xs); color: var(--text-muted); font-variant-numeric: tabular-nums; }
 .debrief-focus { margin: var(--sp-2) 0 0; font-size: var(--fs-sm); color: var(--text); line-height: 1.45; }
@@ -4948,7 +4920,7 @@ body[data-usertype="adult"] #screen-chat[data-adult-view="scenarios"] > .chat-in
 }
 .adult-card:hover { border-color: var(--primary-bright); }
 .adult-card:active { transform: scale(0.99); }
-.adult-card:focus-visible { outline: 2px solid var(--primary-bright); outline-offset: 2px; }
+.adult-card:focus-visible { outline: 2px solid var(--primary-text); outline-offset: 2px; }
 .adult-card > svg { width: 22px; height: 22px; flex-shrink: 0; margin-top: 1px; color: var(--primary-text, var(--primary)); }
 .adult-card-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
 .adult-card-title { font-family: var(--font-display); font-weight: 700; font-size: var(--fs-md); color: var(--text); }
@@ -4982,7 +4954,7 @@ body[data-usertype="adult"] #screen-chat[data-adult-view="scenarios"] > .chat-in
   color: var(--text-muted);
   cursor: pointer;
 }
-.writing-tone-btn--active { background: var(--primary); border-color: var(--primary); color: #fff; }
+.writing-tone-btn--active { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
 .writing-copy-row { display: flex; justify-content: flex-start; margin: -2px 0 10px; }
 
 @media (min-width: 900px) {
@@ -5027,4 +4999,4 @@ body[data-usertype="adult"] #screen-chat[data-adult-view="scenarios"] > .chat-in
   border: 1px solid var(--line); background: var(--surface-raised); color: var(--text-muted);
   cursor: pointer;
 }
-.tools-voice-btn--active { background: var(--primary); border-color: var(--primary); color: #fff; }
+.tools-voice-btn--active { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }

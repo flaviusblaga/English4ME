@@ -1,8 +1,8 @@
 /* ============================================================
    English4ME redesign 2026-12 — "premium editorial, calm".
    Loaded AFTER style.css as an override layer, so it can be removed by
-   deleting one <link>. Same palette (Peers v4) and logo; changes type,
-   spacing, shapes and the desktop layouts.
+   deleting one <link>. Changes type, spacing, shapes and the desktop
+   layouts; the colours are the tokens in style.css.
 
    Shape rule: cards 20px, inputs 14px, every button / chip is a pill.
    Mascot rule (user, 13.12.2026): a mascot is ALWAYS shown whole, never
@@ -15,17 +15,17 @@
   --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
   --font-body: "Inter", system-ui, sans-serif;  /* brand kit v3: Inter for body */
   --r-sm: 12px; --r-md: 14px; --r-lg: 20px; --r-xl: 20px;
-  --shadow-sm: 0 1px 0 rgba(13, 38, 41, 0.04), 0 4px 14px -8px rgba(13, 38, 41, 0.12);
-  --shadow-md: 0 1px 0 rgba(13, 38, 41, 0.04), 0 10px 30px -12px rgba(13, 38, 41, 0.16);
-  --shadow-lg: 0 1px 0 rgba(13, 38, 41, 0.04), 0 24px 60px -24px rgba(13, 38, 41, 0.22);
-  --rd-accent: #C2551F;        /* burnt apricot: "you are here", streak, corrections */
-  --rd-accent-wash: #FBE7DA;
-  --rd-sea-wash: #E1E9E5;
+  --shadow-sm: 0 1px 0 rgba(20, 33, 61, 0.04), 0 4px 14px -8px rgba(20, 33, 61, 0.12);
+  --shadow-md: 0 1px 0 rgba(20, 33, 61, 0.04), 0 10px 30px -12px rgba(20, 33, 61, 0.16);
+  --shadow-lg: 0 1px 0 rgba(20, 33, 61, 0.04), 0 24px 60px -24px rgba(20, 33, 61, 0.22);
+  --rd-accent: #14213D;        /* "you are here": navy line on a soft blue wash */
+  --rd-accent-wash: #D5E8F1;
+  --rd-sea-wash: #DEE5EB;      /* tile behind a picture */
 }
 :root[data-theme="dark"] {
-  --rd-accent: #F7934C;
-  --rd-accent-wash: #2A1A10;
-  --rd-sea-wash: #142124;
+  --rd-accent: #7CC8EA;
+  --rd-accent-wash: #1D3546;
+  --rd-sea-wash: #242F3F;
   --shadow-sm: 0 1px 0 rgba(255, 255, 255, 0.03), 0 4px 14px -8px rgba(0, 0, 0, 0.6);
   --shadow-md: 0 1px 0 rgba(255, 255, 255, 0.03), 0 10px 30px -12px rgba(0, 0, 0, 0.7);
   --shadow-lg: 0 1px 0 rgba(255, 255, 255, 0.03), 0 24px 60px -24px rgba(0, 0, 0, 0.8);
@@ -45,10 +45,9 @@ h1, h2, h3 { letter-spacing: -0.025em; }
 .btn { border-radius: var(--r-pill); font-weight: 700; }
 .btn-primary {
   background: var(--primary);
-  color: #fff;
+  color: var(--on-primary);
   box-shadow: none;
 }
-:root[data-theme="dark"] .btn-primary { background: #EEF3F1; color: #07090A; }
 .btn-primary:not(:disabled):active { transform: scale(0.98); box-shadow: none; }
 .btn-small {
   background: var(--surface-raised);
@@ -142,9 +141,8 @@ body[data-usertype="adult"] .identity-avatar img {
 /* Kid tiles: one calm system instead of a colour per mascot. */
 .kid-card { border-color: var(--line); }
 .picker-cardwrap > .adult-card .go { margin-right: 26px; }
-.kid-card .kgo { background: var(--primary); color: #fff; box-shadow: none; }
-:root[data-theme="dark"] .kid-card .kgo { background: #EEF3F1; color: #07090A; }
-.kid-badge { background: var(--rd-sea-wash); color: var(--secondary); }
+.kid-card .kgo { background: var(--primary); color: var(--on-primary); box-shadow: none; }
+.kid-badge { background: var(--rd-sea-wash); color: var(--text-muted); }
 .kid-card .stick img { filter: none; }
 
 /* ---------- 6. Teacher selector chips ---------- */
@@ -160,13 +158,12 @@ body[data-usertype="adult"] .identity-avatar img {
 }
 
 /* ---------- 7. Progress + accents ---------- */
-.continue-cta { background: var(--primary); color: #fff; box-shadow: none; border-radius: var(--r-pill); }
-:root[data-theme="dark"] .continue-cta { background: #EEF3F1; color: #07090A; }
+.continue-cta { background: var(--primary); color: var(--on-primary); box-shadow: none; border-radius: var(--r-pill); }
 .continue-bar { height: 6px; background: var(--line); }
-.continue-bar > i { background: var(--secondary); }
+.continue-bar > i { background: var(--primary); }
 .continue-eyebrow { letter-spacing: 0.02em; }
 .progress-track { background: var(--line); border-radius: 3px; height: 6px; }
-.progress-fill { background: var(--secondary); border-radius: 3px; }
+.progress-fill { background: var(--primary); border-radius: 3px; }
 .gamification-streak { background: var(--rd-accent-wash); color: var(--rd-accent); }
 
 /* ---------- 8. Bottom nav ---------- */
@@ -307,6 +304,29 @@ body[data-usertype="adult"] .identity-avatar img {
 :root .login-brand.logo-anim-pending > img.login-logo-v3 { display: none !important; }
 .logo-anim-pending .login-logo-anim-v3 { display: block; }
 .login-logo-anim-v3 svg { display: block; width: 100%; height: auto; overflow: visible;
-  --lg-text: #0D2629; --lg-sil: transparent; }
-:root[data-theme="dark"] .login-logo-anim-v3 svg { --lg-text: #FFFFFF; --lg-sil: #FFFFFF; }
+  --lg-text: #14213D; --lg-sil: transparent; }
+:root[data-theme="dark"] .login-logo-anim-v3 svg { --lg-text: #EDEBE6; --lg-sil: #EDEBE6; }
 .login-logo-anim-v3 svg g { transform-box: fill-box; transform-origin: center; }
+
+/* ---------- 10. Five-colour system (26.12.2026) ----------
+   Impact blue is light, so on bone every meter gets a grey-blue outline: the
+   shape stays readable without turning the bar navy. */
+:root:not([data-theme="dark"]) :is(.progress-track, .continue-bar, .lesson-cat-bar,
+  .stats-mod-bar, .rewards-bar, .usage-bar, .progress-pro-comp-bar) {
+  background: var(--surface-raised);
+  outline: 1px solid var(--line-strong);
+}
+:root:not([data-theme="dark"]) .usage-card .usage-ring { box-shadow: 0 0 0 1px var(--line-strong); }
+:root:not([data-theme="dark"]) .debrief-score-bars i { box-shadow: 0 0 0 1px var(--line-strong); }
+.daily-card { border: 1px solid var(--navy); }
+:root[data-theme="dark"] .daily-card { border-color: var(--line-strong); }
+
+/* Text that sat under 4.5:1 before the recolour. */
+.gamification-badge-chip--locked { opacity: 1; border-style: dashed; filter: grayscale(1); }
+.word-chip--placed { opacity: 1; background: var(--primary-soft); border-color: var(--line-strong); box-shadow: none; }
+.word-chip--placed.word-chip--wrong-order { background: var(--danger-soft); border-color: var(--danger); }
+.avatar-choice, .profile-avatar-edit { color: var(--text); }
+body[data-usertype="teen"] .identity-avatar { background: var(--rd-sea-wash); color: var(--text); }
+:is(input, textarea)::placeholder { color: var(--text-muted); opacity: 1; }
+/* The mascot on the "continue" card is always whole, inside the card. */
+.continue-mascot { top: 8px; right: 6px; width: 84px; }

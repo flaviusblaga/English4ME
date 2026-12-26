@@ -1215,8 +1215,8 @@ function updateThemeToggleLabels(theme) {
 function applyTheme(theme) {
   document.documentElement.setAttribute("data-theme", theme);
   const meta = document.querySelector('meta[name="theme-color"]');
-  // Brand chrome colour: Ink in dark, Signal Orange in light.
-  if (meta) meta.setAttribute("content", theme === "dark" ? "#07090A" : "#0D2629");
+  // Browser chrome colour: midnight in dark, bone in light.
+  if (meta) meta.setAttribute("content", theme === "dark" ? "#10151C" : "#EDEBE6");
   updateThemeToggleLabels(theme);
 }
 

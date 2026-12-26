@@ -53,7 +53,7 @@
     if (reduce) anims.forEach(function (x) { x.finish(); });
   }
 
-  fetch("assets/brand/logo-anim.svg?v=2")
+  fetch("assets/brand/logo-anim.svg?v=3")
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
     .then(function (txt) {
       host.innerHTML = txt;            // static, same-origin brand asset
