@@ -37,11 +37,16 @@ phrasebank, scenarios). Invite-only.
   values passed through `escapeHtml(...)`. Chat messages, member names and
   child data already use `textContent` — keep it that way.
 
-## Brand (five netWORTH ecosystem colours, 26.12.2026)
-- **Bone white `#EDEBE6`** = canvas, it dominates; **navy `#14213D`** = text, logo
-  and a few cards, never a whole screen; **midnight `#10151C`** = dark canvas and
-  text on the blue; **impact blue `#7CC8EA`** = THE action colour (primary buttons,
-  progress, selection); **grey blue `#8492A8`** = english4Me's own shade: borders.
+## Brand (five netWORTH ecosystem colours, bone-led since 27.12.2026)
+- **Light is the default theme** (a theme already chosen on a device is kept).
+  **Bone white `#EDEBE6`** is the canvas of every light screen, about 60% or more
+  of what you see: headers, bars and big containers use it too (`--panel`).
+  Cards and fields are a lighter bone `#F8F7F4`, soft fills are neutral `#E2E1DD`.
+- **Midnight `#10151C`** = text and the selected outline on light, text on the blue, the
+  one dark card ("Today's practice") and the dark theme canvas. **Navy `#14213D`** = only the
+  logo on light; on dark, that card. No large blue or navy areas on light.
+- **Impact blue `#7CC8EA`** = THE action colour (primary buttons, progress);
+  **grey blue `#8492A8`** = english4Me's own shade: borders.
 - Impact blue is never TEXT on bone (no contrast): use `--primary-text` for accent
   text and icons, `--on-primary` for text on the blue. No orange, no violet.
   Green / red only signal a right / wrong answer.
