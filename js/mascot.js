@@ -28,7 +28,7 @@ const CSS = `
 .mascot__shadow{position:absolute;left:30%;right:22%;bottom:5%;height:4%;border-radius:50%;
   background:radial-gradient(closest-side,rgba(20,33,61,.28),rgba(20,33,61,0));transform-origin:50% 50%}
 .mascot__bubble{position:absolute;left:62%;bottom:88%;min-width:7em;max-width:14em;padding:.55em .8em;
-  border-radius:1em 1em 1em .25em;background:#FAF9F7;color:#14213D;font:600 .9rem/1.3 inherit;
+  border-radius:1em 1em 1em .25em;background:var(--bubble-bg,#F8F7F4);color:var(--bubble-text,#10151C);font:600 .9rem/1.3 inherit;
   box-shadow:0 2px 10px rgba(20,33,61,.16);opacity:0;transform-origin:0% 100%;pointer-events:none;white-space:normal}
 .mascot__dots{position:absolute;left:64%;top:2%;display:flex;gap:.28em;opacity:0;pointer-events:none}
 .mascot__dots i{width:.5em;height:.5em;border-radius:50%;background:#8492A8;display:block}

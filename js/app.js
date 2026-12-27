@@ -1179,8 +1179,8 @@ function restoreOrShowLogin() {
 
 // ---------- Theme (light / dark) ----------
 // The inline <head> script has already set <html data-theme> for first paint
-// (from the saved choice, else the system setting). Here we keep it in sync,
-// label the toggle buttons, and follow the system live until the user picks.
+// (from the saved choice, else light). Here we keep it in sync and label the
+// toggle buttons.
 const THEME_KEY = "e4me-theme";
 
 function storedThemePref() {
@@ -1193,11 +1193,11 @@ function storedThemePref() {
 }
 
 function effectiveTheme() {
-  // Default is DARK (the premium brand look); the system preference is no longer
-  // followed — only an explicit saved choice overrides the dark default.
+  // Default is LIGHT (bone); the system preference is not followed, only an
+  // explicit saved choice overrides the default.
   return document.documentElement.getAttribute("data-theme")
     || storedThemePref()
-    || "dark";
+    || "light";
 }
 
 // Each toggle button offers the OPPOSITE of the current theme (what a tap does).
@@ -1229,7 +1229,7 @@ function toggleTheme() {
 function initTheme() {
   applyTheme(effectiveTheme());
   document.querySelectorAll(".theme-toggle").forEach((btn) => btn.addEventListener("click", toggleTheme));
-  // The app defaults to dark and no longer follows the system setting live; only
+  // The app defaults to light and does not follow the system setting; only
   // the explicit toggle (saved to localStorage) changes the theme from here.
 }
 

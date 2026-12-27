@@ -15,12 +15,12 @@
   --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
   --font-body: "Inter", system-ui, sans-serif;  /* brand kit v3: Inter for body */
   --r-sm: 12px; --r-md: 14px; --r-lg: 20px; --r-xl: 20px;
-  --shadow-sm: 0 1px 0 rgba(20, 33, 61, 0.04), 0 4px 14px -8px rgba(20, 33, 61, 0.12);
-  --shadow-md: 0 1px 0 rgba(20, 33, 61, 0.04), 0 10px 30px -12px rgba(20, 33, 61, 0.16);
-  --shadow-lg: 0 1px 0 rgba(20, 33, 61, 0.04), 0 24px 60px -24px rgba(20, 33, 61, 0.22);
-  --rd-accent: #14213D;        /* "you are here": navy line on a soft blue wash */
-  --rd-accent-wash: #D5E8F1;
-  --rd-sea-wash: #DEE5EB;      /* tile behind a picture */
+  --shadow-sm: 0 1px 0 rgba(16, 21, 28, 0.04), 0 4px 14px -8px rgba(16, 21, 28, 0.12);
+  --shadow-md: 0 1px 0 rgba(16, 21, 28, 0.04), 0 10px 30px -12px rgba(16, 21, 28, 0.16);
+  --shadow-lg: 0 1px 0 rgba(16, 21, 28, 0.04), 0 24px 60px -24px rgba(16, 21, 28, 0.22);
+  --rd-accent: #10151C;        /* "you are here": midnight line on a neutral wash */
+  --rd-accent-wash: #E2E1DD;
+  --rd-sea-wash: #E2E1DD;      /* tile behind a picture */
 }
 :root[data-theme="dark"] {
   --rd-accent: #7CC8EA;
@@ -308,9 +308,9 @@ body[data-usertype="adult"] .identity-avatar img {
 :root[data-theme="dark"] .login-logo-anim-v3 svg { --lg-text: #EDEBE6; --lg-sil: #EDEBE6; }
 .login-logo-anim-v3 svg g { transform-box: fill-box; transform-origin: center; }
 
-/* ---------- 10. Five-colour system (26.12.2026) ----------
+/* ---------- 10. Five-colour system (26.12.2026, bone-led 27.12.2026) ----------
    Impact blue is light, so on bone every meter gets a grey-blue outline: the
-   shape stays readable without turning the bar navy. */
+   shape stays readable without turning the bar dark. */
 :root:not([data-theme="dark"]) :is(.progress-track, .continue-bar, .lesson-cat-bar,
   .stats-mod-bar, .rewards-bar, .usage-bar, .progress-pro-comp-bar) {
   background: var(--surface-raised);

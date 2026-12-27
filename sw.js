@@ -257,7 +257,9 @@
 // below grade 5 by the old test takes the test again on their next visit.
 // v127: the high-school floor moves from grade 5 to grade 8: a teen who fails the
 // placement test restarts in grade 8; one placed below grade 8 takes the test again.
-const CACHE_VERSION = "english4me-v129";
+// v130: the light theme is bone-led (midnight text, neutral fills, no blue areas) and is
+// the default; a theme already chosen on a device is kept. Dark theme unchanged.
+const CACHE_VERSION = "english4me-v130";
 
 // Critical, visible assets pre-cached on install (before `activate` deletes the
 // previous cache). Without this, a CACHE_VERSION bump left a window with no

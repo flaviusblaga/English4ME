@@ -23,42 +23,47 @@
   --fs-xs: 0.75rem; --fs-sm: 0.875rem; --fs-base: 1rem; --fs-md: 1.15rem;
   --fs-lg: 1.35rem; --fs-xl: 1.75rem; --fs-2xl: 2.2rem;
   /* shadows — very subtle, slate-tinted (mockup: no heavy shadows) */
-  --shadow-sm: 0 1px 2px rgba(20, 33, 61, 0.04);
-  --shadow-md: 0 4px 14px rgba(20, 33, 61, 0.06);
-  --shadow-lg: 0 12px 32px rgba(20, 33, 61, 0.08);
+  --shadow-sm: 0 1px 2px rgba(16, 21, 28, 0.04);
+  --shadow-md: 0 4px 14px rgba(16, 21, 28, 0.06);
+  --shadow-lg: 0 12px 32px rgba(16, 21, 28, 0.08);
   /* motion */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 
-  /* Colour system, 26.12.2026: the five netWORTH ecosystem colours.
-       bone white  #EDEBE6  canvas (dominates)
-       navy blue   #14213D  text, logo and a few cards, never a whole screen
-       midnight    #10151C  dark theme canvas, text on the blue
+  /* Colour system, 26.12.2026, bone-led since 27.12.2026: the five netWORTH
+     ecosystem colours.
+       bone white  #EDEBE6  canvas of every light screen (about 60% or more)
+       navy blue   #14213D  the logo on light; cards on dark
+       midnight    #10151C  text on light, the one dark card, dark theme canvas
        impact blue #7CC8EA  THE action colour: primary buttons, progress, "you"
        grey blue   #8492A8  english4Me's own shade: borders, lines
-     Impact blue has no contrast as TEXT on bone: text on light is navy, text on
-     the blue is --on-primary (midnight). Green and red stay only as the
+     Impact blue has no contrast as TEXT on bone: text on light and
+     text on the blue are both midnight. Soft fills are neutral, never blue. Green and red stay only as the
      right / wrong answer signal. Older token NAMES are kept on purpose. */
-  --backdrop: #E0DDD6;        /* behind the phone column */
+  --backdrop: #EDEBE6;        /* behind the phone column: same bone */
   --surface: #EDEBE6;         /* bone: screen canvas */
-  --surface-raised: #FAF9F7;  /* cards: lighter bone */
-  --surface-tint: #FAF9F7;    /* panels */
-  --line: #D3D5D9;            /* hairlines (grey blue, thinned) */
+  --surface-raised: #F8F7F4;  /* cards and fields: lighter bone */
+  --surface-tint: #F8F7F4;    /* panels */
+  --panel: #EDEBE6;           /* headers, bars, big containers: the canvas itself */
+  --inset: #F8F7F4;           /* rows and fields inside a panel */
+  --field: #F8F7F4;           /* the chat field */
+  --header-line: #D6D4CF;
+  --line: #CFCDC8;            /* hairlines */
   --line-strong: #8492A8;     /* grey blue: visible borders */
-  --text: #14213D;            /* navy ink */
-  --text-muted: #4F5868;
-  --text-faint: #5C6577;      /* inactive nav / small notes, still 4.5:1 on bone */
+  --text: #10151C;            /* midnight ink */
+  --text-muted: #4F545C;
+  --text-faint: #5A5F67;      /* inactive nav / small notes, still 4.5:1 on bone */
 
   --primary: #7CC8EA;         /* impact blue: action */
   --on-primary: #10151C;      /* text and icons on the blue */
-  --primary-dark: #14213D;    /* accent text on a soft blue chip */
+  --primary-dark: #10151C;    /* text on a soft chip */
   --primary-bright: #8492A8;  /* quiet accents, hover borders */
-  --primary-soft: #D5E8F1;    /* soft blue: chips, selected */
-  --primary-tint: #E6EEF1;    /* faint blue panel wash */
+  --primary-soft: #E2E1DD;    /* neutral wash: chips, selected */
+  --primary-tint: #EDEBE6;    /* quiet panel: the canvas itself */
   --secondary: #8492A8;
   --highlight: #8492A8;       /* featured borders */
   --star-gold: #7CC8EA;       /* filled reward stars */
-  --star-line: #14213D;       /* their outline */
-  --navy: #14213D;            /* the navy card (daily practice), both themes */
+  --star-line: #10151C;       /* their outline */
+  --navy: #10151C;            /* the one dark card (daily practice); navy on dark */
   --on-navy: #EDEBE6;
 
   --success: #1F7F58;
@@ -69,39 +74,46 @@
   --danger-text: #9C2424;
 
   /* status chips: points + streak */
-  --chip-warm-bg: #D5E8F1;    /* points */
-  --chip-warm-text: #14213D;
-  --chip-hot-bg: #D5E8F1;     /* streak */
-  --chip-hot-text: #14213D;
+  --chip-warm-bg: #E2E1DD;    /* points */
+  --chip-warm-text: #10151C;
+  --chip-hot-bg: #E2E1DD;     /* streak */
+  --chip-hot-text: #10151C;
+
+  /* the mascot's speech bubble (js/mascot.js) */
+  --bubble-bg: #F8F7F4;
+  --bubble-text: #10151C;
 
   /* accents used by the kid screens (names are historical) */
-  --kid-purple: #7CC8EA; --kid-purple-dark: #14213D;
-  --kid-coral: #14213D;  --kid-coral-dark: #14213D;
-  --kid-teal: #4F5868;   --kid-teal-dark: #14213D;
+  --kid-purple: #7CC8EA; --kid-purple-dark: #10151C;
+  --kid-coral: #10151C;  --kid-coral-dark: #10151C;
+  --kid-teal: #4F545C;   --kid-teal-dark: #10151C;
   --kid-yellow: #7CC8EA; --kid-yellow-dark: #8492A8;
-  --kid-pink: #8492A8;   --kid-pink-dark: #14213D;
+  --kid-pink: #8492A8;   --kid-pink-dark: #10151C;
   --kid-blue: #7CC8EA;   --kid-blue-dark: #8492A8;
 
   /* tint backgrounds for the round icon tiles */
-  --tile-coral: #D5E8F1; --tile-blue: #DEE2E8; --tile-green: #D5E8F1; --tile-yellow: #DEE2E8;
+  --tile-coral: #E2E1DD; --tile-blue: #E2E1DD; --tile-green: #E2E1DD; --tile-yellow: #E2E1DD;
 }
 
 /* ---------- Dark mode ----------
    Overriding the semantic tokens flips the whole app; accent text and icons use
-   --primary-text (navy on light, impact blue on dark). */
+   --primary-text (midnight on light, impact blue on dark). */
 :root {
-  --primary-text: #14213D;
-  --accent-text: #556279;      /* grey blue, deepened for text: headline accent word */
+  --primary-text: #10151C;
+  --accent-text: #565A61;      /* quiet grey: headline accent word */
 }
 /* Dark palette. Keyed off <html data-theme="dark">, which an inline <head>
-   script sets before first paint from the saved preference or, when there is
-   none, the system setting (prefers-color-scheme) — so the app follows the
-   phone by default but a manual toggle can override it. */
+   script sets before first paint from the saved preference; with none saved
+   the app opens on light (bone). */
 :root[data-theme="dark"] {
   --backdrop: #0A0D12;
   --surface: #10151C;          /* midnight */
   --surface-raised: #19212D;   /* cards */
   --surface-tint: #19212D;
+  --panel: #19212D;
+  --inset: #10151C;
+  --field: #18232F;
+  --header-line: #7CC8EA;
   --line: #2B3545;
   --line-strong: #5C6A80;      /* grey blue, lowered */
   --text: #EDEBE6;             /* bone */
@@ -116,6 +128,9 @@
   --primary-soft: #1D3546;
   --primary-tint: #18232F;
   --star-line: #7CC8EA;
+  --navy: #14213D;
+  --bubble-bg: #FAF9F7;
+  --bubble-text: #14213D;
 
   --success-soft: #12352A;
   --success-text: #7FDCB5;
@@ -446,7 +461,7 @@ body.mascot-theme .btn-primary {
   margin-bottom: var(--sp-4);
   padding: var(--sp-3) var(--sp-4);
   border-radius: var(--r-lg);
-  background: var(--surface-raised);
+  background: var(--panel);
   box-shadow: var(--shadow-sm);
 }
 .reward-settings > summary {
@@ -518,7 +533,7 @@ body.mascot-theme .btn-primary {
   padding: 8px 10px;
   border: 1px solid var(--line);
   border-radius: var(--r-md);
-  background: var(--surface);
+  background: var(--inset);
   color: var(--text);
   font: inherit;
 }
@@ -610,7 +625,7 @@ body.mascot-theme .btn-primary {
 .admin-panel-box {
   width: min(460px, 100%); max-height: 88vh; overflow-y: auto;
   padding: var(--sp-4); border-radius: var(--r-lg);
-  background: var(--surface-raised); box-shadow: 0 18px 40px rgba(16, 21, 28, 0.35);
+  background: var(--panel); box-shadow: 0 18px 40px rgba(16, 21, 28, 0.35);
 }
 .admin-panel-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--sp-3); }
 .admin-panel-head h2 { font-size: 1.2rem; }
@@ -628,7 +643,7 @@ body.mascot-theme .btn-primary {
 .admin-field input[type="text"],
 .admin-field textarea {
   width: 100%; padding: 9px 11px; border: 1px solid var(--line); border-radius: var(--r-md);
-  background: var(--surface); color: var(--text); font: inherit; resize: vertical;
+  background: var(--inset); color: var(--text); font: inherit; resize: vertical;
 }
 .admin-toggles { display: flex; flex-direction: column; gap: var(--sp-2); margin-bottom: var(--sp-3); }
 .admin-toggles label { display: flex; gap: 8px; align-items: flex-start; font-size: var(--fs-sm); color: var(--text-muted); }
@@ -655,7 +670,7 @@ body.mascot-theme .btn-primary {
   overflow-y: auto;
   padding: var(--sp-4);
   border-radius: var(--r-lg);
-  background: var(--surface-raised);
+  background: var(--panel);
   box-shadow: 0 18px 40px rgba(16, 21, 28, 0.35);
   text-align: center;
 }
@@ -715,7 +730,7 @@ body.mascot-theme .btn-primary {
   padding: 10px 16px;
   margin: 10px 0 -4px;
   border-radius: var(--r-lg);
-  background: var(--surface-raised);
+  background: var(--panel);
   box-shadow: var(--shadow-sm);
 }
 
@@ -857,12 +872,12 @@ body.mascot-theme .btn-primary {
 
 /* ---------- 4. Two-tier header ---------- */
 .app-header {
-  background: var(--surface-raised);
+  background: var(--panel);
   border-bottom: 2px solid var(--line);
 }
 
 body.mascot-theme .app-header {
-  border-bottom: 3px solid var(--kid-purple);
+  border-bottom: 3px solid var(--header-line);
 }
 
 .app-header-top {
@@ -962,7 +977,7 @@ body.mascot-theme .identity-avatar {
   align-items: center;
   gap: var(--sp-3);
   padding: var(--sp-3) var(--sp-4);
-  background: var(--surface-raised);
+  background: var(--panel);
   border-bottom: 2px solid var(--line);
 }
 
@@ -1025,7 +1040,7 @@ body.mascot-theme .identity-avatar {
    Business profile in loadSession — so the kids' shared chat screen is never
    touched. It turns the chat header into a dark SaaS dashboard header. */
 body[data-usertype="adult"] .app-header {
-  background: var(--surface-raised);
+  background: var(--panel);
   border-bottom: 1px solid var(--line);
   color: var(--text);
   padding-bottom: var(--sp-2);
@@ -1214,7 +1229,7 @@ body[data-usertype="adult"] .budget-indicator { display: none; }
   gap: var(--sp-3);
 }
 .cp-section {
-  background: var(--surface-raised);
+  background: var(--panel);
   border: 1px solid var(--line);
   border-radius: var(--r-xl);
   box-shadow: var(--shadow-md);
@@ -1797,17 +1812,12 @@ body[data-usertype="adult"] .tool-tab--active {
    are a premium, mascot-free brand hero. They FOLLOW the app's light/dark
    setting like every other screen — the global :root / :root[data-theme="dark"]
    palette drives all the tokens — so only the BACKGROUND is set here, per theme:
-   a warm wash with faint Signal-Orange/Clear-Cyan tints in light, and an Ink
-   gradient with stronger glows in dark (the default). Dark is the premium first
-   impression; switching to light re-skins these screens too, consistently. */
+   plain bone in light (the default), a midnight gradient with glows in dark. */
 #screen-login,
 #screen-profile-picker,
 #screen-level-picker,
 #screen-placement {
-  background:
-    radial-gradient(1100px 620px at 15% -12%, rgba(132, 146, 168, 0.10), transparent 60%),
-    radial-gradient(900px 520px at 95% 112%, rgba(124, 200, 234, 0.10), transparent 58%),
-    var(--surface);
+  background: var(--surface);
 }
 :root[data-theme="dark"] #screen-login,
 :root[data-theme="dark"] #screen-profile-picker,
@@ -2047,13 +2057,16 @@ body[data-usertype="adult"] .tool-tab--active {
 
 /* The kids' section header: all seven Socatei on one animated stage (see
    kidsMascotRow in js/app.js) — a back row of four, a front row of three sitting
-   in the gaps, on the same soft seagrass mound as the old sticker row. */
+   in the gaps, on a neutral panel (a soft blue mound on dark). */
 .kids-stage {
   position: relative;
   width: 100%;
   aspect-ratio: 396 / 250;
   margin: 2px 0 14px;
   border-radius: var(--r-lg);
+  background: var(--primary-soft);
+}
+:root[data-theme="dark"] .kids-stage {
   background: radial-gradient(130% 84% at 50% 100%, rgba(124, 200, 234, 0.26) 0%, rgba(124, 200, 234, 0.10) 48%, transparent 74%);
 }
 .kids-stage .kids-stage-slot { position: absolute; } /* beats .mascot{position:relative} */
@@ -2191,7 +2204,7 @@ body[data-usertype="teen"] {
   --kid-purple: var(--primary);  /* the map's "current" accent → teal now */
   --kid-teal: var(--primary-bright);
 }
-body[data-usertype="teen"] .app-header { border-bottom: 3px solid var(--primary); }
+body[data-usertype="teen"] .app-header { border-bottom: 3px solid var(--header-line); }
 body[data-usertype="teen"] .identity-avatar { border-radius: 14px; background: linear-gradient(135deg, var(--primary), var(--primary-bright)); }
 
 /* ===================== Module cards (level picker) ===================== */
@@ -2597,7 +2610,7 @@ body.mascot-theme .mascot-name {
   flex-wrap: wrap;
   gap: var(--sp-2);
   padding: var(--sp-3) var(--sp-4);
-  background: var(--surface-raised);
+  background: var(--panel);
   border-bottom: 1px solid var(--line);
 }
 
@@ -2723,7 +2736,7 @@ body.mascot-theme .chat-bubble--assistant {
   align-items: flex-end;
   gap: var(--sp-2);
   padding: var(--sp-3) var(--sp-4);
-  background: var(--surface-raised);
+  background: var(--panel);
   border-top: 1px solid var(--line);
 }
 
@@ -2735,7 +2748,7 @@ body.mascot-theme .chat-bubble--assistant {
   padding: 0.7rem 1rem;
   font-family: var(--font-body);
   font-size: var(--fs-base);
-  background: var(--primary-tint);
+  background: var(--field);
   color: var(--text);
 }
 
@@ -2821,7 +2834,7 @@ body.mascot-theme .chat-bubble--assistant {
 .lesson-mascot-prompt {
   margin: 0 var(--sp-4) var(--sp-4);
   padding: var(--sp-3) var(--sp-4);
-  background: var(--surface-raised);
+  background: var(--panel);
   border: 1px solid var(--line);
   border-radius: var(--r-xl);
   box-shadow: var(--shadow-sm);
@@ -3084,7 +3097,7 @@ body.mascot-theme .chat-bubble--assistant {
   flex-direction: column;
   align-items: center;
   gap: var(--sp-2);
-  background: var(--surface-raised);
+  background: var(--panel);
   border-top: 2px solid var(--line);
 }
 
@@ -3169,7 +3182,7 @@ body.mascot-theme .chat-bubble--assistant {
   align-items: center;
   gap: var(--sp-2);
   padding: var(--sp-5) var(--sp-4);
-  background: var(--surface-raised);
+  background: var(--panel);
   border: 1px solid var(--line);
   border-radius: var(--r-xl);
   box-shadow: var(--shadow-md);
@@ -3193,7 +3206,7 @@ body.mascot-theme .chat-bubble--assistant {
   align-items: center;
   gap: var(--sp-3);
   padding: var(--sp-6) var(--sp-4);
-  background: var(--surface-raised);
+  background: var(--panel);
   border: 1px solid var(--line);
   border-radius: var(--r-xl);
   box-shadow: var(--shadow-md);
@@ -3213,7 +3226,7 @@ body.mascot-theme .chat-bubble--assistant {
   width: 12px;
   height: 12px;
   border-radius: 50%;
-  background: var(--surface);
+  background: var(--inset);
   border: 2px solid var(--line);
 }
 .checkpoint-dot--done { background: var(--primary); border-color: var(--primary-text); }
@@ -3299,7 +3312,7 @@ body.mascot-theme .chat-bubble--assistant {
 .lesson-summary {
   width: 100%;
   max-width: 480px;
-  background: var(--surface-raised);
+  background: var(--panel);
   border: 1px solid var(--line);
   border-radius: var(--r-xl);
   padding: var(--sp-4);
@@ -3957,7 +3970,7 @@ body.mascot-theme .chat-bubble--assistant {
   padding: 0 var(--sp-4) var(--sp-4);
 }
 .lesson-cat {
-  background: var(--surface-raised);
+  background: var(--panel);
   border: 1px solid var(--line);
   border-radius: var(--r-xl);
   box-shadow: var(--shadow-md);
@@ -4029,7 +4042,7 @@ body.mascot-theme .chat-bubble--assistant {
   gap: var(--sp-3);
   width: 100%;
   padding: var(--sp-2) var(--sp-3);
-  background: var(--surface);
+  background: var(--inset);
   border: 1px solid var(--line);
   border-radius: var(--r-md);
   cursor: pointer;
@@ -4099,16 +4112,14 @@ body.mascot-theme .chat-bubble--assistant {
 .pace-result { margin: var(--sp-2) 0 0; font-weight: 600; font-size: var(--fs-sm); color: var(--text); }
 .pace-result--fail { color: var(--primary-text); }
 
-/* Same illustrated backdrop as the login screen, softened with a light veil so
-   the white cards over it stay readable. Kid (mascot) screens only — teen and
-   adult keep their own themed canvases. The veil is slightly stronger on the
-   text-heavy chat/reading screens so long passages stay comfortable to read. */
+/* Kid and teen screens: the illustrated backdrop under a bone veil. It stays
+   only a hint, so the canvas reads as bone on every screen. */
 body[data-usertype="child"] #screen-lesson,
 body[data-usertype="child"] #screen-parent-view,
 body[data-usertype="teen"] #screen-lesson,
 body[data-usertype="teen"] #screen-parent-view {
   background:
-    linear-gradient(rgba(237, 235, 230, 0.66), rgba(237, 235, 230, 0.58)),
+    linear-gradient(rgba(237, 235, 230, 0.97), rgba(237, 235, 230, 0.97)),
     url("../assets/socatei/login-scene.svg") center top / cover no-repeat fixed,
     var(--surface);
 }
@@ -4117,7 +4128,7 @@ body[data-usertype="child"] #screen-reading,
 body[data-usertype="teen"] #screen-chat,
 body[data-usertype="teen"] #screen-reading {
   background:
-    linear-gradient(rgba(237, 235, 230, 0.78), rgba(237, 235, 230, 0.82)),
+    linear-gradient(rgba(237, 235, 230, 0.97), rgba(237, 235, 230, 0.97)),
     url("../assets/socatei/login-scene.svg") center top / cover no-repeat fixed,
     var(--surface);
 }
@@ -4154,7 +4165,7 @@ body[data-usertype="teen"] #screen-reading {
 .stats-head strong { font-family: var(--font-display); font-weight: 800; font-size: var(--fs-lg); }
 .stats-card {
   margin: 0 var(--sp-4) var(--sp-3);
-  background: var(--surface-raised);
+  background: var(--panel);
   border: 1px solid var(--line);
   border-radius: var(--r-xl);
   padding: var(--sp-4);
@@ -4175,7 +4186,7 @@ body[data-usertype="teen"] #screen-reading {
   display: flex; flex-direction: column; align-items: center;
   padding: var(--sp-2);
   border-radius: var(--r-md);
-  background: var(--surface);
+  background: var(--inset);
 }
 .stats-fig b { font-family: var(--font-display); font-weight: 800; font-size: var(--fs-xl); line-height: 1; }
 .stats-fig span { font-size: var(--fs-xs); color: var(--text-muted); margin-top: 2px; }
@@ -4424,7 +4435,7 @@ body[data-usertype="teen"] #screen-reading {
   align-items: center;
   gap: var(--sp-3);
   padding: var(--sp-3);
-  background: var(--surface);
+  background: var(--inset);
   border-radius: var(--r-md);
 }
 .rewards-item-ico {
