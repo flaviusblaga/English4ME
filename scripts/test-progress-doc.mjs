@@ -74,16 +74,17 @@ const state = {
 
 const html = buildReportHtml({ state, memberName: "Darius", profileId: "kids-primar" });
 
-check("report names the child", html.includes("Progres — Darius"), true);
-check("report shows the level in Romanian", html.includes("Începător"), true);
-check("report shows current streak", html.includes("<td>5</td>"), true);
+check("report names the child", html.includes("Progress — Darius"), true);
+check("report shows the level", html.includes("Beginner"), true);
+check("report shows total practice days", html.includes("<b>Practice days</b></td><td>23</td>"), true);
+check("  and no streak a child could lose", /streak/i.test(html), false);
 check("report shows points", html.includes("<td>340</td>"), true);
 check("report shows lessons completed", html.includes("<td>17</td>"), true);
 check("counts 4 words seen", html.includes("<td>4</td>"), true);
 check("counts 2 words mastered (level >= 4)", html.includes("<td>2</td>"), true);
 check("lists what to work on", html.includes("confuză he/she"), true);
 check("shows practice days, newest first", html.indexOf("21.07.2026") < html.indexOf("19.07.2026"), true);
-check("states data is not stored elsewhere", html.includes("Nu este stocat pe niciun alt server"), true);
+check("states data is not stored elsewhere", html.includes("not stored on any other server"), true);
 
 // A child's own text must never be able to break the document structure.
 const nasty = buildReportHtml({
@@ -98,8 +99,8 @@ check("  and injects no live script tag", nasty.includes("<script>"), false);
 // Missing fields are normal for a brand-new account — must not throw.
 try {
   const empty = buildReportHtml({ state: {}, memberName: "Nou", profileId: "kids-primar" });
-  check("empty state still renders", empty.includes("Progres — Nou"), true);
-  check("  and says nothing recorded yet", empty.includes("Încă nicio zi înregistrată"), true);
+  check("empty state still renders", empty.includes("Progress — Nou"), true);
+  check("  and says nothing recorded yet", empty.includes("No days recorded yet"), true);
 } catch (err) {
   failures.push(`empty state threw: ${err.message}`);
 }

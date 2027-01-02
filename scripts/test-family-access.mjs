@@ -4,17 +4,45 @@
 // so this drives them with an in-memory KV and adds the extra households via
 // the same admin path the real app uses.
 //
+// The Worker source is not in this (public) repo. The test looks for it in
+// ./worker, then in ../engleza-familie/worker, or wherever WORKER_DIR points,
+// and runs it against THIS repo's js/families.data.js.
+//
 // Run: node scripts/test-family-access.mjs
 
-import {
+import { cpSync, existsSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
+const candidates = process.env.WORKER_DIR
+  ? [resolve(process.env.WORKER_DIR)]
+  : [join(ROOT, "worker"), join(ROOT, "..", "engleza-familie", "worker")];
+const workerDir = candidates.find((dir) => existsSync(join(dir, "src", "families.js")));
+if (!workerDir) {
+  console.error(`NOT RUN: Worker source not found in:\n  ${candidates.join("\n  ")}\nSet WORKER_DIR to the folder that contains src/families.js.`);
+  process.exit(2);
+}
+
+// families.js imports ../../js/families.data.js, so rebuild that layout in a
+// temporary folder.
+const sandbox = mkdtempSync(join(tmpdir(), "e4me-access-"));
+process.on("exit", () => rmSync(sandbox, { recursive: true, force: true }));
+writeFileSync(join(sandbox, "package.json"), '{"type":"module"}');
+cpSync(join(workerDir, "src"), join(sandbox, "worker", "src"), { recursive: true });
+cpSync(join(ROOT, "js", "families.data.js"), join(sandbox, "js", "families.data.js"));
+const load = (file) => import(pathToFileURL(join(sandbox, "worker", "src", file)).href);
+
+const {
   isKnownEmail,
   lookupEmail,
   canReadProgressOf,
   progressMirrorEnabledFor,
   isSuperAdmin,
   upsertFamily,
-} from "../worker/src/families.js";
-import { verifyCaller, AuthError } from "../worker/src/auth.js";
+} = await load("families.js");
+const { verifyCaller, AuthError } = await load("auth.js");
 
 let passed = 0;
 const failures = [];
@@ -52,10 +80,11 @@ check("lookup is case/space insensitive", !!(await lookupEmail(env, "  FlaviusBl
 check("parent reads own child", await canReadProgressOf(env, "flaviusblaga@gmail.com", "blagadariusmarcus@gmail.com"), true);
 check("other parent in same family reads child", await canReadProgressOf(env, "andrea.bartha1@gmail.com", "raresoblaga@gmail.com"), true);
 check("OTHER family's parent CANNOT read Darius", await canReadProgressOf(env, "tata@gmail.com", "blagadariusmarcus@gmail.com"), false);
-check("Flavius CANNOT read another family's child", await canReadProgressOf(env, "flaviusblaga@gmail.com", "copil1@gmail.com"), false);
+check("another family's parent CANNOT read a third family's child", await canReadProgressOf(env, "ionescu@gmail.com", "copil1@gmail.com"), false);
+check("another family's kid CANNOT read Darius", await canReadProgressOf(env, "copil1@gmail.com", "blagadariusmarcus@gmail.com"), false);
 check("KV parent reads own KV child (mirror on)", await canReadProgressOf(env, "tata@gmail.com", "copil1@gmail.com"), true);
 check("stranger CANNOT read anything", await canReadProgressOf(env, "random@gmail.com", "blagadariusmarcus@gmail.com"), false);
-check("CANNOT read a stranger's record either", await canReadProgressOf(env, "flaviusblaga@gmail.com", "random@gmail.com"), false);
+check("parent CANNOT read a stranger's record", await canReadProgressOf(env, "tata@gmail.com", "random@gmail.com"), false);
 
 // ---- kids are not admins of each other ----
 check("kid CANNOT read sibling", await canReadProgressOf(env, "blagadariusmarcus@gmail.com", "raresoblaga@gmail.com"), false);
@@ -73,6 +102,8 @@ check("Flavius is super-admin", isSuperAdmin("flaviusblaga@gmail.com"), true);
 check("Andrea is super-admin", isSuperAdmin("andrea.bartha1@gmail.com"), true);
 check("a KV parent is NOT super-admin", isSuperAdmin("tata@gmail.com"), false);
 check("a stranger is NOT super-admin", isSuperAdmin("random@gmail.com"), false);
+// Deliberate: the Control Panel shows super-admins every family.
+check("super-admin CAN read another family's child", await canReadProgressOf(env, "flaviusblaga@gmail.com", "copil1@gmail.com"), true);
 
 // ---- token handling ----
 const noHeader = new Request("https://example.com/chat");
