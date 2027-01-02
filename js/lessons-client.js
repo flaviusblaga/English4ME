@@ -1419,11 +1419,31 @@ function buildOptions(allWords, correctWord, field) {
   );
 }
 
+// Options for "pick the picture". A word with its own drawing (`img`) is only
+// shown next to other drawings from the same unit: one drawing among emoji
+// would give the answer away. `picNot` lists words whose drawing could pass
+// for this one; `picWith` names the one that must be there too (inside and
+// outside are the only scenes with a background). Too few drawings in the pool: emoji for all four, as before.
+function buildPictureOptions(allWords, word) {
+  if (word.img) {
+    const unit = word.img.split("-")[0];
+    const others = shuffle(
+      allWords.filter((w) => w.en !== word.en && w.img && w.img.split("-")[0] === unit && !(word.picNot || []).includes(w.en))
+    )
+      .sort((a, b) => (b.en === word.picWith) - (a.en === word.picWith))
+      .slice(0, 3);
+    if (others.length === 3) {
+      return shuffle([word, ...others].map((w) => ({ value: w.emoji, img: w.img, isCorrect: w === word })));
+    }
+  }
+  return buildOptions(allWords.filter((w) => !(word.picNot || []).includes(w.en)), word, "emoji");
+}
+
 // Builds the 16-question shuffled exercise queue for a lesson (8 words x 2 types).
 export function buildExerciseQueue(lesson) {
   const questions = [];
   for (const word of lesson.words) {
-    questions.push({ type: "picture", word, options: buildOptions(lesson.words, word, "emoji") });
+    questions.push({ type: "picture", word, options: buildPictureOptions(lesson.words, word) });
     questions.push({ type: "translation", word, options: buildOptions(lesson.words, word, "en") });
   }
   return shuffle(questions);
@@ -1448,7 +1468,7 @@ export const ALL_BEGINNER_WORDS = LESSONS.flatMap((l) => l.words);
 export function buildWordQuestion(word, allWords, type) {
   switch (type) {
     case "listen":
-      return { type, word, options: buildOptions(allWords, word, "emoji") };
+      return { type, word, options: buildPictureOptions(allWords, word) };
     case "en-ro":
       return { type, word, options: buildOptions(allWords, word, "ro") };
     case "translation":
@@ -1461,7 +1481,7 @@ export function buildWordQuestion(word, allWords, type) {
       return { type, word, options: [], tokens: shuffle(word.en.split("")) };
     case "picture":
     default:
-      return { type: "picture", word, options: buildOptions(allWords, word, "emoji") };
+      return { type: "picture", word, options: buildPictureOptions(allWords, word) };
   }
 }
 
@@ -1473,13 +1493,13 @@ function buildBlankOptions(sentence) {
   return shuffle(options);
 }
 
+// `picWrong`: whole wrong sentences, for a sentence whose drawing can tell "in"
+// from "on" and "under" (the blank's own distractors must fail on grammar).
 function buildPictureSentenceOptions(sentence) {
+  const wrong = sentence.picWrong || sentence.distractorWords.map((w) => sentence.blankSentence.replace("____", w));
   const options = [
     { value: sentence.en, isCorrect: true },
-    ...sentence.distractorWords.map((w) => ({
-      value: sentence.blankSentence.replace("____", w),
-      isCorrect: false,
-    })),
+    ...wrong.map((value) => ({ value, isCorrect: false })),
   ];
   return shuffle(options);
 }

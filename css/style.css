@@ -3008,6 +3008,44 @@ body.mascot-theme .chat-bubble--assistant {
   cursor: default;
 }
 
+/* Lesson drawings: cream background of their own, so they read the same in
+   the light and the dark theme. */
+.lesson-picture {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: var(--r-md);
+}
+
+.lesson-question-stem .lesson-picture {
+  width: min(100%, 200px);
+  margin: 0 auto;
+}
+
+.lesson-question-stem--spell .lesson-picture {
+  width: 150px;
+  margin-bottom: 8px;
+}
+
+.lesson-options-grid--emoji .lesson-option-btn--picture {
+  padding: 6px;
+}
+
+/* Wide screens: the four drawings side by side, so they fit without scrolling. */
+@media (min-width: 900px) {
+  .lesson-options-grid--emoji:has(.lesson-option-btn--picture) {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* On a cream drawing a thin border is easy to miss: the answer gets a thick one. */
+.lesson-option-btn--picture.lesson-option-btn--correct,
+.lesson-option-btn--picture.lesson-option-btn--incorrect {
+  border-width: 4px;
+  padding: 3.5px;
+}
+
 .lesson-option-btn--correct {
   border-color: var(--success);
   background: var(--success-soft);

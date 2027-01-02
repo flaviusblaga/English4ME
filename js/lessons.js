@@ -1396,6 +1396,19 @@ function setupRoHint(question) {
   }
 }
 
+// A lesson drawing (assets/lessons/<img>.webp). If it cannot load, the emoji
+// takes its place, so a question never shows an empty picture.
+function lessonPicture(img, emoji, alt) {
+  const pic = document.createElement("img");
+  pic.className = "lesson-picture";
+  pic.width = 480;
+  pic.height = 480;
+  pic.alt = alt;
+  pic.onerror = () => pic.replaceWith(document.createTextNode(emoji));
+  pic.src = `assets/lessons/${img}.webp`;
+  return pic;
+}
+
 function renderQuestion() {
   const question = currentQueue[currentIndex];
   const tier = currentTierConfig();
@@ -1445,7 +1458,11 @@ function renderQuestion() {
   // picture and the Romanian meaning — never the English, that IS the answer.
   if (question.type === "spell") {
     stem.hidden = false;
-    stem.textContent = `${question.word.emoji}  ${question.word.ro}`;
+    if (question.word.img) {
+      stem.replaceChildren(lessonPicture(question.word.img, question.word.emoji, ""), question.word.ro);
+    } else {
+      stem.textContent = `${question.word.emoji}  ${question.word.ro}`;
+    }
     stem.className = "lesson-question-stem lesson-question-stem--spell";
     stem.style.cursor = "default";
     stem.onclick = null;
@@ -1524,7 +1541,11 @@ function renderQuestion() {
   } else if (question.type === "fill-blank") {
     stem.textContent = question.sentence.blankSentence;
   } else if (question.type === "picture-sentence") {
-    stem.textContent = question.sentence.emoji;
+    if (question.sentence.img) {
+      stem.replaceChildren(lessonPicture(question.sentence.img, question.sentence.emoji, "Picture for this question"));
+    } else {
+      stem.textContent = question.sentence.emoji;
+    }
   } else if (question.type === "grammar-mcq") {
     stem.textContent = question.mcq.q;
   } else if (question.type === "grammar-fix") {
@@ -1571,11 +1592,16 @@ function renderQuestion() {
   );
 
   optionsGrid.innerHTML = "";
-  for (const option of question.options) {
+  for (const [i, option] of question.options.entries()) {
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "lesson-option-btn";
-    btn.textContent = option.value;
+    if (option.img) {
+      btn.classList.add("lesson-option-btn--picture");
+      btn.append(lessonPicture(option.img, option.value, `Picture ${i + 1}`));
+    } else {
+      btn.textContent = option.value;
+    }
     btn.addEventListener("click", () => handleOptionAnswer(option, btn));
     optionsGrid.appendChild(btn);
   }
