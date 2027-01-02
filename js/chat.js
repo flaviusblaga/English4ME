@@ -23,7 +23,7 @@ import {
   speakLines,
 } from "./voice.js";
 import { buildWeeklyPlan, weeklyPlanItemHtml } from "./weekly-plan.js";
-import { isSuperAdmin } from "./profile.js";
+import { isSuperAdmin } from "./my-family.js";
 
 const ROLLING_WINDOW_SIZE = 10; // messages (not turns) sent to the Worker each request
 const MAX_STORED_TURNS = 20; // messages kept in Drive before older ones are dropped

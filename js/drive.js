@@ -1,19 +1,14 @@
 import { fetchServerState, saveServerState } from "./worker-client.js";
-import { FAMILIES, lookupEmailIn } from "./families.data.js";
+import { usesServerState } from "./my-family.js";
 
 const DRIVE_FILES_URL = "https://www.googleapis.com/drive/v3/files";
 const DRIVE_UPLOAD_URL = "https://www.googleapis.com/upload/drive/v3/files";
 
-// Accounts whose learning state lives on the Worker (KV) instead of Google
-// Drive: the app owner's OWN family, because its children sign in with Google
-// Family Link (supervised) accounts that Google blocks from granting the Drive
-// scope. Everyone else keeps their data in their own Drive, unchanged. The
-// Worker enforces the same gate server-side, so this is convenience, not
-// security.
-function usesServerState(email) {
-  const found = email ? lookupEmailIn(FAMILIES, email) : null;
-  return !!found && found.family.id === "blaga";
-}
+// usesServerState: accounts whose learning state lives on the Worker (KV)
+// instead of Google Drive. That is the app owner's OWN family, because its
+// children sign in with Google Family Link (supervised) accounts that Google
+// blocks from granting the Drive scope. Everyone else keeps their data in their
+// own Drive. The Worker decides which it is, and enforces it on /state.
 
 function fileNameForProfile(profileId) {
   return `engleza-familie-${profileId}.json`;
@@ -259,9 +254,9 @@ export async function getOrCreateState(accessToken, { profileId, userEmail, disp
 
 export async function saveState(accessToken, fileId, data) {
   data.lastUpdatedAt = new Date().toISOString();
-  // Server-state accounts have no Drive file (fileId is null) — save to the
-  // Worker by the profileId carried in the state itself.
-  if (usesServerState(data.userEmail)) {
+  // Server-state accounts have no Drive file (getOrCreateState gave them a null
+  // fileId) — save to the Worker by the profileId carried in the state itself.
+  if (!fileId) {
     await saveServerState(data.profileId, data);
     return;
   }

@@ -5,9 +5,6 @@ import { initLessons, flushLessonProgress, applyPendingResets } from "./lessons.
 import { initReading } from "./reading.js";
 import {
   getProfile,
-  MEMBERS,
-  membersForEmail,
-  getMember,
   getMemberPlacement,
   clearMemberPlacement,
   getMemberSchoolPlacement,
@@ -15,14 +12,13 @@ import {
   getMemberAvatar,
   setMemberAvatar,
   avatarOptionsFor,
-  isSuperAdmin,
 } from "./profile.js";
-import { fetchMyFamily, adminListFamilies, adminSaveFamily, adminDeleteFamily, fetchMemberSchool } from "./worker-client.js";
+import { loadMyFamily, forgetMyFamily, isSuperAdmin } from "./my-family.js";
+import { adminListFamilies, adminSaveFamily, adminDeleteFamily, fetchMemberSchool } from "./worker-client.js";
 import { gradeHasContent, tierForGrade, GRADE_LABELS } from "./school.js";
 import { getRememberedProfileId, rememberProfileId } from "./profile-picker.js";
 import { loadFamilyRewards } from "./rewards.js";
 import { initParentView, setParentChildren, setAllFamiliesChildren } from "./parent-view.js";
-import { FAMILIES } from "./families.data.js";
 import { initPwa } from "./pwa.js";
 import { initPlacement } from "./placement.js";
 import { initSchoolPlacement, placementBelowFloor } from "./school-placement.js";
@@ -35,7 +31,8 @@ let currentSession = null; // { accessToken, userEmail, displayName, fileId, sta
 let memberSchool = null; // { grade, startDate } of the current kid or teen's school year, or null
 let memberSchoolByParent = false; // true when a parent set it (then the child can't retake the test)
 let currentMember = null; // which family member is active — lets "Levels" return to this kid's level picker
-let currentFamilyMembers = []; // members shown in the picker (static OR admin-added via KV)
+let currentFamilyMembers = []; // members shown in the picker (the account's own family, from the Worker)
+let pickerRender = 0; // only the latest renderProfilePicker() call may draw
 // The super-admin lands on a sectioned hub (Adult / Teens / Kids / Admin) so
 // they can step into each user experience or the admin area separately. This
 // tracks which the hub is showing: "hub" (the four cards), or a group key
@@ -104,8 +101,8 @@ function openChat(lessonWordList) {
 // the registry, so it works for every family without hardcoding), then shows
 // the parent view. A child has several emails; the first is their primary.
 function openParentView() {
-  // currentFamilyMembers already holds this adult's family (static or KV),
-  // resolved by renderProfilePicker — so the child dropdown works for both.
+  // currentFamilyMembers already holds this adult's family, resolved by
+  // renderProfilePicker.
   const kids = currentFamilyMembers
     .filter((m) => m.kind === "kid")
     .map((m) => ({ name: m.name, email: (m.emails || [])[0] }))
@@ -153,17 +150,16 @@ async function openControlPanel() {
 }
 
 // Control Panel → "Progres copii": the super-admin's CROSS-family view. Lists
-// every family's children (static families from the app + admin-added KV ones,
-// static winning on id like the Worker), grouped by family. The Worker
-// authorises the super-admin to read/reset any of them.
+// every family's children (the super-admin's own family + the admin-added ones),
+// grouped by family. The Worker authorises the super-admin to read/reset any of
+// them.
 async function openControlPanelProgress() {
-  let all = FAMILIES;
+  const own = await loadMyFamily(currentUser.email);
+  let all = [{ name: own.familyName, members: own.members }];
   try {
-    const kv = (await adminListFamilies()).families || [];
-    const staticIds = new Set(FAMILIES.map((f) => f.id));
-    all = [...FAMILIES, ...kv.filter((f) => !staticIds.has(f.id))];
+    all = [...all, ...((await adminListFamilies()).families || [])];
   } catch {
-    /* KV unreachable — fall back to the static families we already have */
+    /* Worker unreachable — fall back to the family we already have */
   }
   setAllFamiliesChildren(all);
   showScreen("parent-view");
@@ -207,24 +203,25 @@ async function handleLogin() {
 }
 
 async function renderProfilePicker() {
+  const render = ++pickerRender;
   const list = el("profile-picker-list");
   list.innerHTML = "";
   const remembered = getRememberedProfileId(); // now stores the last MEMBER id
 
   const levelLabel = { "kids-primar": "Playroom", "kids-intermediate": "Adventure", "kids-advanced": "Storytime", "kids-expert": "Mastery Cup", "teen": "Teen 14-18" };
 
-  // The static registry is the author's own household (works offline). A family
-  // added from the admin menu lives only in KV, so if the static lookup finds
-  // nothing, ask the Worker for the caller's own family.
-  let visibleMembers = membersForEmail(currentUser ? currentUser.email : null);
-  if (visibleMembers.length === 0 && currentUser) {
+  // Who this account may see comes from the Worker: an adult gets their whole
+  // family, a child or teen only their own tile, an unknown address nothing.
+  let visibleMembers = [];
+  let loadError = null;
+  if (currentUser) {
     try {
-      const mine = await fetchMyFamily();
-      visibleMembers = mine.members || [];
-    } catch {
-      /* Worker unreachable — fall through to the empty-state notice below */
+      visibleMembers = (await loadMyFamily(currentUser.email)).members;
+    } catch (err) {
+      loadError = err;
     }
   }
+  if (render !== pickerRender) return; // a newer call is drawing the picker
   currentFamilyMembers = visibleMembers;
 
   const superAdmin = !!(currentUser && isSuperAdmin(currentUser.email));
@@ -237,9 +234,11 @@ async function renderProfilePicker() {
     // than the thing keeping them out.
     const notice = document.createElement("p");
     notice.className = "profile-picker-empty";
-    notice.textContent = currentUser
-      ? t("picker.notEnrolled", { email: currentUser.email })
-      : t("picker.signInToSee");
+    notice.textContent = !currentUser
+      ? t("picker.signInToSee")
+      : loadError
+        ? t("picker.loadFailed", { msg: loadError.message })
+        : t("picker.notEnrolled", { email: currentUser.email });
     list.appendChild(notice);
     return;
   }
@@ -1117,6 +1116,7 @@ function showSessionError(err) {
 
 function handleLogout() {
   signOut();
+  forgetMyFamily();
   currentUser = null;
   currentSession = null;
   currentMember = null;

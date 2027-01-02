@@ -1,6 +1,6 @@
 import { saveState, saveRecapToDrive } from "./drive.js";
 import { publishProgressDoc } from "./progress-doc.js";
-import { parentEmailsForEmail } from "./profile.js";
+import { parentEmailsForEmail } from "./my-family.js";
 import {
   getCategories,
   getStructuredLesson,

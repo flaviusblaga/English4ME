@@ -1,14 +1,28 @@
 import { test, expect } from "@playwright/test";
 
-// A member of the STATIC "blaga" family (js/families.data.js). The picker for a
-// static family is built entirely from that registry — no network — so seeding
-// a still-valid cached session restores straight to the picker, hermetically.
-const STATIC_FAMILY_SESSION = {
+// A seeded, still-valid session restores straight to the picker; the Worker's
+// answer about the account's family is played by a stand-in. All invented.
+const WORKER = /workers\.dev/;
+const SESSION = {
   accessToken: "test-token",
   expiresAt: Date.now() + 3600_000,
-  email: "flaviusblaga@gmail.com",
-  name: "Flavius",
+  email: "tata@example.com",
+  name: "Tata",
 };
+const adult = { id: "tata", name: "Tata", emoji: "💼", kind: "adult", profileId: "business-conversational", img: "assets/socatei/tata-sticker.png", emails: ["tata@example.com"] };
+const kid = { id: "copil1", name: "Copil Test", emoji: "🦫", kind: "kid", profileId: null, img: "assets/socatei/bobo-sticker.png", emails: ["copil1@example.com"] };
+const HOME_ADMIN = { familyName: "Familia Test", members: [adult, kid], superAdmin: true, serverState: true, reportTo: [] };
+
+const CORS = { "access-control-allow-origin": "*", "access-control-allow-headers": "*", "access-control-allow-methods": "*" };
+
+// Must be called before page.goto(); a later call wins over the one in beforeEach.
+function workerAnswers(page, body, status = 200) {
+  return page.route(WORKER, (route) =>
+    route.request().url().endsWith("/me/family") || route.request().method() === "OPTIONS"
+      ? route.fulfill({ status: route.request().method() === "OPTIONS" ? 204 : status, headers: CORS, json: route.request().method() === "OPTIONS" ? undefined : body })
+      : route.abort()
+  );
+}
 
 test.beforeEach(async ({ page }) => {
   await page.route(
@@ -19,7 +33,43 @@ test.beforeEach(async ({ page }) => {
     try {
       localStorage.setItem("engleza-familie:session", JSON.stringify(session));
     } catch { /* private mode — test will just land on login */ }
-  }, STATIC_FAMILY_SESSION);
+  }, SESSION);
+  await workerAnswers(page, HOME_ADMIN);
+});
+
+test("an invited parent sees their own family, without the admin area", async ({ page }) => {
+  await workerAnswers(page, { ...HOME_ADMIN, superAdmin: false, serverState: false });
+  await page.goto("/index.html");
+  await expect(page.locator("#profile-picker-list")).toContainText("Tata");
+  await expect(page.locator("#profile-picker-list")).toContainText("Copil Test");
+  await expect(page.locator(".section-card--admin")).toHaveCount(0);
+});
+
+test("a child sees only their own tile", async ({ page }) => {
+  await workerAnswers(page, { ...HOME_ADMIN, members: [kid], superAdmin: false, reportTo: ["tata@example.com"] });
+  await page.goto("/index.html");
+  await expect(page.locator(".kid-card")).toHaveCount(1);
+  await expect(page.locator(".adult-card, .section-card")).toHaveCount(0);
+});
+
+test("an account in no family is told so", async ({ page }) => {
+  await workerAnswers(page, { error: "not_enrolled" }, 403);
+  await page.goto("/index.html");
+  await expect(page.locator(".profile-picker-empty")).toContainText("isn't enrolled");
+});
+
+test("a server outage is not reported as 'not enrolled'", async ({ page }) => {
+  await page.route(WORKER, (route) => route.abort());
+  await page.goto("/index.html");
+  await expect(page.locator(".profile-picker-empty")).toContainText("Couldn't load your family");
+});
+
+test("after one visit the picker survives a server outage", async ({ page }) => {
+  await page.goto("/index.html");
+  await expect(page.locator(".section-card--admin")).toBeVisible();
+  await page.route(WORKER, (route) => route.abort());
+  await page.reload();
+  await expect(page.locator(".section-card--admin")).toBeVisible();
 });
 
 test("super-admin lands on the section hub and can drill into a group", async ({ page }) => {
@@ -28,23 +78,23 @@ test("super-admin lands on the section hub and can drill into a group", async ({
 
   await page.goto("/index.html");
 
-  // The seeded account (flaviusblaga@gmail.com) is a super-admin, so it lands on
+  // The seeded account (tata@example.com) is a super-admin, so it lands on
   // the sectioned hub (Adult / Teens / Kids / Admin), NOT the member tiles.
   await expect(page.locator("#screen-profile-picker")).toBeVisible();
   await expect(page.locator(".section-card--adult")).toBeVisible();
   await expect(page.locator(".section-card--kid")).toBeVisible();
   await expect(page.locator(".section-card--admin")).toBeVisible();
   // Members are not shown until a section is opened.
-  await expect(page.locator("#profile-picker-list")).not.toContainText("Flavius");
+  await expect(page.locator("#profile-picker-list")).not.toContainText("Tata");
 
   // Drilling into Adult reveals the adult member(s); Back returns to the hub,
   // and Kids reveals the children.
   await page.locator(".section-card--adult").click();
-  await expect(page.locator("#profile-picker-list")).toContainText("Flavius");
+  await expect(page.locator("#profile-picker-list")).toContainText("Tata");
   await page.locator(".section-back").click();
   await expect(page.locator(".section-card--kid")).toBeVisible();
   await page.locator(".section-card--kid").click();
-  await expect(page.locator("#profile-picker-list")).toContainText("Darius");
+  await expect(page.locator("#profile-picker-list")).toContainText("Copil Test");
 
   expect(errors, `uncaught page errors:\n${errors.join("\n")}`).toEqual([]);
 });

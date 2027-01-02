@@ -19,10 +19,12 @@ const OUT = join(ROOT, "worker", "dist", "worker.bundle.js");
 // Dependency order: a module must appear after everything it uses. index.js is
 // always last because it wires everything together.
 // A path starting with "js/" is read from the project ROOT instead of
-// worker/src — that is how the family registry stays a single file shared with
-// the browser (see js/families.data.js).
+// worker/src — that is how the family rules stay a single file shared with the
+// browser (see js/families.data.js). The people are in families.home.js, which
+// exists only next to the Worker source.
 const MODULES = [
   "js/families.data.js",
+  "families.home.js",
   "cors.js",
   "prompts/business-conversational.js",
   "prompts/kids-primar.js",

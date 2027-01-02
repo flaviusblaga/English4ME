@@ -42,7 +42,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px;paddin
 <main class="w">
 <section id="en" lang="en">
 <h1>Privacy policy</h1>
-<p class="upd">Last updated: 19 December 2026</p>
+<p class="upd">Last updated: 2 January 2027</p>
 
 <h2>Who we are</h2>
 <div class="card"><dl>
@@ -61,16 +61,25 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px;paddin
 <table>
 <tr><th>Data</th><th>Where</th><th>Why</th></tr>
 <tr><td>Google account email and name, profile picture</td><td>Shown by Google at sign-in; the email is checked against the family allowlist on our server (Cloudflare Worker)</td><td>To let only invited family members in</td></tr>
-<tr><td>Lesson progress, points, level, streaks</td><td>In the user's own Google Drive, in a hidden app folder (appDataFolder). For families who cannot use Drive (e.g. Family Link accounts), on our server in Cloudflare KV</td><td>To continue where you left off, on any device</td></tr>
-<tr><td>Family settings: rewards, child's school grade and start date</td><td>Cloudflare KV, per family</td><td>So every device in the family sees the same settings</td></tr>
+<tr><td>Lesson progress, points, level, streaks, latest chat messages and a short summary of them</td><td>In the user's own Google Drive, in a hidden app folder (appDataFolder). For families who cannot use Drive (e.g. Family Link accounts), on our server in Cloudflare KV</td><td>To continue where you left off, on any device</td></tr>
+<tr><td>Family list: family name, members' names and email addresses</td><td>On our server (Cloudflare). After sign-in the app receives only your own family and keeps a copy in your browser until you sign out</td><td>To show you the right profiles</td></tr>
+<tr><td>Family settings: rewards, child's school grade and start date, lessons a parent asked to reset</td><td>Cloudflare KV, per family</td><td>So every device in the family sees the same settings</td></tr>
 <tr><td>Usage cost counter per user (number of AI requests and their cost)</td><td>Cloudflare KV</td><td>To keep a fair monthly limit per person</td></tr>
-<tr><td>Chat messages with the characters</td><td>Sent to Anthropic (Claude) to get a reply; not stored by us, unless the family has asked for the parent dashboard copy, which is then kept in Cloudflare KV</td><td>To run the conversation practice</td></tr>
+<tr><td>Chat messages with the characters</td><td>Sent to Anthropic (Claude) to get a reply; no copy for the parent dashboard is kept, unless the family has asked for it. That copy (messages and progress) is then kept in Cloudflare KV</td><td>To run the conversation practice</td></tr>
 <tr><td>Text read aloud</td><td>Sent to Google Cloud Text-to-Speech through our server</td><td>To play the British voices</td></tr>
 <tr><td>Voice when you press the microphone</td><td>Handled by your browser's speech recognition (in Chrome this is processed by Google)</td><td>To check speaking exercises</td></tr>
 <tr><td>Sign-in token, theme, placement result, sound settings</td><td>Your browser (localStorage), on your device only</td><td>To keep you signed in and remember preferences</td></tr>
 <tr><td>Optional progress report for parents</td><td>A Google Doc created in the child's Drive and shared only with the parents of that family</td><td>So parents can follow progress</td></tr>
 </table>
-<p>We do not ask for and do not store passwords (Google handles sign-in), payment data, addresses or phone numbers.</p>
+<p>We do not ask for and do not store passwords (Google handles sign-in), payment data, home addresses or phone numbers.</p>
+
+<h2>Who can see what</h2>
+<ul>
+  <li>Parents see only the children in their own family. Children see only their own profile.</li>
+  <li>The app's administrators see each family's names and email addresses and the children's school grade, and can change that grade or reset lessons.</li>
+  <li>The administrators can see a child's progress and conversations in the app only if the family has asked for the parent dashboard copy. It is off by default.</li>
+  <li>The progress report (Google Doc) is not shared with the administrators, except in their own family.</li>
+</ul>
 
 <h2>Legal basis</h2>
 <ul>
@@ -98,7 +107,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px;paddin
 
 <section id="ro" lang="ro">
 <h1>Politica de confidențialitate</h1>
-<p class="upd">Ultima actualizare: 19 decembrie 2026</p>
+<p class="upd">Ultima actualizare: 2 ianuarie 2027</p>
 
 <h2>Cine suntem</h2>
 <div class="card"><dl>
@@ -117,16 +126,25 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px;paddin
 <table>
 <tr><th>Date</th><th>Unde</th><th>De ce</th></tr>
 <tr><td>Emailul și numele contului Google, poza de profil</td><td>Afișate de Google la autentificare; emailul e verificat pe serverul nostru (Cloudflare Worker) în lista familiilor invitate</td><td>Ca să intre doar membrii invitați</td></tr>
-<tr><td>Progresul lecțiilor, punctele, nivelul, seriile de zile</td><td>În Google Drive-ul utilizatorului, într-un folder ascuns al aplicației (appDataFolder). Pentru familiile care nu pot folosi Drive (de ex. conturi Family Link), pe serverul nostru, în Cloudflare KV</td><td>Ca să continui de unde ai rămas, pe orice dispozitiv</td></tr>
-<tr><td>Setările familiei: recompense, clasa copilului și data de început</td><td>Cloudflare KV, per familie</td><td>Ca toate dispozitivele familiei să vadă aceleași setări</td></tr>
+<tr><td>Progresul lecțiilor, punctele, nivelul, seriile de zile, ultimele mesaje din conversații și un scurt rezumat al lor</td><td>În Google Drive-ul utilizatorului, într-un folder ascuns al aplicației (appDataFolder). Pentru familiile care nu pot folosi Drive (de ex. conturi Family Link), pe serverul nostru, în Cloudflare KV</td><td>Ca să continui de unde ai rămas, pe orice dispozitiv</td></tr>
+<tr><td>Lista familiei: numele familiei, numele și adresele de email ale membrilor</td><td>Pe serverul nostru (Cloudflare). După autentificare, aplicația primește doar familia ta și îi păstrează o copie în browser până te deconectezi</td><td>Ca să vezi profilurile potrivite</td></tr>
+<tr><td>Setările familiei: recompense, clasa copilului și data de început, lecțiile pe care un părinte a cerut să fie reluate</td><td>Cloudflare KV, per familie</td><td>Ca toate dispozitivele familiei să vadă aceleași setări</td></tr>
 <tr><td>Contorul de utilizare per persoană (câte cereri AI și costul lor)</td><td>Cloudflare KV</td><td>Ca să păstrăm o limită lunară corectă</td></tr>
-<tr><td>Mesajele din conversațiile cu personajele</td><td>Trimise la Anthropic (Claude) ca să primească răspuns; nu le stocăm, cu excepția familiilor care au cerut copia pentru tabloul părintelui, păstrată atunci în Cloudflare KV</td><td>Pentru exersarea conversației</td></tr>
+<tr><td>Mesajele din conversațiile cu personajele</td><td>Trimise la Anthropic (Claude) ca să primească răspuns; nu păstrăm o copie pentru tabloul părintelui, decât dacă familia a cerut-o. Copia (mesaje și progres) stă atunci în Cloudflare KV</td><td>Pentru exersarea conversației</td></tr>
 <tr><td>Textul citit cu voce</td><td>Trimis la Google Cloud Text-to-Speech prin serverul nostru</td><td>Pentru vocile britanice</td></tr>
 <tr><td>Vocea, când apeși microfonul</td><td>Procesată de recunoașterea vocală a browserului (în Chrome, de Google)</td><td>Pentru exercițiile de vorbit</td></tr>
 <tr><td>Tokenul de autentificare, tema, rezultatul testului de plasare, setările de sunet</td><td>Browserul tău (localStorage), doar pe dispozitiv</td><td>Ca să rămâi conectat și să-ți păstrăm preferințele</td></tr>
 <tr><td>Raportul opțional de progres pentru părinți</td><td>Un document Google creat în Drive-ul copilului și partajat doar cu părinții din acea familie</td><td>Ca părinții să urmărească progresul</td></tr>
 </table>
-<p>Nu cerem și nu stocăm parole (autentificarea o face Google), date de plată, adrese sau numere de telefon.</p>
+<p>Nu cerem și nu stocăm parole (autentificarea o face Google), date de plată, adresa de acasă sau numere de telefon.</p>
+
+<h2>Cine poate vedea ce</h2>
+<ul>
+  <li>Părinții văd doar copiii din familia lor. Copiii văd doar profilul lor.</li>
+  <li>Administratorii aplicației văd numele și adresele de email ale fiecărei familii și clasa copiilor și pot schimba clasa sau reseta lecții.</li>
+  <li>Administratorii pot vedea în aplicație progresul și conversațiile unui copil doar dacă familia a cerut copia pentru tabloul părintelui. Ea e oprită la început.</li>
+  <li>Raportul de progres (documentul Google) nu li se partajează administratorilor, în afară de cel din propria familie.</li>
+</ul>
 
 <h2>Temeiul legal</h2>
 <ul>

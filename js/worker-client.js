@@ -155,8 +155,8 @@ export async function saveFamilyRewards(rewards) {
   return response.json();
 }
 
-// The signed-in account's OWN family, from the combined registry (static +
-// admin-added). Used to render the picker for families that live only in KV.
+// The signed-in account's OWN family: { familyName, members, superAdmin,
+// serverState, reportTo }. Read it through js/my-family.js, which keeps it.
 export async function fetchMyFamily() {
   const response = await fetch(`${CONFIG.WORKER_URL}/me/family`, { headers: authHeaders() });
   if (!response.ok) throw await failFrom(response);

@@ -7,35 +7,52 @@ E scris ca să poată fi copiat ca atare într-un mesaj.
 
 ## Ce e „English4ME"
 
-O aplicație de învățat engleza pe care am făcut-o pentru copiii mei. O găzduiesc eu,
-pe cont propriu, și o ofer gratuit. Nu e un produs comercial și nu are în spate o firmă.
+O aplicație de învățat engleza pe care am făcut-o pentru copiii mei și pe care o ofer
+gratuit, doar pe invitație. Operatorul ei este firma mea, Soulvibes SRL. Nu are reclame,
+plăți sau vânzare de date. Politica completă: https://english4me.networth.ro/privacy.html
 
 ## Ce date se salvează și unde
 
 **În Google Drive-ul fiecărui copil (privat)**
-Progresul, punctajul și nivelul se salvează într-un folder ascuns din contul Google
-**al copilului**. Eu nu am acces la el — nici tehnic, nici altfel.
+Progresul, punctajul, nivelul, ultimele mesaje din conversații și un scurt rezumat al lor
+se salvează într-un folder ascuns din contul Google **al copilului**. Eu nu am acces la el.
 
 **Cum vezi tu ce a exersat copilul**
-Aplicația creează automat un document Google numit **„English4ME — Progres [nume]"**,
+Aplicația creează automat un document Google numit **„english4Me — Progress [nume]"**,
 îl păstrează în Drive-ul copilului și **ți-l partajează ție**. Primești un email cu
 linkul, o singură dată. Documentul se actualizează singur, o dată pe zi, și conține
-punctajul, șirul de zile, câte cuvinte știe și ce mai are de exersat.
+punctajul, zilele în care a exersat, câte cuvinte știe și ce mai are de exersat.
 
-✅ **Acest document circulă doar între contul copilului tău și al tău.
-La mine nu ajunge nimic.** Nu am cum să văd progresul copilului tău.
+Documentul circulă doar între contul copilului tău și adresele părinților din familia ta.
+Mie nu mi se partajează.
 
-**Ce NU se salvează:** conversațiile copilului (nu se stochează nicăieri în afara
-dispozitivului lui), parole (autentificarea e făcută integral de Google — eu nu văd
-nicio parolă), date de plată, adrese, numere de telefon.
+**Pe serverul aplicației**
+Aici se păstrează ce îi trebuie aplicației ca să funcționeze:
+- numele familiei, numele și adresele de email ale membrilor;
+- recompensele, clasa copilului și data de început;
+- lecțiile pe care un părinte a cerut să fie reluate;
+- câte cereri a făcut fiecare persoană către personaje și cât au costat.
+
+**Copia conversațiilor, doar dacă o ceri**
+E **oprită** la început. Dacă îmi ceri să o pornesc, conversațiile și progresul copilului
+se copiază și pe serverul aplicației, ca să le poți citi direct în aplicație. Cât timp e
+oprită, pe server nu ajunge nicio copie a lor.
+
+**Ce NU se salvează:** parole (autentificarea e făcută integral de Google, eu nu văd nicio
+parolă), date de plată, adresa de acasă, numere de telefon.
 
 ## Cine poate vedea ce
 
 - Tu vezi **doar copiii din familia ta**.
 - Alte familii **nu văd nimic** despre voi, iar voi nu vedeți nimic despre ele.
 - Copiii nu văd progresul altor copii, nici măcar al fraților.
-- Eu văd doar familia mea. Documentul de progres al copilului tău e partajat exclusiv
-  cu adresele părinților din familia ta.
+- Documentul de progres al copilului tău e partajat exclusiv cu adresele părinților din
+  familia ta.
+- Administratorii aplicației suntem doi: eu și celălalt părinte din familia mea. Vedem
+  numele și adresele familiei tale și clasa copilului. Putem schimba clasa și putem
+  reseta lecții, de exemplu dacă ne ceri ajutorul.
+- Cât timp copia conversațiilor e **oprită**, administratorii **nu văd** progresul și
+  conversațiile copilului tău. Dacă îmi ceri să o **pornesc**, le pot vedea și ei, nu doar tu.
 
 ## Conversațiile trec prin Anthropic
 
@@ -51,8 +68,8 @@ pentru aplicații publice. Apăsați **Advanced** → **Go to English4ME**.
 
 ## Dacă vrei să te retragi
 
-Spune-mi și îți șterg adresele. Documentul de progres e în Drive-ul copilului — îl
-puteți șterge oricând, ca pe orice alt fișier. Nu rămâne nimic la mine.
+Spune-mi și șterg de pe server adresele, setările și, dacă ai cerut-o, copia conversațiilor.
+Documentul de progres e în Drive-ul copilului: îl puteți șterge oricând, ca pe orice alt fișier.
 
 ## Dacă NU vrei nici documentul de progres
 
@@ -65,20 +82,23 @@ Spune-mi și îl dezactivez pentru familia ta.
 
 ## Adăugarea unei familii noi
 
-Registrul e acum **un singur fișier**: [`js/families.data.js`](js/families.data.js).
-Antetul lui conține lista completă de pași. Pe scurt:
-
-1. copiezi șablonul din `FAMILIES` și îl completezi;
+1. trimiți familiei acest document;
 2. adaugi fiecare adresă ca **Test user** în Google Cloud Console (fără asta nu se
    pot conecta deloc, iar mesajul de eroare al Google nu explică de ce);
-3. le trimiți acest document;
-4. `node scripts/build-worker-bundle.mjs`;
-5. urci frontend-ul pe GitHub și lipești pachetul în panoul Cloudflare.
+3. adaugi familia din aplicație: **Admin → Families**. Nu e nevoie de publicare.
 
-Înainte datele erau scrise de două ori (client + Worker) și trebuiau ținute manual
-în sincron; o nepotrivire dădea fie carduri care nu duc nicăieri, fie o familie
-invizibilă. Acum Worker-ul importă același fișier — dar **verificarea de acces
-rămâne pe server**, pe baza emailului validat de Google.
+**Nicio adresă reală nu se scrie în acest repo**: el e public și e servit ca site.
+Familiile invitate stau în Cloudflare KV, iar familia administratorului și conturile de
+administrator în `families.home.js`, lângă sursa Worker-ului (care nu e în repo).
+Aplicația primește de la server, după conectare, doar familia contului conectat
+(`GET /me/family`). Verificarea de acces e pe server, pe baza emailului validat de Google.
+
+## Ștergerea unei familii
+
+Butonul de ștergere din Admin scoate familia din listă, deci accesul se oprește imediat.
+Restul înregistrărilor ei din KV (`usage:`, `daily:`, `progress:`, `rewards:`, `school:`,
+`resets:`) **nu** se șterg odată cu ea: se șterg manual din panoul Cloudflare, altfel
+promisiunea de mai sus nu e respectată. Nefolosite, expiră singure după cel mult 400 de zile.
 
 ## Recompensele
 
@@ -93,22 +113,25 @@ Doar un **adult** din familie poate schimba setarea; copiii doar o citesc
 
 ## Comutatoare per familie
 
-**`driveReport`** în `js/profile.js` — raportul Google Doc.
+Se schimbă din **Admin → Families → Edit**.
+
+**`driveReport`** — raportul Google Doc.
 - `true` — aplicația copilului creează documentul în Drive-ul LUI și îl partajează cu
   adulții familiei. Nu se stochează nimic la administrator.
 - `false` / absent — nu se generează nimic.
 
-**`progressMirror`** în `worker/src/families.js` — oglinda din Cloudflare KV.
-- `true` — se stochează conversațiile în contul administratorului; părinții le pot citi
-  din tabloul de bord al aplicației.
+**`progressMirror`** — copia din Cloudflare KV. Oprită implicit; se pornește doar la cererea
+familiei.
+- `true` — se stochează conversațiile și progresul pe server; le pot citi din aplicație
+  părinții din familie **și administratorii** (`canReadProgressOf` permite intenționat
+  administratorilor orice familie, pentru Control Panel).
 - `false` — nu se scrie nimic. `handleProgressSync` răspunde `{ ok: true, stored: false }`,
   deci aplicația copilului merge normal, fără erori.
 
 **Pentru familii din afara gospodăriei administratorului**, combinația corectă este
 `driveReport: true` + `progressMirror: false` — părintele își vede copilul, iar
-administratorul nu găzduiește datele nimănui.
+administratorul nu găzduiește progresul sau conversațiile nimănui.
 
 `progressMirror` e verificat **pe server**, la fiecare cerere, pe baza emailului validat
-la Google — nu poate fi ocolit din browser. `driveReport` rulează în browser: nu e o
-barieră de securitate, ci doar comutatorul funcției (partajarea o face Google, iar
-destinatarii sunt exclusiv adresele din familia acelui copil).
+la Google — nu poate fi ocolit din browser. Pentru `driveReport`, serverul trimite aplicației
+copilului adresele părinților lui doar dacă raportul e pornit; partajarea o face Google.

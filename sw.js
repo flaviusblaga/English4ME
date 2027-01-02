@@ -263,7 +263,11 @@
 //      instead of emoji that did not match the word.
 // v132: grade 2 words no picture can show (why, surname, tomorrow) are matched with
 //      their Romanian meaning, read or heard, instead of an emoji.
-const CACHE_VERSION = "english4me-v132";
+// v133: no family names or addresses in the public code. After sign-in the app
+//      asks the Worker for the account's own family (js/my-family.js). Needs the
+//      extended GET /me/family on the Worker FIRST. Invited parents now get the
+//      Drive progress report.
+const CACHE_VERSION = "english4me-v133";
 
 // Critical, visible assets pre-cached on install (before `activate` deletes the
 // previous cache). Without this, a CACHE_VERSION bump left a window with no

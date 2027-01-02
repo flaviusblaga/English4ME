@@ -27,8 +27,12 @@ phrasebank, scenarios). Invite-only.
 - Auth is Google OAuth (GIS implicit flow, `js/auth.js`); the access token is
   cached in localStorage and sent as a Bearer to the Worker.
 - The **Worker is the security boundary**: it derives identity from the token
-  and re-checks the family allowlist + super-admin on every request. The
-  client registry (`js/families.data.js`) is convenience, not security.
+  and re-checks the family allowlist + super-admin on every request.
+- **No real name or email address in this repo**: it is public and served as the
+  site. The owner's household and the super-admins live in the Worker's
+  `families.home.js` (not here), invited families in KV. After sign-in the app
+  gets the account's own family from `GET /me/family` (`js/my-family.js`).
+  Tests use invented `@example.com` addresses.
 - User data lives in each user's **Google Drive** (appDataFolder), except the
   owner's "blaga" family, whose state lives in the Worker's KV (their kids use
   Family Link accounts that can't grant the Drive scope).
@@ -76,7 +80,7 @@ phrasebank, scenarios). Invite-only.
   answer per item, level per tier, RO-learner errors) are in the global skill
   `english4me-lesson-author`.
 - `npx playwright test` runs `tests/` (hermetic: external Google origins are
-  stubbed; a seeded localStorage session restores the static-family picker).
+  stubbed; a seeded localStorage session and a stubbed Worker answer restore the picker).
   Locally set `PW_CHROMIUM=/opt/pw-browsers/chromium-1194/chrome-linux/chrome`.
 - GitHub Actions (`.github/workflows/ci.yml`) runs both on every PR + push to
   main. **Run the smoke test and `node --check` before pushing** — never push

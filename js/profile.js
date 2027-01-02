@@ -90,68 +90,8 @@ export function getProfile(profileId) {
 //     the first time they enter, then remembered (see placement.js). So a kid
 //     member has no profileId until the test assigns one.
 //
-// The registry itself lives in js/families.data.js, which the Worker imports
-// too — one file to edit when a family joins. What THIS file adds is the
-// browser-side reading of that data; every access decision is re-made
-// server-side against a Google-verified email.
-export { FAMILIES, DEFAULT_REWARDS, rewardsFor, isSuperAdmin, normalizeFamily } from "./families.data.js";
-import { FAMILIES, lookupEmailIn } from "./families.data.js";
-
-// Flat view of everyone, for lookups that don't care about grouping.
-export const MEMBERS = FAMILIES.flatMap((f) => f.members.map((m) => ({ ...m, familyId: f.id })));
-
-function lookupEmail(email) {
-  return lookupEmailIn(FAMILIES, email);
-}
-
-export function familyForEmail(email) {
-  const found = lookupEmail(email);
-  return found ? found.family : null;
-}
-
-// An adult of a family — administers their OWN household, nothing beyond it.
-// (Control over who is enrolled at all belongs to whoever edits families.js
-// and deploys, which is deliberately not something the app exposes.)
-export function isAdminEmail(email) {
-  const found = lookupEmail(email);
-  return !!found && found.member.kind === "adult";
-}
-
-// Which member tiles the signed-in account should see:
-//  - an adult sees everyone in THEIR family;
-//  - a kid sees only their own tile, so a child's login can never reach the
-//    grown-ups' Business profile;
-//  - an unrecognised address sees NOTHING. This used to fall back to showing
-//    the kids' tiles, which was harmless with one household and unacceptable
-//    with several.
-export function membersForEmail(email) {
-  const found = lookupEmail(email);
-  if (!found) return [];
-  if (found.member.kind === "kid") return [found.member];
-  return found.family.members;
-}
-
-export function getMember(memberId) {
-  const member = MEMBERS.find((m) => m.id === memberId);
-  if (!member) throw new Error(`Unknown memberId: ${memberId}`);
-  return member;
-}
-
-// Addresses a child's progress report should be shared with — the adults of
-// that child's own family, and nobody else.
-//
-// Empty (so the feature switches itself off) when the signed-in account isn't
-// a child's, or when the family hasn't enabled reports. The kid check matters:
-// a parent trying out a child's tile is signed in as themselves, and without it
-// they'd publish a report about their own session to their spouse.
-export function parentEmailsForEmail(email) {
-  const found = lookupEmail(email);
-  if (!found || found.member.kind !== "kid") return [];
-  if (!found.family.driveReport) return [];
-  return found.family.members
-    .filter((m) => m.kind === "adult")
-    .flatMap((m) => m.emails || []);
-}
+// The members themselves are not in this file, or anywhere in the public code:
+// the Worker sends the signed-in account its own family (js/my-family.js).
 
 // ---- Avatars ----
 // Who a member is DRAWN as on the picker. Families other than the author's

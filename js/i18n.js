@@ -31,6 +31,7 @@ const STRINGS = {
     kidLevelUnset: "Take the level test",
     kidLevelSet: "Level set",
     notEnrolled: "The account {email} isn't enrolled in any family in the app. Ask Flavius to add you.",
+    loadFailed: "Couldn't load your family ({msg}). Check your internet and reopen the app.",
     signInToSee: "Sign in to see who's learning today.",
     levelTitle: "Choose your adventure, {name}!",
     recommended: "Recommended",
