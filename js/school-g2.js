@@ -6,14 +6,14 @@ export const G2_UNITS = [
   {
     n: 1, title: "All about me", emoji: "🙋",
     words: [
-      { en: "name", ro: "nume", emoji: "🏷️", example: "My name is Ilinca." },
+      { en: "name", ro: "nume", emoji: "🏷️", noPic: true, example: "My name is Ilinca." },
       { en: "years old", ro: "ani (vârstă)", emoji: "🎂", example: "I'm seven years old." },
       { en: "boy", ro: "băiat", emoji: "👦", example: "I'm a boy." },
       { en: "girl", ro: "fată", emoji: "👧", example: "I'm a girl." },
-      { en: "live", ro: "a locui", emoji: "🏠", example: "I live in Iași." },
-      { en: "from", ro: "din / de la", emoji: "🌍", example: "I'm from Romania." },
-      { en: "surname", ro: "nume de familie", emoji: "🪪", example: "My surname is Pop." },
-      { en: "address", ro: "adresă", emoji: "📮", example: "What's your address?" },
+      { en: "live", ro: "a locui", emoji: "🏠", noPic: true, example: "I live in Iași." },
+      { en: "from", ro: "din / de la", emoji: "🌍", noPic: true, example: "I'm from Romania." },
+      { en: "surname", ro: "nume de familie", emoji: "🪪", noPic: true, example: "My surname is Pop." },
+      { en: "address", ro: "adresă", emoji: "📮", noPic: true, example: "What's your address?" },
     ],
     sentences: [
       { en: "My name is Ilinca.", ro: "Numele meu este Ilinca.", emoji: "🏷️",
@@ -636,14 +636,14 @@ export const G2_UNITS = [
   {
     n: 25, title: "Questions, questions", emoji: "❓",
     words: [
-      { en: "what", ro: "ce", emoji: "❓", example: "What's this?" },
-      { en: "where", ro: "unde", emoji: "📍", example: "Where is my bag?" },
-      { en: "who", ro: "cine", emoji: "👤", example: "Who is she?" },
-      { en: "how old", ro: "câți ani", emoji: "🧓", example: "How old are you?" },
-      { en: "how many", ro: "câți / câte", emoji: "🔢", example: "How many pens have you got?" },
-      { en: "when", ro: "când", emoji: "📅", example: "When is your birthday?" },
-      { en: "why", ro: "de ce", emoji: "🤔", example: "Why are you sad?" },
-      { en: "which", ro: "care", emoji: "👈", example: "Which one do you like?" },
+      { en: "what", ro: "ce", emoji: "❓", noPic: true, example: "What's this?" },
+      { en: "where", ro: "unde", emoji: "📍", noPic: true, example: "Where is my bag?" },
+      { en: "who", ro: "cine", emoji: "👤", noPic: true, example: "Who is she?" },
+      { en: "how old", ro: "câți ani", emoji: "🧓", noPic: true, example: "How old are you?" },
+      { en: "how many", ro: "câți / câte", emoji: "🔢", noPic: true, example: "How many pens have you got?" },
+      { en: "when", ro: "când", emoji: "📅", noPic: true, example: "When is your birthday?" },
+      { en: "why", ro: "de ce", emoji: "🤔", noPic: true, example: "Why are you sad?" },
+      { en: "which", ro: "care", emoji: "👈", noPic: true, example: "Which one do you like?" },
     ],
     sentences: [
       { en: "What is this? It's a pencil.", ro: "Ce e asta? E un creion.", emoji: "✏️",
@@ -829,8 +829,8 @@ export const G2_UNITS = [
       { en: "afternoon", ro: "după-amiază", emoji: "🌇", img: "g2/u32-afternoon", example: "Good afternoon!" },
       { en: "evening", ro: "seară", emoji: "🌆", img: "g2/u32-evening", example: "Good evening!" },
       { en: "night", ro: "noapte", emoji: "🌙", img: "g2/u32-night", example: "Good night!" },
-      { en: "today", ro: "azi", emoji: "🔆", picNot: ["morning", "afternoon"], example: "It's sunny today." },
-      { en: "tomorrow", ro: "mâine", emoji: "⏭️", example: "See you tomorrow!" },
+      { en: "today", ro: "azi", emoji: "🔆", noPic: true, example: "It's sunny today." },
+      { en: "tomorrow", ro: "mâine", emoji: "⏭️", noPic: true, example: "See you tomorrow!" },
     ],
     sentences: [
       { en: "What time is it? It's eight o'clock.", ro: "Cât e ceasul? E ora opt fix.", emoji: "🕗", img: "g2/u32-oclock",

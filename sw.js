@@ -261,7 +261,9 @@
 // the default; a theme already chosen on a device is kept. Dark theme unchanged.
 // v131: grade 2 units 5, 8, 9, 11 and 32 use mascot pictures (assets/lessons/g2)
 //      instead of emoji that did not match the word.
-const CACHE_VERSION = "english4me-v131";
+// v132: grade 2 words no picture can show (why, surname, tomorrow) are matched with
+//      their Romanian meaning, read or heard, instead of an emoji.
+const CACHE_VERSION = "english4me-v132";
 
 // Critical, visible assets pre-cached on install (before `activate` deletes the
 // previous cache). Without this, a CACHE_VERSION bump left a window with no

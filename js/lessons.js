@@ -1420,14 +1420,15 @@ function renderQuestion() {
   const usesMascots = session.profile.features.mascots;
   const asker = usesMascots ? activeMascotForAsking(currentIndex) : null;
   const promptAvatar = el("lesson-prompt-avatar");
+  const stemLine = getRandomLine(tier.stemLines[question.written ? `${question.type}-written` : question.type]);
   if (usesMascots) {
     promptAvatar.hidden = false;
     // Live Bobo says hi on the first question, then ponders along with the child.
     setMascotAvatar(promptAvatar, asker)?.play(currentIndex === 0 ? "wave" : "think");
-    el("lesson-prompt-text").textContent = `${asker}: ${getRandomLine(tier.stemLines[question.type])}`;
+    el("lesson-prompt-text").textContent = `${asker}: ${stemLine}`;
   } else {
     promptAvatar.hidden = true;
-    el("lesson-prompt-text").textContent = getRandomLine(tier.stemLines[question.type]);
+    el("lesson-prompt-text").textContent = stemLine;
   }
 
   // Reset per-question interactive state shared by every type.
@@ -1588,7 +1589,7 @@ function renderQuestion() {
   // word) — render those big so a child can actually tell them apart.
   optionsGrid.classList.toggle(
     "lesson-options-grid--emoji",
-    question.type === "picture" || question.type === "listen"
+    (question.type === "picture" || question.type === "listen") && !question.written
   );
 
   optionsGrid.innerHTML = "";

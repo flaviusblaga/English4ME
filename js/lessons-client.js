@@ -1436,7 +1436,17 @@ function buildPictureOptions(allWords, word) {
       return shuffle([word, ...others].map((w) => ({ value: w.emoji, img: w.img, isCorrect: w === word })));
     }
   }
-  return buildOptions(allWords.filter((w) => !(word.picNot || []).includes(w.en)), word, "emoji");
+  const pool = allWords.filter((w) => !(word.picNot || []).includes(w.en));
+  const drawable = pool.filter((w) => !w.noPic);
+  return buildOptions(new Set(drawable.map((w) => w.emoji)).size > 4 ? drawable : pool, word, "emoji");
+}
+
+// Romanian meanings to pick from. A `noPic` word (why, surname, tomorrow) is
+// set against the other `noPic` words, so "why" stands next to when and who,
+// not next to an animal that is ruled out at a glance.
+function buildMeaningOptions(allWords, word) {
+  const alike = word.noPic ? allWords.filter((w) => w.noPic) : [];
+  return buildOptions(new Set(alike.map((w) => w.ro)).size >= 4 ? alike : allWords, word, "ro");
 }
 
 // Builds the 16-question shuffled exercise queue for a lesson (8 words x 2 types).
@@ -1465,12 +1475,16 @@ export const BEGINNER_EXERCISE_TYPES = [
 // Every Beginner word across all themes — the pool the daily practice draws on.
 export const ALL_BEGINNER_WORDS = LESSONS.flatMap((l) => l.words);
 
+// A word that no picture can show (`noPic`) never gets picture options: it is
+// matched with its Romanian meaning instead, read or heard.
 export function buildWordQuestion(word, allWords, type) {
+  if (word.noPic && type === "picture") type = "en-ro";
   switch (type) {
     case "listen":
+      if (word.noPic) return { type, word, options: buildMeaningOptions(allWords, word), written: true };
       return { type, word, options: buildPictureOptions(allWords, word) };
     case "en-ro":
-      return { type, word, options: buildOptions(allWords, word, "ro") };
+      return { type, word, options: buildMeaningOptions(allWords, word) };
     case "translation":
       return { type, word, options: buildOptions(allWords, word, "en") };
     case "say":
@@ -1573,6 +1587,12 @@ export const QUESTION_STEM_LINES = {
     "Listen carefully — which picture is it?",
     "Ears ready! Tap the speaker and pick the picture!",
     "Ooh, a listening one! What did you hear?",
+  ],
+  // Listening with written Romanian choices (`noPic` words): no "picture" here.
+  "listen-written": [
+    "Listen carefully — what does this word mean?",
+    "Ears ready! Tap the speaker and pick the meaning!",
+    "Ooh, a listening one! What does it mean in Romanian?",
   ],
   "en-ro": [
     "What does this word mean in Romanian?",
